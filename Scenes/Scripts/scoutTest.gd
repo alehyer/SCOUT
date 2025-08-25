@@ -15,7 +15,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	speedLabel.text = "Speed: " + str(roundf(scout.velocity.length()))
+	speedLabel.text = "Speed: " + str(roundf(scout.linear_velocity.length()))
 	healthLabel.text = "Health: " + str(roundf(scout.health))
 	shieldLabel.text = "Shield: " + str(roundf(scout.shield))
 	shieldCooldownLabel.text = "Cooldown: " + str(roundf(scout.shieldCooldownTimer.time_left))

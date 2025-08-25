@@ -1,14 +1,29 @@
-[gd_scene load_steps=4 format=3 uid="uid://ca64ew4ffg6cm"]
+[gd_scene load_steps=9 format=3 uid="uid://h2pvh0ay0l8k"]
 
-[ext_resource type="PackedScene" uid="uid://b6moaxr0hdwch" path="res://Scenes/scout.tscn" id="1_gp5ue"]
+[ext_resource type="Script" uid="uid://bnk1okl38cbme" path="res://Scenes/Scripts/scoutTest.gd" id="1_f62ah"]
 [ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="2_q0vat"]
+[ext_resource type="PackedScene" uid="uid://lhdr5xtodus3" path="res://Scenes/scout.tscn" id="4_f62ah"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ys1qc"]
 size = Vector2(82, 86)
 
-[node name="test" type="Node2D"]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_f62ah"]
+resource_local_to_scene = true
 
-[node name="Scout" parent="." instance=ExtResource("1_gp5ue")]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_y4xos"]
+resource_local_to_scene = true
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0e2s3"]
+resource_local_to_scene = true
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5s13b"]
+resource_local_to_scene = true
+normal = Vector2(-1, 0)
+
+[node name="test" type="Node2D"]
+script = ExtResource("1_f62ah")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(2, 2)
@@ -53,3 +68,24 @@ shape = SubResource("RectangleShape2D_ys1qc")
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
 scale = Vector2(8, 8)
 texture = ExtResource("2_q0vat")
+
+[node name="Area2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 160)
+shape = SubResource("WorldBoundaryShape2D_f62ah")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -160)
+shape = SubResource("WorldBoundaryShape2D_y4xos")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-288, 0)
+shape = SubResource("WorldBoundaryShape2D_0e2s3")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(288, 0)
+shape = SubResource("WorldBoundaryShape2D_5s13b")
+
+[node name="Scout" parent="." instance=ExtResource("4_f62ah")]
+position = Vector2(-1, -2)

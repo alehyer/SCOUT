@@ -1,4 +1,5 @@
-extends CharacterBody2D
+extends RigidBody2D
+
 
 @onready var sprite = $Sprite
 @onready var shieldCooldownTimer = $"Shield Cooldown"
@@ -12,7 +13,7 @@ var primaryWeapon
 var secondaryWeapon
 var inventoryModule
 
-var accelerationRate = 3.0
+var accelerationRate = 75.0
 var maxSpeed = 200
 
 var health
@@ -34,23 +35,20 @@ func _ready():
 	fuel = maxFuel
 	shieldCooldownTimer.wait_time = shieldCooldown
 
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	linear_velocity.limit_length(maxSpeed)
+
 func _physics_process(delta: float) -> void:
 
 	var xDirection := Input.get_axis("move_left", "move_right")
 	var yDirection := Input.get_axis("move_up", "move_down")
 
-	if (xDirection or yDirection) and fuel > 0:
-		velocity.x += xDirection * accelerationRate
-		velocity.y += yDirection * accelerationRate
+	if (xDirection or yDirection) and fuel > 0 and linear_velocity.length() <= maxSpeed:
+		apply_central_force(Vector2(xDirection, yDirection)*accelerationRate)
 		fuel -= 1
 	
-	#velocity = velocity.clampf(-MAX_SPEED, MAX_SPEED) #faster diagonally
-	velocity = velocity.limit_length(maxSpeed) #max speed in any direction is max speed
 
-	#Handling collisions & bounces
-	var collision = move_and_collide(velocity * delta)
-	if collision:
-
+	if get_colliding_bodies() != []:
 		#Depleting shield first, then depleting health
 		if shield > 0:
 			shield -= COLLISION_DAMAGE
@@ -58,10 +56,6 @@ func _physics_process(delta: float) -> void:
 			canRecharge = false
 		else:
 			health -= COLLISION_DAMAGE
-
-		#Bounce logic
-		#Reduce speed by 20% if collision occurs
-		velocity = velocity.bounce(collision.get_normal()) * 0.8
 
 	#Recharge shield if recharge cooldown is over and shield is not at max capacity
 	if canRecharge and (shield < maxShield):
