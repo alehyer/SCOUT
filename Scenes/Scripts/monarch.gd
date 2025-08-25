@@ -4,7 +4,7 @@ extends Node2D
 var health: int
 var isDestroyed: bool = false
 
-@onready var healthBar = $healthBarNode/healthBar
+@onready var healthBar = $HealthBarNode/HealthBar
 @onready var shield = $ShieldHitBox
 
 func _ready():

@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var damageAmount: int = 400
+@export var damageAmount: int = 1000
 @export var speed: float = 100.0  # pixels per second
 var direction: Vector2 = Vector2.LEFT  # default
 

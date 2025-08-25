@@ -9,7 +9,7 @@ var canRegen: bool = false
 var canAbsorb: bool = true
 
 @onready var monarch = get_parent()
-@onready var shieldBar = $shieldBarNode/shieldBar
+@onready var shieldBar = $ShieldBarNode/ShieldBar
 @onready var cooldownTimer: Timer = Timer.new()
 
 func _ready():
