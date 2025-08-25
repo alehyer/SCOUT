@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://lhdr5xtodus3"]
+[gd_scene load_steps=5 format=3 uid="uid://b6moaxr0hdwch"]
 
 [ext_resource type="Script" uid="uid://3coqvxl1bgq0" path="res://Scenes/Scripts/scout.gd" id="1_4uvuf"]
 [ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="1_7fc5b"]
@@ -27,3 +27,5 @@ shape = SubResource("CircleShape2D_4uvuf")
 
 [node name="Shield Cooldown" type="Timer" parent="."]
 one_shot = true
+
+[connection signal="timeout" from="Shield Cooldown" to="." method="_on_shield_cooldown_timeout"]
