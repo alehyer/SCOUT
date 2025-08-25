@@ -72,6 +72,7 @@ offset_left = 4.41696
 offset_top = 14.311
 offset_right = 115.417
 offset_bottom = 22.311
+max_value = 1000.0
 texture_over = SubResource("AtlasTexture_jpmw1")
 texture_progress = SubResource("AtlasTexture_plj3s")
 metadata/_edit_use_anchors_ = true

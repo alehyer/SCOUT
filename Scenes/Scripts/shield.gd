@@ -21,8 +21,6 @@ func _ready():
 	cooldownTimer.connect("timeout", Callable(self, "_onCooldownTimeout"))
 	add_child(cooldownTimer)
 
-	damage(1000) # Initial damage for debugging purposes
-
 func _process(delta):
 	# Gradual regen every frame
 	if canRegen and shield < maxShield:
