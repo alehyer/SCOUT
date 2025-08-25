@@ -80,3 +80,5 @@ func updateHealthBar():
 
 func destroy():
 	isDestroyed = true
+	shield.canRegen = false
+	shield.set_process(false)
