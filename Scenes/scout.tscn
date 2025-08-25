@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://b6moaxr0hdwch"]
+
+[ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="1_77dhu"]
+[ext_resource type="Script" uid="uid://dj310fsu2fdas" path="res://Scenes/Scripts/scout.gd" id="1_w7ai2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w7ai2"]
+
+[node name="Scout" type="CharacterBody2D"]
+script = ExtResource("1_w7ai2")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(-2.38419e-07, 1)
+scale = Vector2(1.6875, 1.6875)
+texture = ExtResource("1_77dhu")
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_w7ai2")
+
+[node name="Shield Cooldown" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="Shield Cooldown" to="." method="_on_shield_cooldown_timeout"]

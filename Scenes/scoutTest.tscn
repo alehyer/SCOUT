@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3 uid="uid://ca64ew4ffg6cm"]
+
+[ext_resource type="PackedScene" uid="uid://b6moaxr0hdwch" path="res://Scenes/scout.tscn" id="1_gp5ue"]
+[ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="2_q0vat"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ys1qc"]
+size = Vector2(82, 86)
+
+[node name="test" type="Node2D"]
+
+[node name="Scout" parent="." instance=ExtResource("1_gp5ue")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+
+[node name="SpeedLabel" type="Label" parent="."]
+offset_left = -280.0
+offset_top = -152.0
+offset_right = -240.0
+offset_bottom = -129.0
+
+[node name="ShieldLabel" type="Label" parent="."]
+offset_left = -280.0
+offset_top = -120.0
+offset_right = -240.0
+offset_bottom = -97.0
+
+[node name="ShieldCooldownLabel" type="Label" parent="."]
+offset_left = -280.0
+offset_top = -24.0
+offset_right = -240.0
+offset_bottom = -1.0
+
+[node name="HealthLabel" type="Label" parent="."]
+offset_left = -280.0
+offset_top = -88.0
+offset_right = -240.0
+offset_bottom = -65.0
+
+[node name="FuelLabel" type="Label" parent="."]
+offset_left = -280.0
+offset_top = -56.0
+offset_right = -240.0
+offset_bottom = -33.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(192, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_ys1qc")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+scale = Vector2(8, 8)
+texture = ExtResource("2_q0vat")
