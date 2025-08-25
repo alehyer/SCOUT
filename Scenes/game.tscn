@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://qlueo82n2n11"]
+[gd_scene load_steps=3 format=3 uid="uid://qlueo82n2n11"]
 
 [ext_resource type="Script" uid="uid://cuugf2ysrtwwg" path="res://Scenes/Scripts/game.gd" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://cbql4e1f4nwiu" path="res://Scenes/monarch.tscn" id="2_wrm1d"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_ebmjs")
+
+[node name="monarch" parent="." instance=ExtResource("2_wrm1d")]

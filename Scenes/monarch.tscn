@@ -1,0 +1,77 @@
+[gd_scene load_steps=11 format=3 uid="uid://cbql4e1f4nwiu"]
+
+[ext_resource type="Script" uid="uid://dvj4d1gaxm2ls" path="res://Scenes/Scripts/monarch.gd" id="1_m8eg8"]
+[ext_resource type="Script" uid="uid://bc1oe0hov2040" path="res://Scenes/Scripts/shield.gd" id="2_a51py"]
+[ext_resource type="Texture2D" uid="uid://b84rqfjyr0ljn" path="res://Assets/Spaceship Spritesheet.png" id="2_jpmw1"]
+[ext_resource type="Texture2D" uid="uid://bcjlbo7kub5y2" path="res://Assets/redblue (3).png" id="5_s1e6p"]
+[ext_resource type="Texture2D" uid="uid://cq7p0otycu0u0" path="res://Assets/redblue (2).png" id="6_j2tpf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6hpl2"]
+size = Vector2(689.906, 347)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dfbca"]
+atlas = ExtResource("5_s1e6p")
+region = Rect2(13, 54, 111, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fy3go"]
+atlas = ExtResource("6_j2tpf")
+region = Rect2(13, 29, 111, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpmw1"]
+atlas = ExtResource("5_s1e6p")
+region = Rect2(13, 47, 111, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plj3s"]
+atlas = ExtResource("6_j2tpf")
+region = Rect2(13, 22, 111, 8)
+
+[node name="monarch" type="Node2D"]
+script = ExtResource("1_m8eg8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(356, 315)
+scale = Vector2(5.35156, 5.83854)
+texture = ExtResource("2_jpmw1")
+region_enabled = true
+region_rect = Rect2(128, 132, 128, 59)
+
+[node name="ShipHitBox" type="Area2D" parent="."]
+
+[node name="ShipCollision" type="CollisionShape2D" parent="ShipHitBox"]
+position = Vector2(354, 318)
+shape = SubResource("RectangleShape2D_6hpl2")
+
+[node name="ShieldHitBox" type="Area2D" parent="."]
+script = ExtResource("2_a51py")
+
+[node name="ShieldCollision" type="CollisionShape2D" parent="ShieldHitBox"]
+position = Vector2(354, 318)
+shape = SubResource("RectangleShape2D_6hpl2")
+
+[node name="shieldBarNode" type="Node2D" parent="ShieldHitBox"]
+scale = Vector2(5.66, 5.66)
+
+[node name="shieldBar" type="TextureProgressBar" parent="ShieldHitBox/shieldBarNode"]
+offset_left = 3.88693
+offset_top = 7.24382
+offset_right = 114.887
+offset_bottom = 15.2438
+max_value = 1000.0
+texture_over = SubResource("AtlasTexture_dfbca")
+texture_progress = SubResource("AtlasTexture_fy3go")
+metadata/_edit_use_anchors_ = true
+
+[node name="Turrets" type="Node2D" parent="."]
+position = Vector2(0, -51)
+
+[node name="healthBarNode" type="Node2D" parent="."]
+scale = Vector2(5.66, 5.66)
+
+[node name="healthBar" type="TextureProgressBar" parent="healthBarNode"]
+offset_left = 4.41696
+offset_top = 14.311
+offset_right = 115.417
+offset_bottom = 22.311
+texture_over = SubResource("AtlasTexture_jpmw1")
+texture_progress = SubResource("AtlasTexture_plj3s")
+metadata/_edit_use_anchors_ = true

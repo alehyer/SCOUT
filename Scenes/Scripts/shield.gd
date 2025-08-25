@@ -1,0 +1,53 @@
+extends Area2D
+
+@export var maxShield: int = 1000
+@export var regenRate: float = 200.0
+@export var cooldownTime: float = 2.5
+
+var shield: float
+var canRegen: bool = false
+var canAbsorb: bool = true
+
+@onready var shieldBar = $shieldBarNode/shieldBar
+@onready var cooldownTimer: Timer = Timer.new()
+
+func _ready():
+	shield = maxShield
+	updateShieldBar()
+	
+	# Cooldown timer node
+	cooldownTimer.one_shot = true
+	cooldownTimer.wait_time = cooldownTime
+	cooldownTimer.connect("timeout", Callable(self, "_onCooldownTimeout"))
+	add_child(cooldownTimer)
+
+	damage(1000) # Initial damage for debugging purposes
+
+func _process(delta):
+	# Gradual regen every frame
+	if canRegen and shield < maxShield:
+		shield += regenRate * delta
+		if shield > maxShield:
+			shield = maxShield
+		updateShieldBar()
+	
+	# Update canAbsorb every frame
+	canAbsorb = shield > 0
+
+func damage(damageValue: int):
+	shield -= damageValue
+	if shield < 0:
+		shield = 0
+	updateShieldBar()
+	
+	# Disable sheild regen and start cooldown timer
+	canRegen = false
+	cooldownTimer.start()
+
+# Update shield bar with new values
+func updateShieldBar():
+	shieldBar.value = shield
+
+# Callback after timeout signal
+func _onCooldownTimeout():
+	canRegen = true
