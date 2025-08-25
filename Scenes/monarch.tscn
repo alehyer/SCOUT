@@ -1,13 +1,18 @@
-[gd_scene load_steps=11 format=3 uid="uid://cbql4e1f4nwiu"]
+[gd_scene load_steps=15 format=3 uid="uid://cbql4e1f4nwiu"]
 
 [ext_resource type="Script" uid="uid://dvj4d1gaxm2ls" path="res://Scenes/Scripts/monarch.gd" id="1_m8eg8"]
 [ext_resource type="Script" uid="uid://bc1oe0hov2040" path="res://Scenes/Scripts/shield.gd" id="2_a51py"]
 [ext_resource type="Texture2D" uid="uid://b84rqfjyr0ljn" path="res://Assets/Spaceship Spritesheet.png" id="2_jpmw1"]
 [ext_resource type="Texture2D" uid="uid://bcjlbo7kub5y2" path="res://Assets/redblue (3).png" id="5_s1e6p"]
 [ext_resource type="Texture2D" uid="uid://cq7p0otycu0u0" path="res://Assets/redblue (2).png" id="6_j2tpf"]
+[ext_resource type="Script" uid="uid://dcg6jfm88h8cl" path="res://Scenes/Scripts/bullet.gd" id="6_plj3s"]
+[ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="7_jg6qu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6hpl2"]
 size = Vector2(689.906, 347)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plj3s"]
+size = Vector2(731, 389)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dfbca"]
 atlas = ExtResource("5_s1e6p")
@@ -24,6 +29,9 @@ region = Rect2(13, 47, 111, 8)
 [sub_resource type="AtlasTexture" id="AtlasTexture_plj3s"]
 atlas = ExtResource("6_j2tpf")
 region = Rect2(13, 22, 111, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s1e6p"]
+size = Vector2(10, 33.75)
 
 [node name="monarch" type="Node2D"]
 script = ExtResource("1_m8eg8")
@@ -46,7 +54,7 @@ script = ExtResource("2_a51py")
 
 [node name="ShieldCollision" type="CollisionShape2D" parent="ShieldHitBox"]
 position = Vector2(354, 318)
-shape = SubResource("RectangleShape2D_6hpl2")
+shape = SubResource("RectangleShape2D_plj3s")
 
 [node name="shieldBarNode" type="Node2D" parent="ShieldHitBox"]
 scale = Vector2(5.66, 5.66)
@@ -61,9 +69,6 @@ texture_over = SubResource("AtlasTexture_dfbca")
 texture_progress = SubResource("AtlasTexture_fy3go")
 metadata/_edit_use_anchors_ = true
 
-[node name="Turrets" type="Node2D" parent="."]
-position = Vector2(0, -51)
-
 [node name="healthBarNode" type="Node2D" parent="."]
 scale = Vector2(5.66, 5.66)
 
@@ -76,3 +81,85 @@ max_value = 1000.0
 texture_over = SubResource("AtlasTexture_jpmw1")
 texture_progress = SubResource("AtlasTexture_plj3s")
 metadata/_edit_use_anchors_ = true
+
+[node name="Bullet" type="Area2D" parent="." groups=["bullet"]]
+script = ExtResource("6_plj3s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bullet"]
+position = Vector2(940.556, 333)
+rotation = 1.5708
+scale = Vector2(1, 3.07091)
+texture = ExtResource("7_jg6qu")
+region_rect = Rect2(66, 77, 60, 44)
+
+[node name="BulletCollision" type="CollisionShape2D" parent="Bullet"]
+position = Vector2(942.125, 333)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_s1e6p")
+
+[node name="Bullet2" type="Area2D" parent="." groups=["bullet"]]
+position = Vector2(90.5, 0)
+script = ExtResource("6_plj3s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bullet2"]
+position = Vector2(940.556, 333)
+rotation = 1.5708
+scale = Vector2(1, 3.07091)
+texture = ExtResource("7_jg6qu")
+region_rect = Rect2(66, 77, 60, 44)
+
+[node name="BulletCollision" type="CollisionShape2D" parent="Bullet2"]
+position = Vector2(942.125, 333)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_s1e6p")
+
+[node name="Bullet3" type="Area2D" parent="." groups=["bullet"]]
+position = Vector2(192.42, 0)
+script = ExtResource("6_plj3s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bullet3"]
+position = Vector2(940.556, 333)
+rotation = 1.5708
+scale = Vector2(1, 3.07091)
+texture = ExtResource("7_jg6qu")
+region_rect = Rect2(66, 77, 60, 44)
+
+[node name="BulletCollision" type="CollisionShape2D" parent="Bullet3"]
+position = Vector2(942.125, 333)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_s1e6p")
+
+[node name="Bullet4" type="Area2D" parent="." groups=["bullet"]]
+position = Vector2(286.18, 0)
+script = ExtResource("6_plj3s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bullet4"]
+position = Vector2(940.556, 333)
+rotation = 1.5708
+scale = Vector2(1, 3.07091)
+texture = ExtResource("7_jg6qu")
+region_rect = Rect2(66, 77, 60, 44)
+
+[node name="BulletCollision" type="CollisionShape2D" parent="Bullet4"]
+position = Vector2(942.125, 333)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_s1e6p")
+
+[node name="Bullet5" type="Area2D" parent="." groups=["bullet"]]
+position = Vector2(791.9, 0)
+script = ExtResource("6_plj3s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bullet5"]
+position = Vector2(940.556, 333)
+rotation = 1.5708
+scale = Vector2(1, 3.07091)
+texture = ExtResource("7_jg6qu")
+region_rect = Rect2(66, 77, 60, 44)
+
+[node name="BulletCollision" type="CollisionShape2D" parent="Bullet5"]
+position = Vector2(942.125, 333)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_s1e6p")
+
+[connection signal="area_entered" from="ShipHitBox" to="." method="onHitDetection"]
+[connection signal="area_entered" from="ShieldHitBox" to="ShieldHitBox" method="onHitDetection"]

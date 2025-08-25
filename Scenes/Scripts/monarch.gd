@@ -10,10 +10,6 @@ var isDestroyed: bool = false
 func _ready():
 	health = maxHealth
 	updateHealthBar()
-	
-	# Testing damage, shield, health
-	await get_tree().create_timer(1.0).timeout
-	testDamageSequence()
 
 func damage(damageValue: int):
 	if isDestroyed:
@@ -38,35 +34,6 @@ func damage(damageValue: int):
 	if health <= 0:
 		destroy()
 
-func testDamageSequence() -> void:
-	print("\n=== TEST SEQUENCE START ===")
-
-	print("Hit 1: 200 damage (shield full, absorbs all)")
-	damage(200)
-	print("  After Hit 1 -> Shield =", shield.shield, " | Health =", health)
-	await get_tree().create_timer(1.0).timeout
-
-	print("Hit 2: 900 damage (shield has 800 left, 100 overflows to health)")
-	damage(900)
-	print("  After Hit 2 -> Shield =", shield.shield, " | Health =", health)
-	await get_tree().create_timer(1.0).timeout
-
-	print("Hit 3: 300 damage (shield at 0, all goes to health)")
-	damage(300)
-	print("  After Hit 3 -> Shield =", shield.shield, " | Health =", health)
-	await get_tree().create_timer(3.0).timeout  # wait for cooldown
-
-	print("Hit 4: 400 damage (shield regen active, absorbs some)")
-	damage(400)
-	print("  After Hit 4 -> Shield =", shield.shield, " | Health =", health)
-	await get_tree().create_timer(1.0).timeout
-
-	print("Hit 5: 2000 damage (kills Monarch regardless of shield)")
-	damage(2000)
-	print("  After Hit 5 -> Shield =", shield.shield, " | Health =", health)
-
-	print("=== TEST SEQUENCE END ===\n")
-
 func repair(repairValue: int):
 	if isDestroyed: return
 
@@ -82,3 +49,9 @@ func destroy():
 	isDestroyed = true
 	shield.canRegen = false
 	shield.set_process(false)
+
+func onHitDetection(area: Area2D):
+	if area.is_in_group("bullet"):
+		print("monarch bullet hit")
+		damage(area.damageAmount)
+		area.queue_free()

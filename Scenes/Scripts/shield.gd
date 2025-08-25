@@ -8,6 +8,7 @@ var shield: float
 var canRegen: bool = false
 var canAbsorb: bool = true
 
+@onready var monarch = get_parent()
 @onready var shieldBar = $shieldBarNode/shieldBar
 @onready var cooldownTimer: Timer = Timer.new()
 
@@ -32,6 +33,14 @@ func _process(delta):
 	# Update canAbsorb every frame
 	canAbsorb = shield > 0
 
+	# Disable monitoring if shield is empty
+	if shield <= 0:
+		monitoring = false
+		monitorable = false
+	else:
+		monitoring = true
+		monitorable = true
+
 func damage(damageValue: int):
 	shield -= damageValue
 	if shield < 0:
@@ -49,3 +58,9 @@ func updateShieldBar():
 # Callback after timeout signal
 func _onCooldownTimeout():
 	canRegen = true
+
+func onHitDetection(area: Area2D):
+	if area.is_in_group("bullet"):
+		print("shield bullet hit")
+		monarch.damage(area.damageAmount)
+		area.queue_free()
