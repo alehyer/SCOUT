@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://btgjdh448yqv8"]
+
+[ext_resource type="Texture2D" uid="uid://c4wtbwbc7rpgn" path="res://icon.svg" id="1_0j541"]
+[ext_resource type="Script" uid="uid://dohjjld0c62i6" path="res://Scenes/Scripts/asteroid.gd" id="1_6rgm8"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_smsu0"]
+bounce = 0.8
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6rgm8"]
+radius = 14.0357
+
+[node name="Asteroid" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_smsu0")
+gravity_scale = 0.0
+linear_damp_mode = 1
+script = ExtResource("1_6rgm8")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.1875, 0.1875)
+texture = ExtResource("1_0j541")
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_6rgm8")

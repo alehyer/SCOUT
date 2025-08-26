@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://h2pvh0ay0l8k"]
+[gd_scene load_steps=10 format=3 uid="uid://ca64ew4ffg6cm"]
 
 [ext_resource type="Script" uid="uid://bnk1okl38cbme" path="res://Scenes/Scripts/scoutTest.gd" id="1_f62ah"]
 [ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="2_q0vat"]
-[ext_resource type="PackedScene" uid="uid://lhdr5xtodus3" path="res://Scenes/scout.tscn" id="4_f62ah"]
+[ext_resource type="PackedScene" uid="uid://b6moaxr0hdwch" path="res://Scenes/scout.tscn" id="4_f62ah"]
+[ext_resource type="PackedScene" uid="uid://eytxu2h0wtn3" path="res://Scenes/asteroid.tscn" id="4_y4xos"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ys1qc"]
 size = Vector2(82, 86)
@@ -89,3 +90,9 @@ shape = SubResource("WorldBoundaryShape2D_5s13b")
 
 [node name="Scout" parent="." instance=ExtResource("4_f62ah")]
 position = Vector2(-1, -2)
+
+[node name="Asteroid" parent="." instance=ExtResource("4_y4xos")]
+position = Vector2(-196, -47)
+
+[node name="Asteroid2" parent="." instance=ExtResource("4_y4xos")]
+position = Vector2(-194, 75)
