@@ -1,9 +1,9 @@
 extends RigidBody2D
 
-@onready var sprite = $Sprite
+@onready var sprite: Sprite2D = $Sprite
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-var classes = [
+var classes: Array = [
 	{
 		"type":"light",
 		"health" : 20,
@@ -30,11 +30,12 @@ var classes = [
 	}
 ]
 
-var health
+var health: float
 
-var weights = PackedFloat32Array([10, 2, 1, 0.5])
+var weights: PackedFloat32Array = PackedFloat32Array([10, 2, 1, 0.5])
 
 func _ready() -> void:
+	#randomly selecting a class and assigning its stats to self
 	var selfStats = classes[rng.rand_weighted(weights)]
 	health = selfStats.health
 	mass = mass * selfStats.scale
@@ -43,7 +44,7 @@ func _ready() -> void:
 	var speed = Vector2(randi_range(-selfStats.maxSpeed,selfStats.maxSpeed),randi_range(-selfStats.maxSpeed,selfStats.maxSpeed)).limit_length(selfStats.maxSpeed)
 	apply_central_impulse(speed)
 
-func damage(damageAmount):
+func damage(damageAmount) -> void:
 	if damageAmount < health:
 		health -= damageAmount
 	else:

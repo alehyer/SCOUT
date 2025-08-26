@@ -96,7 +96,7 @@ func _on_body_exited(body:Node2D) -> void:
 	if body != scoutNode and wasChasing:
 		state = "chaseScout"
 		firingInterval.start()
-	else:
+	elif body != scoutNode and !wasChasing:
 		state = "idle"
 
 func _on_firing_interval_timeout() -> void:

@@ -1,16 +1,19 @@
 extends Node2D
 
 
-@onready var speedLabel = $SpeedLabel
-@onready var shieldLabel = $ShieldLabel
-@onready var shieldCooldownLabel = $ShieldCooldownLabel
-@onready var healthLabel = $HealthLabel
-@onready var fuelLabel = $FuelLabel
-@onready var scout = $Scout
+@onready var speedLabel: Label = $CanvasLayer/SpeedLabel
+@onready var shieldLabel: Label = $CanvasLayer/ShieldLabel
+@onready var shieldCooldownLabel: Label = $CanvasLayer/ShieldCooldownLabel
+@onready var healthLabel: Label = $CanvasLayer/HealthLabel
+@onready var fuelLabel: Label = $CanvasLayer/FuelLabel
+@onready var scout: MovingBody = $Scout
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	#assigning scout as scoutNode for each alien (used in chase AI)
+	for nodes in get_children():
+		if nodes.is_in_group("alien"):
+			nodes.scoutNode = scout
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

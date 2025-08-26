@@ -1,15 +1,19 @@
 extends Area2D
 
-@export var damageAmount: int = 500
-@export var speed: float = 100.0  # pixels per second
+@export var damageAmount: int
+@export var speed: float
 
-var direction: Vector2 = Vector2.LEFT  # default
+@onready var ttlTimer: Timer = $TTL
+
+var direction: Vector2 = Vector2.ZERO  # default
 
 func _process(delta):
 	position += direction * speed * delta
 
-func onHitDetection(body):
-	print("Hit:", body.name)
+func onHitDetection(body) -> void:
 	if body.has_method("damage"):
 		body.damage(damageAmount)
+		queue_free()
+
+func _on_ttl_timeout() -> void:
 	queue_free()

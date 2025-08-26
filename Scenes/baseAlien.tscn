@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://bm1jricqwctdj"]
+[gd_scene load_steps=6 format=3 uid="uid://bl38ru0a8b45s"]
 
 [ext_resource type="Script" uid="uid://bqscmt0ed2vm2" path="res://Scenes/Scripts/baseAlien.gd" id="1_7yohh"]
 [ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="2_8q21f"]
@@ -17,6 +17,7 @@ physics_material_override = SubResource("PhysicsMaterial_7yohh")
 gravity_scale = 0.0
 contact_monitor = true
 max_contacts_reported = 3
+linear_damp = 1.0
 script = ExtResource("1_7yohh")
 dodgeStrength = 80
 
