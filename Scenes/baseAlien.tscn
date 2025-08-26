@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://bm1jricqwctdj"]
+
+[ext_resource type="Script" uid="uid://bqscmt0ed2vm2" path="res://Scenes/Scripts/baseAlien.gd" id="1_7yohh"]
+[ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="2_8q21f"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7yohh"]
+friction = 0.0
+bounce = 0.6
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8t6ug"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7yohh"]
+radius = 101.02
+
+[node name="BaseAlien" type="RigidBody2D" groups=["alien"]]
+physics_material_override = SubResource("PhysicsMaterial_7yohh")
+gravity_scale = 0.0
+contact_monitor = true
+max_contacts_reported = 3
+script = ExtResource("1_7yohh")
+dodgeStrength = 80
+
+[node name="Sprite" type="Sprite2D" parent="."]
+self_modulate = Color(1, 0, 0, 1)
+position = Vector2(-2.38419e-07, 1)
+rotation = 0.785398
+scale = Vector2(1.6875, 1.6875)
+texture = ExtResource("2_8q21f")
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_8t6ug")
+
+[node name="Shield Cooldown" type="Timer" parent="."]
+one_shot = true
+
+[node name="Firing Interval" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="Bullet Spawn Node" type="Node2D" parent="."]
+
+[node name="Bullet Spawn Marker" type="Marker2D" parent="Bullet Spawn Node"]
+position = Vector2(16, 0)
+
+[node name="Scout Detection" type="Area2D" parent="."]
+
+[node name="Collider" type="CollisionShape2D" parent="Scout Detection"]
+shape = SubResource("CircleShape2D_7yohh")
+
+[connection signal="timeout" from="Firing Interval" to="." method="_on_firing_interval_timeout"]
+[connection signal="body_entered" from="Scout Detection" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Scout Detection" to="." method="_on_body_exited"]

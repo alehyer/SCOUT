@@ -14,6 +14,11 @@ config/name="SCOUT"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[global_group]
+
+alien="bogos binted?"
+asteroid="space rock"
+
 [input]
 
 move_up={
