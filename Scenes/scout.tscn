@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://b6moaxr0hdwch"]
+[gd_scene load_steps=5 format=3 uid="uid://c3ria4e8rueq1"]
 
 [ext_resource type="Script" uid="uid://3coqvxl1bgq0" path="res://Scenes/Scripts/scout.gd" id="1_4uvuf"]
 [ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="1_7fc5b"]
@@ -16,6 +16,7 @@ contact_monitor = true
 max_contacts_reported = 3
 linear_damp_mode = 1
 script = ExtResource("1_4uvuf")
+COLLISION_DAMAGE_RATE = 0.1
 
 [node name="Sprite" type="Sprite2D" parent="."]
 position = Vector2(-2.38419e-07, 1)
@@ -28,4 +29,7 @@ shape = SubResource("CircleShape2D_4uvuf")
 [node name="Shield Cooldown" type="Timer" parent="."]
 one_shot = true
 
-[connection signal="timeout" from="Shield Cooldown" to="." method="_on_shield_cooldown_timeout"]
+[node name="Bullet Spawn Node" type="Node2D" parent="."]
+
+[node name="Bullet Spawn Marker" type="Marker2D" parent="Bullet Spawn Node"]
+position = Vector2(16, 0)

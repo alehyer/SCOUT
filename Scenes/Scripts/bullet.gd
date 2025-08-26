@@ -1,0 +1,15 @@
+extends Area2D
+
+@export var damageAmount: int = 500
+@export var speed: float = 100.0  # pixels per second
+
+var direction: Vector2 = Vector2.LEFT  # default
+
+func _process(delta):
+	position += direction * speed * delta
+
+func onHitDetection(body):
+	print("Hit:", body.name)
+	if body.has_method("damage"):
+		body.damage(damageAmount)
+	queue_free()
