@@ -23,7 +23,7 @@ func _physics_process(delta: float) -> void:
 
 	if (xDirection or yDirection) and flightModule.fuel > 0 and linear_velocity.length() <= flightModule.maxSpeed:
 		apply_central_force(Vector2(xDirection, yDirection)*flightModule.accelerationRate)
-		flightModule.fuel -= 1
+		flightModule.fuel -= 10 * delta
 	
 	if get_colliding_bodies() != []:
 		damage(COLLISION_DAMAGE_RATE * linear_velocity.length())
