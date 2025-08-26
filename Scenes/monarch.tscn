@@ -1,13 +1,12 @@
-[gd_scene load_steps=19 format=3 uid="uid://cpo7a1icjhsqy"]
+[gd_scene load_steps=17 format=3 uid="uid://cpo7a1icjhsqy"]
 
 [ext_resource type="Script" uid="uid://dvj4d1gaxm2ls" path="res://Scenes/Scripts/monarch.gd" id="1_m8eg8"]
 [ext_resource type="Script" uid="uid://bc1oe0hov2040" path="res://Scenes/Scripts/shield.gd" id="2_a51py"]
 [ext_resource type="Texture2D" uid="uid://b84rqfjyr0ljn" path="res://Assets/Spaceship Spritesheet.png" id="2_jpmw1"]
 [ext_resource type="Texture2D" uid="uid://bcjlbo7kub5y2" path="res://Assets/redblue (3).png" id="5_s1e6p"]
 [ext_resource type="Texture2D" uid="uid://cq7p0otycu0u0" path="res://Assets/redblue (2).png" id="6_j2tpf"]
-[ext_resource type="Script" uid="uid://dcg6jfm88h8cl" path="res://Scenes/Scripts/bullet.gd" id="6_plj3s"]
 [ext_resource type="Script" uid="uid://dgdjvc5h5xlgo" path="res://Scenes/Scripts/turret.gd" id="6_s1e6p"]
-[ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="7_jg6qu"]
+[ext_resource type="Script" uid="uid://dce60qaic5khm" path="res://Scenes/Scripts/comms.gd" id="9_j2tpf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6hpl2"]
 size = Vector2(689.906, 347)
@@ -32,7 +31,7 @@ atlas = ExtResource("6_j2tpf")
 region = Rect2(13, 22, 111, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jg6qu"]
-size = Vector2(34, 35)
+size = Vector2(25, 38)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j2tpf"]
 atlas = ExtResource("5_s1e6p")
@@ -42,10 +41,7 @@ region = Rect2(13, 47, 111, 8)
 atlas = ExtResource("6_j2tpf")
 region = Rect2(13, 22, 111, 8)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_s1e6p"]
-size = Vector2(10, 33.75)
-
-[node name="monarch" type="Node2D"]
+[node name="monarch" type="StaticBody2D"]
 script = ExtResource("1_m8eg8")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -55,23 +51,21 @@ texture = ExtResource("2_jpmw1")
 region_enabled = true
 region_rect = Rect2(128, 132, 128, 59)
 
-[node name="ShipHitBox" type="Area2D" parent="."]
-
-[node name="ShipCollision" type="CollisionShape2D" parent="ShipHitBox"]
+[node name="ShipCollision" type="CollisionShape2D" parent="."]
 position = Vector2(354, 318)
 shape = SubResource("RectangleShape2D_6hpl2")
 
-[node name="ShieldHitBox" type="Area2D" parent="."]
+[node name="Shield" type="Area2D" parent="."]
 script = ExtResource("2_a51py")
 
-[node name="ShieldCollision" type="CollisionShape2D" parent="ShieldHitBox"]
+[node name="ShieldCollision" type="CollisionShape2D" parent="Shield"]
 position = Vector2(354, 318)
 shape = SubResource("RectangleShape2D_plj3s")
 
-[node name="ShieldBarNode" type="Node2D" parent="ShieldHitBox"]
+[node name="ShieldBarNode" type="Node2D" parent="Shield"]
 scale = Vector2(5.66, 5.66)
 
-[node name="ShieldBar" type="TextureProgressBar" parent="ShieldHitBox/ShieldBarNode"]
+[node name="ShieldBar" type="TextureProgressBar" parent="Shield/ShieldBarNode"]
 offset_left = 3.88693
 offset_top = 7.24382
 offset_right = 114.887
@@ -94,8 +88,8 @@ texture_over = SubResource("AtlasTexture_jpmw1")
 texture_progress = SubResource("AtlasTexture_plj3s")
 metadata/_edit_use_anchors_ = true
 
-[node name="Turret" type="Node2D" parent="."]
-position = Vector2(694.75, 300)
+[node name="Turret" type="StaticBody2D" parent="." groups=["monarch"]]
+position = Vector2(694.75, 217.28)
 script = ExtResource("6_s1e6p")
 
 [node name="Sprite2D" type="Sprite2D" parent="Turret"]
@@ -103,9 +97,7 @@ texture = ExtResource("2_jpmw1")
 region_enabled = true
 region_rect = Rect2(2, 70, 60, 50)
 
-[node name="TurretHitBox" type="Area2D" parent="Turret"]
-
-[node name="TurretCollision" type="CollisionShape2D" parent="Turret/TurretHitBox"]
+[node name="TurretCollision" type="CollisionShape2D" parent="Turret"]
 position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_jg6qu")
 
@@ -114,57 +106,28 @@ offset_left = -55.12
 offset_top = -40.0
 offset_right = 55.88
 offset_bottom = -32.0
+max_value = 250.0
 texture_over = SubResource("AtlasTexture_j2tpf")
 texture_progress = SubResource("AtlasTexture_kwwpp")
 
-[node name="Bullet" type="Area2D" parent="." groups=["bullet"]]
-position = Vector2(0, -36.3)
-script = ExtResource("6_plj3s")
+[node name="Comms" type="StaticBody2D" parent="."]
+position = Vector2(694.75, 342.08)
+script = ExtResource("9_j2tpf")
 
-[node name="Sprite2D" type="Sprite2D" parent="Bullet"]
-position = Vector2(940.556, 333)
-rotation = 1.5708
-scale = Vector2(1, 3.07091)
-texture = ExtResource("7_jg6qu")
-region_rect = Rect2(66, 77, 60, 44)
+[node name="Sprite2D" type="Sprite2D" parent="Comms"]
+texture = ExtResource("2_jpmw1")
+region_enabled = true
+region_rect = Rect2(67, 13, 58, 41)
 
-[node name="BulletCollision" type="CollisionShape2D" parent="Bullet"]
-position = Vector2(942.125, 333)
-rotation = 1.5708
-shape = SubResource("RectangleShape2D_s1e6p")
+[node name="CommsCollision" type="CollisionShape2D" parent="Comms"]
+position = Vector2(-0.25, -2.07999)
+shape = SubResource("RectangleShape2D_jg6qu")
 
-[node name="Bullet2" type="Area2D" parent="." groups=["bullet"]]
-position = Vector2(73.89, -36.3)
-script = ExtResource("6_plj3s")
-
-[node name="Sprite2D" type="Sprite2D" parent="Bullet2"]
-position = Vector2(940.556, 333)
-rotation = 1.5708
-scale = Vector2(1, 3.07091)
-texture = ExtResource("7_jg6qu")
-region_rect = Rect2(66, 77, 60, 44)
-
-[node name="BulletCollision" type="CollisionShape2D" parent="Bullet2"]
-position = Vector2(942.125, 333)
-rotation = 1.5708
-shape = SubResource("RectangleShape2D_s1e6p")
-
-[node name="Bullet3" type="Area2D" parent="." groups=["bullet"]]
-position = Vector2(150.09, -36.3)
-script = ExtResource("6_plj3s")
-
-[node name="Sprite2D" type="Sprite2D" parent="Bullet3"]
-position = Vector2(940.556, 333)
-rotation = 1.5708
-scale = Vector2(1, 3.07091)
-texture = ExtResource("7_jg6qu")
-region_rect = Rect2(66, 77, 60, 44)
-
-[node name="BulletCollision" type="CollisionShape2D" parent="Bullet3"]
-position = Vector2(942.125, 333)
-rotation = 1.5708
-shape = SubResource("RectangleShape2D_s1e6p")
-
-[connection signal="area_entered" from="ShipHitBox" to="." method="onHitDetection"]
-[connection signal="area_entered" from="ShieldHitBox" to="ShieldHitBox" method="onHitDetection"]
-[connection signal="area_entered" from="Turret/TurretHitBox" to="Turret" method="onHitDetection"]
+[node name="CommsHealthBar" type="TextureProgressBar" parent="Comms"]
+offset_left = -55.12
+offset_top = -40.0
+offset_right = 55.88
+offset_bottom = -32.0
+max_value = 250.0
+texture_over = SubResource("AtlasTexture_j2tpf")
+texture_progress = SubResource("AtlasTexture_kwwpp")

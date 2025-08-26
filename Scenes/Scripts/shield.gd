@@ -58,9 +58,3 @@ func updateShieldBar():
 # Callback after timeout signal
 func _onCooldownTimeout():
 	canRegen = true
-
-func onHitDetection(area: Area2D):
-	if area.is_in_group("bullet"):
-		print("shield bullet hit")
-		monarch.damage(area.damageAmount)
-		area.queue_free()

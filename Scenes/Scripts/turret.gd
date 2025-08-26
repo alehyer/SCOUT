@@ -5,7 +5,7 @@ var health: int
 var isDestroyed: bool = false
 
 @onready var healthBar = $TurretHealthBar
-@onready var hitbox = $TurretHitBox   # The Area2D for detecting hits
+@onready var hitbox = $TurretCollision	# The Area2D for detecting hits
 
 func _ready():
 	health = maxHealth
@@ -25,25 +25,16 @@ func damage(damageValue: int):
 		destroy()
 
 func repair(repairValue: int):
-	if isDestroyed:
-		return
-
 	health += repairValue
 	if health > maxHealth:
 		health = maxHealth
 	updateHealthBar()
+	hitbox.set_deferred("disabled", false)
 
 func updateHealthBar():
 	healthBar.value = health
 
 func destroy():
 	isDestroyed = true
-	hitbox.set_deferred("monitoring", false)
-	hitbox.set_deferred("monitorable", false)
+	hitbox.set_deferred("disabled", true)
 	$Sprite2D.modulate = Color(1, 0.3, 0.3)  # Tint red
-
-func onHitDetection(area: Area2D):
-	if area.is_in_group("bullet"):
-		print("turret bullet hit")
-		damage(area.damageAmount)
-		area.queue_free()

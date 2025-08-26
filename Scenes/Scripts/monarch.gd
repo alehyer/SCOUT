@@ -1,11 +1,11 @@
-extends Node2D
+extends StaticBody2D
 
 @export var maxHealth: int = 1000
 var health: int
 var isDestroyed: bool = false
 
 @onready var healthBar = $HealthBarNode/HealthBar
-@onready var shield = $ShieldHitBox
+@onready var shield = $Shield
 
 func _ready():
 	health = maxHealth
@@ -49,9 +49,3 @@ func destroy():
 	isDestroyed = true
 	shield.canRegen = false
 	shield.set_process(false)
-
-func onHitDetection(area: Area2D):
-	if area.is_in_group("bullet"):
-		print("monarch bullet hit")
-		damage(area.damageAmount)
-		area.queue_free()

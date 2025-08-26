@@ -1,9 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://qlueo82n2n11"]
+[gd_scene load_steps=4 format=3 uid="uid://qlueo82n2n11"]
 
 [ext_resource type="Script" uid="uid://cuugf2ysrtwwg" path="res://Scenes/Scripts/game.gd" id="1_ebmjs"]
-[ext_resource type="PackedScene" uid="uid://cpo7a1icjhsqy" path="res://Scenes/monarch.tscn" id="2_wrm1d"]
+[ext_resource type="PackedScene" path="res://Scenes/monarch.tscn" id="2_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://dok0rbde8u40l" path="res://Scenes/scout.tscn" id="3_wrm1d"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_ebmjs")
 
 [node name="Monarch" parent="." instance=ExtResource("2_wrm1d")]
+
+[node name="Scout" parent="." instance=ExtResource("3_wrm1d")]
+position = Vector2(965, 281)
