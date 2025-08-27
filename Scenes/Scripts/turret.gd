@@ -1,26 +1,69 @@
 extends Node2D
 
 @export var maxHealth: int = 250
-var health: int
-var isDestroyed: bool = false
+@export var attackRange: float = 300.0     # max range of ray
+@export var damageInterval: float = 1.0    # seconds between ticks
+@export var damageValue: int = 10          # ray damage per tick
 
 @onready var healthBar = $TurretHealthBar
-@onready var hitbox = $TurretCollision	# The Area2D for detecting hits
+@onready var hitbox = $TurretCollision
+@onready var bulletSpawnNode = $"Bullet Spawn Node"
+@onready var bulletSpawnMarker = $"Bullet Spawn Node/Bullet Spawn Marker"
+@onready var monarch = get_parent()
+@onready var ray: RayCast2D = $RayCast2D
+@onready var damageTimer: Timer = Timer.new()
+
+var health: int
+var isDestroyed: bool = false
+var bullet = preload("res://Scenes/bullet.tscn")
+var enemies
+var closestEnemy
+var direction
 
 func _ready():
 	health = maxHealth
 	updateHealthBar()
 
+	# setup timer for ray damage
+	damageTimer.wait_time = damageInterval
+	damageTimer.one_shot = false
+	damageTimer.timeout.connect(_on_damage_timer_timeout)
+	add_child(damageTimer)
+	damageTimer.start()
+
+func _physics_process(delta: float) -> void:
+	var turret = monarch.turret
+	enemies = get_tree().get_nodes_in_group("alien")
+	closestEnemy = enemies[0]
+	
+	for enemy in enemies:
+		if global_position.distance_to(enemy.global_position) < global_position.distance_to(closestEnemy.global_position):
+			closestEnemy = enemy
+	
+	
+	if closestEnemy:
+		look_at(closestEnemy.global_position)
+
+	# keep ray length aligned to turret aim
+	ray.target_position = Vector2(attackRange, 0)
+
+func _on_damage_timer_timeout():
+	if isDestroyed:
+		return
+	if ray.is_colliding():
+		var collider = ray.get_collider()
+		if collider and collider.is_in_group("alien"):
+			if global_position.distance_to(collider.global_position) <= attackRange:
+				if collider.has_method("damage"):
+					collider.damage(damageValue)
+
 func damage(damageValue: int):
 	if isDestroyed:
 		return
-
-	# Apply damage directly (no shield on turret)
 	health -= damageValue
 	if health < 0:
 		health = 0
 	updateHealthBar()
-
 	if health <= 0:
 		destroy()
 

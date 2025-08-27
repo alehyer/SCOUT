@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://qlueo82n2n11"]
+[gd_scene load_steps=5 format=3 uid="uid://qlueo82n2n11"]
 
 [ext_resource type="Script" uid="uid://cuugf2ysrtwwg" path="res://Scenes/Scripts/game.gd" id="1_ebmjs"]
-[ext_resource type="PackedScene" path="res://Scenes/monarch.tscn" id="2_wrm1d"]
-[ext_resource type="PackedScene" uid="uid://dok0rbde8u40l" path="res://Scenes/scout.tscn" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://bo5cbic20r0pb" path="res://Scenes/monarch.tscn" id="2_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://c3ria4e8rueq1" path="res://Scenes/scout.tscn" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://oie18y2uc85t" path="res://Scenes/baseAlien.tscn" id="4_3dryh"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_ebmjs")
@@ -10,4 +11,32 @@ script = ExtResource("1_ebmjs")
 [node name="Monarch" parent="." instance=ExtResource("2_wrm1d")]
 
 [node name="Scout" parent="." instance=ExtResource("3_wrm1d")]
-position = Vector2(965, 281)
+position = Vector2(272, -205)
+
+[node name="Camera2D" type="Camera2D" parent="Scout"]
+zoom = Vector2(0.66, 0.66)
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="BaseAlien" parent="." instance=ExtResource("4_3dryh")]
+position = Vector2(-247, -1121)
+
+[node name="BaseAlien2" parent="." instance=ExtResource("4_3dryh")]
+position = Vector2(-32, 789)
+
+[node name="BaseAlien3" parent="." instance=ExtResource("4_3dryh")]
+position = Vector2(-1131, 9)
+
+[node name="BaseAlien4" parent="." instance=ExtResource("4_3dryh")]
+position = Vector2(1075, 19)
+
+[node name="BaseAlien5" parent="." instance=ExtResource("4_3dryh")]
+position = Vector2(-857, -620)
+
+[node name="BaseAlien6" parent="." instance=ExtResource("4_3dryh")]
+position = Vector2(770, -628)
+
+[node name="BaseAlien7" parent="." instance=ExtResource("4_3dryh")]
+position = Vector2(1403, -206)

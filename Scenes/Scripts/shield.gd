@@ -1,8 +1,8 @@
 extends Area2D
 
-@export var maxShield: int = 1000
-@export var regenRate: float = 200.0
-@export var cooldownTime: float = 2.5
+@export var maxShield: int
+@export var regenRate: float
+@export var cooldownTime: float
 
 var shield: float
 var canRegen: bool = false
@@ -12,7 +12,14 @@ var canAbsorb: bool = true
 @onready var shieldBar = $ShieldBarNode/ShieldBar
 @onready var cooldownTimer: Timer = Timer.new()
 
+
 func _ready():
+
+	# Initializing values based on defense module
+	maxShield = monarch.defenseModule.maxShield
+	regenRate = monarch.defenseModule.shieldRechargeRate
+	cooldownTime = monarch.defenseModule.shieldCooldown
+
 	shield = maxShield
 	updateShieldBar()
 	

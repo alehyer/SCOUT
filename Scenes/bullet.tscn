@@ -1,26 +1,42 @@
-[gd_scene load_steps=4 format=3 uid="uid://bb2kcqowk28p0"]
+[gd_scene load_steps=5 format=3 uid="uid://byoiyfxn2urwl"]
 
 [ext_resource type="Script" uid="uid://dcg6jfm88h8cl" path="res://Scenes/Scripts/bullet.gd" id="1_oduel"]
-[ext_resource type="Texture2D" uid="uid://g6uose3e57xo" path="res://Assets/laser-3.png" id="2_oduel"]
+[ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="2_ycag2"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ycag2"]
-radius = 3.0
-height = 16.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6afsh"]
+size = Vector2(58, 20)
 
-[node name="Bullet" type="Area2D"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_oduel"]
+radius = 400.0
+
+[node name="bullet" type="Area2D"]
+scale = Vector2(0.17, 0.17)
 script = ExtResource("1_oduel")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(-1.52588e-05, 0)
-rotation = -1.5708
-scale = Vector2(0.46875, 0.261363)
-texture = ExtResource("2_oduel")
+position = Vector2(-7.15256e-07, 2.08616e-07)
+scale = Vector2(5.75, 1.81818)
+texture = ExtResource("2_ycag2")
 region_enabled = true
-region_rect = Rect2(24, 24, 32, 88)
+region_rect = Rect2(3, 2, 10, 11)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-rotation = -1.5708
-shape = SubResource("CapsuleShape2D_ycag2")
+scale = Vector2(1e-05, 1e-05)
+shape = SubResource("RectangleShape2D_6afsh")
+
+[node name="TTL" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="Blast Radius" type="Area2D" parent="."]
+monitoring = false
+monitorable = false
+
+[node name="Collider" type="CollisionShape2D" parent="Blast Radius"]
+shape = SubResource("CircleShape2D_oduel")
 
 [connection signal="area_entered" from="." to="." method="onHitDetection"]
 [connection signal="body_entered" from="." to="." method="onHitDetection"]
+[connection signal="timeout" from="TTL" to="." method="_on_ttl_timeout"]
+[connection signal="body_entered" from="Blast Radius" to="." method="_on_blast_radius_body_entered"]

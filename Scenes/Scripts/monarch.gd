@@ -7,6 +7,22 @@ var isDestroyed: bool = false
 @onready var healthBar = $HealthBarNode/HealthBar
 @onready var shield = $Shield
 
+# Upgradeable modules
+var defenseModule = {
+	"maxHealth" : 1000,
+	"maxShield" : 1000,
+	"shieldCooldown" : 2.5,
+	"shieldRechargeRate" : 200,
+}
+
+var turret = {
+	"bullet_type" : "light",
+	"damage" : 100,
+	"speed" : 200,
+	"cooldown" : 0.5,
+	"canShoot": true
+}
+
 func _ready():
 	health = maxHealth
 	updateHealthBar()
