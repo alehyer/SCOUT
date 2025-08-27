@@ -11,6 +11,7 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 @onready var healthBar = $HealthBarNode/HealthBar
 @onready var shieldBar = $ShieldBarNode/ShieldBar
 var bullet = preload("res://Scenes/bullet.tscn")
+var item = preload("res://Scenes/item.tscn")
 
 #modules
 var defenseModule = {
@@ -33,11 +34,11 @@ var flightModule = {
 var primaryWeapon = {
 	"bulletType" : "light",
 	"extraStat" : 5,
-	"damage" : 300,
+	"damage" : 50,
 	"speed" : 800,
-	"cooldown" : 0,
-	"recoil" : (0)*flightModule.maxSpeed,
-	"spread" : 0.1,
+	"cooldown" : 0.1,
+	"recoil" : 0,
+	"spread" : 0.01,
 	"canShoot": true
 }
 
@@ -47,19 +48,31 @@ var secondaryWeapon = {
 	"damage" : 500,
 	"speed" : 100,
 	"cooldown" : 3,
-	"recoil" : 0.8*flightModule.maxSpeed,
+	"recoil" : 0.8,
 	"spread" : 0.1,
 	"canShoot": true
 }
 
-var inventoryModule
+var inventoryModule: Dictionary = {
+	"equippedModules" : {
+		"equippedDefense" : "defaultDefense",
+		"equippedFlight" : "defaultFlight",
+		"equippedInventory" : "defaultInventory",
+		"equippedPrimaryWeapon" : "defaultPrimary",
+		"equippedSecondaryWeapon" : "defaultSecondary"
+	},
+	"inventory" : [],
+	"maxSize" : 10
+}
 
 func _ready():
-	defenseModule.health = defenseModule.maxHealth
-	defenseModule.shield = defenseModule.maxShield
+	defenseModule = Globals.upgradeModules[inventoryModule.equippedModules.equippedDefense]
+	flightModule = Globals.upgradeModules[inventoryModule.equippedModules.equippedFlight]
+	inventoryModule.maxSize = Globals.upgradeModules[inventoryModule.equippedModules.equippedInventory]
+	primaryWeapon = Globals.upgradeModules[inventoryModule.equippedModules.equippedPrimaryWeapon]
+	secondaryWeapon = Globals.upgradeModules[inventoryModule.equippedModules.equippedSecondaryWeapon]
+
 	updateBars()
-	flightModule.fuel = flightModule.maxFuel
-	shieldCooldownTimer.wait_time = defenseModule.shieldCooldown
 	shieldCooldownTimer.timeout.connect(_on_shield_cooldown_timeout)
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
@@ -88,7 +101,7 @@ func shoot(weaponModule: Dictionary, direction: Vector2) -> void:
 	bulletInstance.global_position = bulletSpawnMarker.global_position
 	bulletInstance.rotation = bulletSpawnNode.rotation
 	get_tree().root.add_child(bulletInstance)
-	apply_central_impulse(-direction*weaponModule.recoil)
+	apply_central_impulse(-direction*(weaponModule.recoil*flightModule.maxSpeed))
 	#bullet firing cooldown (between subsequent continuous shots)
 	weaponModule.canShoot = false
 	await get_tree().create_timer(weaponModule.cooldown).timeout

@@ -1,11 +1,12 @@
-[gd_scene load_steps=13 format=3 uid="uid://dan5d4uxdeqh0"]
+[gd_scene load_steps=14 format=3 uid="uid://dan5d4uxdeqh0"]
 
 [ext_resource type="Script" uid="uid://bnk1okl38cbme" path="res://Scenes/Scripts/scoutTest.gd" id="1_f62ah"]
 [ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="2_q0vat"]
 [ext_resource type="Script" uid="uid://bgkfj0egelq41" path="res://Scenes/Scripts/rock.gd" id="3_0e2s3"]
 [ext_resource type="PackedScene" uid="uid://c3ria4e8rueq1" path="res://Scenes/scout.tscn" id="4_f62ah"]
-[ext_resource type="PackedScene" uid="uid://bl38ru0a8b45s" path="res://Scenes/baseAlien.tscn" id="5_y4xos"]
+[ext_resource type="PackedScene" uid="uid://oie18y2uc85t" path="res://Scenes/baseAlien.tscn" id="5_y4xos"]
 [ext_resource type="Texture2D" uid="uid://dohg3151ser8k" path="res://Assets/gridBG.png" id="6_0e2s3"]
+[ext_resource type="PackedScene" uid="uid://0ngiwsomiy70" path="res://Scenes/item.tscn" id="6_5s13b"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_f62ah"]
 font_size = 25
@@ -109,10 +110,26 @@ shape = SubResource("WorldBoundaryShape2D_0e2s3")
 position = Vector2(576, 0)
 shape = SubResource("WorldBoundaryShape2D_5s13b")
 
+[node name="Item" parent="." instance=ExtResource("6_5s13b")]
+position = Vector2(-758, 118)
+itemType = "upgradeModule"
+itemName = "Chug Jug"
+
+[node name="Item2" parent="." instance=ExtResource("6_5s13b")]
+position = Vector2(-726, 142)
+itemType = "upgradeModule"
+itemName = "Chug Jug"
+
+[node name="Item3" parent="." instance=ExtResource("6_5s13b")]
+position = Vector2(-662, 118)
+itemType = "scrap"
+itemName = "Chug Jug"
+
 [node name="Scout" parent="." instance=ExtResource("4_f62ah")]
 position = Vector2(-708, 1)
 
 [node name="Camera2D" type="Camera2D" parent="Scout"]
+zoom = Vector2(1.5, 1.5)
 
 [node name="BaseAlien" parent="." instance=ExtResource("5_y4xos")]
 position = Vector2(54, 0)
