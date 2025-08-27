@@ -36,7 +36,7 @@ var primaryWeapon = {
 	"damage" : 10,
 	"speed" : 100,
 	"cooldown" : 1,
-	"recoil" : 0.8*flightModule.maxSpeed,
+	"recoil" : (0)*flightModule.maxSpeed,
 	"spread" : 0,
 	"canShoot": true
 }

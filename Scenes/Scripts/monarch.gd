@@ -11,15 +11,16 @@ var isDestroyed: bool = false
 var defenseModule = {
 	"maxHealth" : 1000,
 	"maxShield" : 1000,
+	"maxTurretHealth": 250,
+	"maxCommsLinkHealth": 250,
 	"shieldCooldown" : 2.5,
 	"shieldRechargeRate" : 200,
 }
 
 var turret = {
-	"damage" : 100,
-	"speed" : 200,
+	"damage" : 50,
+	"range": 500,
 	"cooldown" : 0.5,
-	"canShoot": true
 }
 
 func _ready():

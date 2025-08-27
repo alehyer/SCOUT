@@ -1,9 +1,9 @@
 extends Node2D
 
-@export var maxHealth: int = 250
-@export var attackRange: float = 400.0
-@export var damageInterval: float = 1.0
+@export var maxHealth: int
+@export var damageInterval: float
 @export var damageValue: int = 10
+@export var attackRange: float
 
 @onready var healthBar = $TurretHealthBar
 @onready var hitbox = $TurretCollision
@@ -21,7 +21,12 @@ var closestEnemy
 var direction
 
 func _ready():
-	health = maxHealth
+	# init stats
+	health = monarch.defenseModule.maxTurretHealth
+	maxHealth = monarch.defenseModule.maxTurretHealth
+	damageValue = monarch.turret.damage
+	damageInterval = monarch.turret.cooldown
+	attackRange = monarch.turret.range
 	updateHealthBar()
 
 	# setup timer for ray damage

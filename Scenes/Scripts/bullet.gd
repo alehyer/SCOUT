@@ -35,10 +35,12 @@ func _process(delta):
 
 func onHitDetection(body) -> void:
 	if origin == "player" and body.is_in_group("ally"):
-		return # don't damage the mothership
+		queue_free() # don't damage the mothership
+		return
 
 	if origin == "alien" and body.is_in_group("alien"):
-		return # don't damage other aliens
+		queue_free() # don't damage other aliens
+		return
 	
 	if body.has_method("damage"):
 		if type == "light":

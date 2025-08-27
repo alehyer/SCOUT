@@ -2,6 +2,7 @@ extends MovingBody
 
 @export var dodgeStrength: int
 @export var defender: bool = false
+@export var offender: bool = false
 
 var scoutNode: MovingBody
 var monarchPosition: Vector2 = Vector2.ZERO
@@ -50,7 +51,10 @@ func _ready():
 	#assigning random classes to aliens
 	var selfStats = classes[rng.rand_weighted(weights)]
 	stopPoint = global_position
-	if defender:
+	if offender:
+		state = "chaseScout"
+		firingInterval.start()
+	elif defender:
 		state = "idle"
 	else:
 		state = "chaseMonarch"
@@ -100,6 +104,11 @@ func _on_body_entered(body:Node2D) -> void:
 			dodgeDirection = -global_position.direction_to(body.global_position)
 
 func _on_body_exited(body:Node2D) -> void:
+	if offender:
+		state = "chaseScout"
+		firingInterval.start()
+		return
+	
 	if body != scoutNode and wasChasing:
 		state = "chaseScout"
 		firingInterval.start()
