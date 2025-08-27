@@ -55,15 +55,19 @@ func _ready():
 	else:
 		state = "chaseMonarch"
 		firingInterval.start()
+		
+func _process(delta):
+	rechargeShield(delta)
 
 func _physics_process(delta):
+	
 	if state == "idle":
 		if linear_velocity.length() > 1:
 			pathfind(stopPoint)
 	elif state == "chaseMonarch":
 		pathfind(monarchPosition)
 		bulletSpawnNode.look_at(monarchPosition)
-		if primaryWeapon.canShoot and firingInterval.time_left > 0 and global_position.distance_to(monarchPosition) < 300:
+		if primaryWeapon.canShoot and firingInterval.time_left > 0 and global_position.distance_to(monarchPosition) < 1000:
 			shoot(primaryWeapon, (global_position.direction_to(monarchPosition)))
 	elif state == "chaseScout":
 		pathfind(scoutNode.global_position)
@@ -77,7 +81,7 @@ func death():
 	queue_free()
 
 func pathfind(targetPosition: Vector2) -> void:
-	if linear_velocity.length() <= flightModule.maxSpeed and (global_position.distance_to(targetPosition) > 200):
+	if linear_velocity.length() <= flightModule.maxSpeed and (global_position.distance_to(targetPosition) > 400):
 		apply_central_force(global_position.direction_to(targetPosition) * flightModule.accelerationRate)
 
 func dodge(targetDirection: Vector2) -> void:

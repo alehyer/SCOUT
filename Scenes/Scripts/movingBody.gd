@@ -7,8 +7,10 @@ class_name MovingBody
 @onready var shieldCooldownTimer = $"Shield Cooldown"
 @onready var bulletSpawnNode = $"Bullet Spawn Node"
 @onready var bulletSpawnMarker = $"Bullet Spawn Node/Bullet Spawn Marker"
-var bullet = preload("res://Scenes/bullet.tscn")
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+@onready var healthBar = $HealthBarNode/HealthBar
+@onready var shieldBar = $ShieldBarNode/ShieldBar
+var bullet = preload("res://Scenes/bullet.tscn")
 
 #modules
 var defenseModule = {
@@ -55,6 +57,7 @@ var inventoryModule
 func _ready():
 	defenseModule.health = defenseModule.maxHealth
 	defenseModule.shield = defenseModule.maxShield
+	updateBars()
 	flightModule.fuel = flightModule.maxFuel
 	shieldCooldownTimer.wait_time = defenseModule.shieldCooldown
 	shieldCooldownTimer.timeout.connect(_on_shield_cooldown_timeout)
@@ -104,8 +107,13 @@ func damage(damageAmount: float) -> void:
 			defenseModule.health -= remainingDamage
 		else:
 			death()
+	updateBars()
 	shieldCooldownTimer.start()
 	defenseModule.canRecharge = false
+	
+func updateBars():
+	healthBar.value = defenseModule.health
+	shieldBar.value = defenseModule.shield
 
 func death() -> void:
 	pass
@@ -119,3 +127,4 @@ func rechargeShield(delta) -> void:
 		defenseModule.shield += defenseModule.shieldRechargeRate * delta
 		if defenseModule.shield > defenseModule.maxShield:
 			defenseModule.shield = defenseModule.maxShield
+	updateBars()

@@ -1,7 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://bl38ru0a8b45s"]
+[gd_scene load_steps=12 format=3 uid="uid://oie18y2uc85t"]
 
 [ext_resource type="Script" uid="uid://bqscmt0ed2vm2" path="res://Scenes/Scripts/baseAlien.gd" id="1_7yohh"]
 [ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="2_8q21f"]
+[ext_resource type="Texture2D" uid="uid://bcjlbo7kub5y2" path="res://Assets/redblue (3).png" id="4_mohi7"]
+[ext_resource type="Texture2D" uid="uid://cq7p0otycu0u0" path="res://Assets/redblue (2).png" id="5_3hoiy"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7yohh"]
 friction = 0.0
@@ -11,6 +13,22 @@ bounce = 0.6
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7yohh"]
 radius = 101.02
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqv00"]
+atlas = ExtResource("4_mohi7")
+region = Rect2(13, 47, 111, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ek2rv"]
+atlas = ExtResource("5_3hoiy")
+region = Rect2(13, 22, 111, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8t6ug"]
+atlas = ExtResource("4_mohi7")
+region = Rect2(13, 54, 111, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mohi7"]
+atlas = ExtResource("5_3hoiy")
+region = Rect2(13, 29, 111, 8)
 
 [node name="BaseAlien" type="RigidBody2D" groups=["alien"]]
 physics_material_override = SubResource("PhysicsMaterial_7yohh")
@@ -47,6 +65,29 @@ position = Vector2(16, 0)
 
 [node name="Collider" type="CollisionShape2D" parent="Scout Detection"]
 shape = SubResource("CircleShape2D_7yohh")
+
+[node name="HealthBarNode" type="Node2D" parent="."]
+scale = Vector2(0.5, 0.5)
+
+[node name="HealthBar" type="TextureProgressBar" parent="HealthBarNode"]
+offset_left = -56.0
+offset_top = -42.0
+offset_right = 55.0
+offset_bottom = -34.0
+texture_over = SubResource("AtlasTexture_pqv00")
+texture_progress = SubResource("AtlasTexture_ek2rv")
+
+[node name="ShieldBarNode" type="Node2D" parent="." groups=["alien"]]
+position = Vector2(0, 0.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="ShieldBar" type="TextureProgressBar" parent="ShieldBarNode"]
+offset_left = -56.0
+offset_top = -50.0
+offset_right = 55.0
+offset_bottom = -42.0
+texture_over = SubResource("AtlasTexture_8t6ug")
+texture_progress = SubResource("AtlasTexture_mohi7")
 
 [connection signal="timeout" from="Firing Interval" to="." method="_on_firing_interval_timeout"]
 [connection signal="body_entered" from="Scout Detection" to="." method="_on_body_entered"]
