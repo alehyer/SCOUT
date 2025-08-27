@@ -8,6 +8,7 @@ class_name MovingBody
 @onready var bulletSpawnNode = $"Bullet Spawn Node"
 @onready var bulletSpawnMarker = $"Bullet Spawn Node/Bullet Spawn Marker"
 var bullet = preload("res://Scenes/bullet.tscn")
+var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 #modules
 var defenseModule = {
@@ -21,27 +22,31 @@ var defenseModule = {
 }
 
 var flightModule = {
-	"accelerationRate" : 200,
-	"maxSpeed" : 300,
+	"accelerationRate" : 305,
+	"maxSpeed" : 305,
 	"fuel" : 100,
-	"maxFuel" : 10000
+	"maxFuel" : 1000
 }
 
 var primaryWeapon = {
-	"bullet_type" : "light",
-	"damage" : 50,
-	"speed" : 300,
-	"cooldown" : 0.5,
-	"recoil" : 10,
+	"bulletType" : "light",
+	"extraStat" : 5,
+	"damage" : 300,
+	"speed" : 800,
+	"cooldown" : 0,
+	"recoil" : (0)*flightModule.maxSpeed,
+	"spread" : 0.1,
 	"canShoot": true
 }
 
 var secondaryWeapon = {
-	"bullet_type" : "light",
+	"bulletType" : "rocket",
+	"extraStat" : 800,
 	"damage" : 500,
 	"speed" : 100,
 	"cooldown" : 3,
-	"recoil" : 10,
+	"recoil" : 0.8*flightModule.maxSpeed,
+	"spread" : 0.1,
 	"canShoot": true
 }
 
@@ -67,15 +72,23 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 func shoot(weaponModule: Dictionary, direction: Vector2) -> void:
 	#bullet stat instantiation
 	var bulletInstance = bullet.instantiate()
+	bulletInstance.type = weaponModule.bulletType
+	bulletInstance.extraStat = weaponModule.extraStat
 	bulletInstance.damageAmount = weaponModule.damage
-	bulletInstance.speed = weaponModule.speed
-	bulletInstance.direction = direction
+	bulletInstance.speed = max(weaponModule.speed, weaponModule.speed + linear_velocity.length()) #done so that bullets dont feel slower when shot in the same direction as movement
+	bulletInstance.direction = direction.rotated(rng.randf_range(-weaponModule.spread, weaponModule.spread))
+	if weaponModule.bulletType == "shell":
+		bulletInstance.weaponModule = weaponModule
+		bulletInstance.shooter = self
+		bulletInstance.initialSpread = weaponModule.spread
+		bulletInstance.direction = direction
 	bulletInstance.global_position = bulletSpawnMarker.global_position
 	bulletInstance.rotation = bulletSpawnNode.rotation
 	get_tree().root.add_child(bulletInstance)
+	apply_central_impulse(-direction*weaponModule.recoil)
 	#bullet firing cooldown (between subsequent continuous shots)
 	weaponModule.canShoot = false
-	await get_tree().create_timer(primaryWeapon.cooldown).timeout
+	await get_tree().create_timer(weaponModule.cooldown).timeout
 	weaponModule.canShoot = true
 
 func damage(damageAmount: float) -> void:

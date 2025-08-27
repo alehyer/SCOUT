@@ -1,10 +1,13 @@
-[gd_scene load_steps=4 format=3 uid="uid://byoiyfxn2urwl"]
+[gd_scene load_steps=5 format=3 uid="uid://byoiyfxn2urwl"]
 
 [ext_resource type="Script" uid="uid://nsuvc4fruknc" path="res://Scenes/Scripts/bullet.gd" id="1_oduel"]
 [ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="2_ycag2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6afsh"]
 size = Vector2(58, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oduel"]
+radius = 788.586
 
 [node name="bullet" type="Area2D"]
 scale = Vector2(0.17, 0.17)
@@ -26,6 +29,14 @@ wait_time = 5.0
 one_shot = true
 autostart = true
 
+[node name="Blast Radius" type="Area2D" parent="."]
+monitoring = false
+monitorable = false
+
+[node name="Collider" type="CollisionShape2D" parent="Blast Radius"]
+shape = SubResource("CircleShape2D_oduel")
+
 [connection signal="area_entered" from="." to="." method="onHitDetection"]
 [connection signal="body_entered" from="." to="." method="onHitDetection"]
 [connection signal="timeout" from="TTL" to="." method="_on_ttl_timeout"]
+[connection signal="body_entered" from="Blast Radius" to="." method="_on_blast_radius_body_entered"]

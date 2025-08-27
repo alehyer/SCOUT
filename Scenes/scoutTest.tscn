@@ -1,10 +1,14 @@
-[gd_scene load_steps=11 format=3 uid="uid://dan5d4uxdeqh0"]
+[gd_scene load_steps=13 format=3 uid="uid://dan5d4uxdeqh0"]
 
 [ext_resource type="Script" uid="uid://bnk1okl38cbme" path="res://Scenes/Scripts/scoutTest.gd" id="1_f62ah"]
 [ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="2_q0vat"]
+[ext_resource type="Script" uid="uid://bgkfj0egelq41" path="res://Scenes/Scripts/rock.gd" id="3_0e2s3"]
 [ext_resource type="PackedScene" uid="uid://c3ria4e8rueq1" path="res://Scenes/scout.tscn" id="4_f62ah"]
-[ext_resource type="PackedScene" uid="uid://bdixq8nk0aklf" path="res://Scenes/asteroid.tscn" id="4_y4xos"]
 [ext_resource type="PackedScene" uid="uid://bl38ru0a8b45s" path="res://Scenes/baseAlien.tscn" id="5_y4xos"]
+[ext_resource type="Texture2D" uid="uid://dohg3151ser8k" path="res://Assets/gridBG.png" id="6_0e2s3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_f62ah"]
+font_size = 25
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ys1qc"]
 size = Vector2(82, 86)
@@ -27,6 +31,14 @@ normal = Vector2(-1, 0)
 [node name="test" type="Node2D"]
 script = ExtResource("1_f62ah")
 
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -9989.0
+offset_top = -4743.0
+offset_right = 7426.0
+offset_bottom = 6019.0
+texture = ExtResource("6_0e2s3")
+stretch_mode = 1
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="SpeedLabel" type="Label" parent="CanvasLayer"]
@@ -34,39 +46,45 @@ offset_left = 21.0
 offset_top = 22.0
 offset_right = 61.0
 offset_bottom = 45.0
+label_settings = SubResource("LabelSettings_f62ah")
 
 [node name="ShieldLabel" type="Label" parent="CanvasLayer"]
 offset_left = 21.0
-offset_top = 54.0
+offset_top = 62.0
 offset_right = 61.0
-offset_bottom = 77.0
-
-[node name="ShieldCooldownLabel" type="Label" parent="CanvasLayer"]
-offset_left = 21.0
-offset_top = 150.0
-offset_right = 61.0
-offset_bottom = 173.0
+offset_bottom = 85.0
+label_settings = SubResource("LabelSettings_f62ah")
 
 [node name="HealthLabel" type="Label" parent="CanvasLayer"]
 offset_left = 21.0
-offset_top = 86.0
+offset_top = 102.0
 offset_right = 61.0
-offset_bottom = 109.0
+offset_bottom = 125.0
+label_settings = SubResource("LabelSettings_f62ah")
 
 [node name="FuelLabel" type="Label" parent="CanvasLayer"]
 offset_left = 21.0
-offset_top = 118.0
+offset_top = 142.0
 offset_right = 61.0
-offset_bottom = 141.0
+offset_bottom = 165.0
+label_settings = SubResource("LabelSettings_f62ah")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="ShieldCooldownLabel" type="Label" parent="CanvasLayer"]
+offset_left = 21.0
+offset_top = 182.0
+offset_right = 61.0
+offset_bottom = 205.0
+label_settings = SubResource("LabelSettings_f62ah")
+
+[node name="Fake Monarch" type="StaticBody2D" parent="."]
 position = Vector2(192, 0)
+script = ExtResource("3_0e2s3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fake Monarch"]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_ys1qc")
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+[node name="Sprite2D" type="Sprite2D" parent="Fake Monarch"]
 scale = Vector2(8, 8)
 texture = ExtResource("2_q0vat")
 
@@ -92,27 +110,22 @@ position = Vector2(576, 0)
 shape = SubResource("WorldBoundaryShape2D_5s13b")
 
 [node name="Scout" parent="." instance=ExtResource("4_f62ah")]
-position = Vector2(81, 48)
+position = Vector2(-708, 1)
 
 [node name="Camera2D" type="Camera2D" parent="Scout"]
-zoom = Vector2(1.3, 1.3)
 
 [node name="BaseAlien" parent="." instance=ExtResource("5_y4xos")]
-position = Vector2(-130, -101)
+position = Vector2(54, 0)
+defender = true
+
+[node name="BaseAlien3" parent="." instance=ExtResource("5_y4xos")]
+position = Vector2(-358, -1)
+defender = true
+
+[node name="BaseAlien4" parent="." instance=ExtResource("5_y4xos")]
+position = Vector2(-560, 0)
 defender = true
 
 [node name="BaseAlien2" parent="." instance=ExtResource("5_y4xos")]
-position = Vector2(-200, 145)
+position = Vector2(-151, -1)
 defender = true
-
-[node name="Asteroid" parent="." instance=ExtResource("4_y4xos")]
-position = Vector2(20, -98)
-
-[node name="Asteroid2" parent="." instance=ExtResource("4_y4xos")]
-position = Vector2(-118, 34)
-
-[node name="Asteroid3" parent="." instance=ExtResource("4_y4xos")]
-position = Vector2(-265, -101)
-
-[node name="Asteroid4" parent="." instance=ExtResource("4_y4xos")]
-position = Vector2(-118, -243)

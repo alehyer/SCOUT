@@ -13,7 +13,6 @@ var stopPoint: Vector2 = Vector2.ZERO
 
 @onready var firingInterval: Timer = $"Firing Interval"
 
-var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var classes = [
 	{
 		"type":"light",
@@ -55,6 +54,7 @@ func _ready():
 		state = "idle"
 	else:
 		state = "chaseMonarch"
+		firingInterval.start()
 
 func _physics_process(delta):
 	if state == "idle":
@@ -62,6 +62,9 @@ func _physics_process(delta):
 			pathfind(stopPoint)
 	elif state == "chaseMonarch":
 		pathfind(monarchPosition)
+		bulletSpawnNode.look_at(monarchPosition)
+		if primaryWeapon.canShoot and firingInterval.time_left > 0 and global_position.distance_to(monarchPosition) < 300:
+			shoot(primaryWeapon, (global_position.direction_to(monarchPosition)))
 	elif state == "chaseScout":
 		pathfind(scoutNode.global_position)
 		bulletSpawnNode.look_at(scoutNode.global_position)
@@ -74,7 +77,7 @@ func death():
 	queue_free()
 
 func pathfind(targetPosition: Vector2) -> void:
-	if linear_velocity.length() <= flightModule.maxSpeed and (global_position.distance_to(targetPosition) > 20):
+	if linear_velocity.length() <= flightModule.maxSpeed and (global_position.distance_to(targetPosition) > 200):
 		apply_central_force(global_position.direction_to(targetPosition) * flightModule.accelerationRate)
 
 func dodge(targetDirection: Vector2) -> void:
@@ -97,7 +100,11 @@ func _on_body_exited(body:Node2D) -> void:
 		state = "chaseScout"
 		firingInterval.start()
 	elif body != scoutNode and !wasChasing:
-		state = "idle"
+		if defender:
+			state = "idle"
+		else: 
+			state = "chaseMonarch"
+			firingInterval.start()
 
 func _on_firing_interval_timeout() -> void:
 	await get_tree().create_timer(3).timeout

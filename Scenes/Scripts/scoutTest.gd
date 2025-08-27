@@ -7,6 +7,7 @@ extends Node2D
 @onready var healthLabel: Label = $CanvasLayer/HealthLabel
 @onready var fuelLabel: Label = $CanvasLayer/FuelLabel
 @onready var scout: MovingBody = $Scout
+@onready var monarch: StaticBody2D = $"Fake Monarch"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,6 +15,7 @@ func _ready() -> void:
 	for nodes in get_children():
 		if nodes.is_in_group("alien"):
 			nodes.scoutNode = scout
+			nodes.monarchPosition = monarch.global_position
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
