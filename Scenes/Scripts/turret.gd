@@ -34,7 +34,8 @@ func _ready():
 func _physics_process(delta: float) -> void:
 	var turret = monarch.turret
 	enemies = get_tree().get_nodes_in_group("alien")
-	closestEnemy = enemies[0]
+	if enemies:
+		closestEnemy = enemies[0]
 	
 	for enemy in enemies:
 		if global_position.distance_to(enemy.global_position) < global_position.distance_to(closestEnemy.global_position):
