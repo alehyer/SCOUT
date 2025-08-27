@@ -44,7 +44,7 @@ region = Rect2(13, 22, 111, 8)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kwwpp"]
 size = Vector2(26, 38.22)
 
-[node name="monarch" type="StaticBody2D"]
+[node name="monarch" type="StaticBody2D" groups=["ally"]]
 script = ExtResource("1_m8eg8")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -58,7 +58,7 @@ region_rect = Rect2(3, 2, 10, 11)
 position = Vector2(-0.500153, 0)
 shape = SubResource("RectangleShape2D_6hpl2")
 
-[node name="Shield" type="Area2D" parent="."]
+[node name="Shield" type="Area2D" parent="." groups=["ally"]]
 script = ExtResource("2_a51py")
 
 [node name="ShieldCollision" type="CollisionShape2D" parent="Shield"]
@@ -91,7 +91,7 @@ texture_over = SubResource("AtlasTexture_jpmw1")
 texture_progress = SubResource("AtlasTexture_plj3s")
 metadata/_edit_use_anchors_ = true
 
-[node name="Turret" type="StaticBody2D" parent="." groups=["monarch"]]
+[node name="Turret" type="StaticBody2D" parent="." groups=["ally"]]
 position = Vector2(343, 0)
 script = ExtResource("6_s1e6p")
 
@@ -125,7 +125,7 @@ position = Vector2(25, 0)
 [node name="RayCast2D" type="RayCast2D" parent="Turret"]
 target_position = Vector2(300, 0)
 
-[node name="Turret2" type="StaticBody2D" parent="." groups=["monarch"]]
+[node name="Turret2" type="StaticBody2D" parent="." groups=["ally"]]
 position = Vector2(0, -173)
 script = ExtResource("6_s1e6p")
 
@@ -159,7 +159,7 @@ position = Vector2(25, 0)
 [node name="RayCast2D" type="RayCast2D" parent="Turret2"]
 target_position = Vector2(300, 0)
 
-[node name="Turret3" type="StaticBody2D" parent="." groups=["monarch"]]
+[node name="Turret3" type="StaticBody2D" parent="." groups=["ally"]]
 position = Vector2(0, 164)
 script = ExtResource("6_s1e6p")
 
@@ -193,7 +193,7 @@ position = Vector2(25, 0)
 [node name="RayCast2D" type="RayCast2D" parent="Turret3"]
 target_position = Vector2(300, 0)
 
-[node name="Turret4" type="StaticBody2D" parent="." groups=["monarch"]]
+[node name="Turret4" type="StaticBody2D" parent="." groups=["ally"]]
 position = Vector2(-345, -1)
 script = ExtResource("6_s1e6p")
 
@@ -227,7 +227,7 @@ position = Vector2(25, 0)
 [node name="RayCast2D" type="RayCast2D" parent="Turret4"]
 target_position = Vector2(300, 0)
 
-[node name="Comms" type="StaticBody2D" parent="."]
+[node name="Comms" type="StaticBody2D" parent="." groups=["ally"]]
 position = Vector2(346, 80)
 script = ExtResource("9_j2tpf")
 

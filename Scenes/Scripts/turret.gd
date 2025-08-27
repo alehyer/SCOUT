@@ -1,9 +1,9 @@
 extends Node2D
 
 @export var maxHealth: int = 250
-@export var attackRange: float = 300.0     # max range of ray
-@export var damageInterval: float = 1.0    # seconds between ticks
-@export var damageValue: int = 10          # ray damage per tick
+@export var attackRange: float = 400.0
+@export var damageInterval: float = 1.0
+@export var damageValue: int = 10
 
 @onready var healthBar = $TurretHealthBar
 @onready var hitbox = $TurretCollision
@@ -43,7 +43,9 @@ func _physics_process(delta: float) -> void:
 	
 	
 	if closestEnemy:
-		look_at(closestEnemy.global_position)
+		#look_at(closestEnemy.global_position)
+			
+		rotation = lerp_angle(rotation, (closestEnemy.global_position - global_position).angle(), delta * 10)
 
 	# keep ray length aligned to turret aim
 	ray.target_position = Vector2(attackRange, 0)

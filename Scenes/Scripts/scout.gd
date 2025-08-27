@@ -18,9 +18,9 @@ func _process(delta: float) -> void:
 
 	#shoot function
 	if Input.is_action_pressed("primary_shoot") and primaryWeapon.canShoot:
-		shoot(primaryWeapon, directionToCursor)
+		shoot(primaryWeapon, directionToCursor, "player")
 	elif Input.is_action_pressed("secondary_shoot") and secondaryWeapon.canShoot:
-		shoot(secondaryWeapon, directionToCursor)
+		shoot(secondaryWeapon, directionToCursor, "player")
 
 func _physics_process(delta: float) -> void:
 

@@ -13,6 +13,7 @@ var initialSpread: float = 0.1
 var type: String = "light"
 var extraStat: int = 0
 var canMove: bool = true
+var origin: String
 
 func _ready():
 	if type == "shell":
@@ -33,6 +34,12 @@ func _process(delta):
 		position += direction * speed * delta
 
 func onHitDetection(body) -> void:
+	if origin == "player" and body.is_in_group("ally"):
+		return # don't damage the mothership
+
+	if origin == "alien" and body.is_in_group("alien"):
+		return # don't damage other aliens
+	
 	if body.has_method("damage"):
 		if type == "light":
 			body.damage(damageAmount)

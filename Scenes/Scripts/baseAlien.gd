@@ -68,12 +68,12 @@ func _physics_process(delta):
 		pathfind(monarchPosition)
 		bulletSpawnNode.look_at(monarchPosition)
 		if primaryWeapon.canShoot and firingInterval.time_left > 0 and global_position.distance_to(monarchPosition) < 1000:
-			shoot(primaryWeapon, (global_position.direction_to(monarchPosition)))
+			shoot(primaryWeapon, (global_position.direction_to(monarchPosition)), "alien")
 	elif state == "chaseScout":
 		pathfind(scoutNode.global_position)
 		bulletSpawnNode.look_at(scoutNode.global_position)
 		if primaryWeapon.canShoot and firingInterval.time_left > 0:
-			shoot(primaryWeapon, (global_position.direction_to(scoutNode.global_position)))
+			shoot(primaryWeapon, (global_position.direction_to(scoutNode.global_position)), "alien")
 	elif state == "dodge":
 		dodge(dodgeDirection)
 

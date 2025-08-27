@@ -32,22 +32,22 @@ var flightModule = {
 
 var primaryWeapon = {
 	"bulletType" : "light",
-	"extraStat" : 5,
-	"damage" : 300,
-	"speed" : 800,
-	"cooldown" : 0,
-	"recoil" : (0)*flightModule.maxSpeed,
-	"spread" : 0.1,
+	"extraStat" : 1,
+	"damage" : 10,
+	"speed" : 100,
+	"cooldown" : 1,
+	"recoil" : 0.8*flightModule.maxSpeed,
+	"spread" : 0,
 	"canShoot": true
 }
 
 var secondaryWeapon = {
-	"bulletType" : "rocket",
-	"extraStat" : 800,
-	"damage" : 500,
-	"speed" : 100,
-	"cooldown" : 3,
-	"recoil" : 0.8*flightModule.maxSpeed,
+	"bulletType" : "light",
+	"extraStat" : 5,
+	"damage" : 20,
+	"speed" : 800,
+	"cooldown" : 0,
+	"recoil" : (0)*flightModule.maxSpeed,
 	"spread" : 0.1,
 	"canShoot": true
 }
@@ -72,9 +72,10 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 			if body.is_in_group("asteroid"):
 				body.damage(COLLISION_DAMAGE_RATE * body.linear_velocity.length())
 
-func shoot(weaponModule: Dictionary, direction: Vector2) -> void:
+func shoot(weaponModule: Dictionary, direction: Vector2, origin: String) -> void:
 	#bullet stat instantiation
 	var bulletInstance = bullet.instantiate()
+	bulletInstance.origin = origin
 	bulletInstance.type = weaponModule.bulletType
 	bulletInstance.extraStat = weaponModule.extraStat
 	bulletInstance.damageAmount = weaponModule.damage

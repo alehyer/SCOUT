@@ -16,7 +16,6 @@ var defenseModule = {
 }
 
 var turret = {
-	"bullet_type" : "light",
 	"damage" : 100,
 	"speed" : 200,
 	"cooldown" : 0.5,
