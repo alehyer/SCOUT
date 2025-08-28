@@ -7,6 +7,8 @@ var isDestroyed: bool = false
 @onready var healthBar = $HealthBarNode/HealthBar
 @onready var shield = $Shield
 @onready var scoutNode = $"../Scout"
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var shipCollider: CollisionPolygon2D = $ShipCollision
 
 # Upgradeable modules
 var defenseModule = {
@@ -67,5 +69,15 @@ func updateHealthBar():
 
 func destroy():
 	isDestroyed = true
+	print("monarch destroyed")
+	
+	# Stop shield logic
 	shield.canRegen = false
 	shield.set_process(false)
+
+	# Stop all turrets related to Monarch
+	for turretNode in get_tree().get_nodes_in_group("turret"):
+		if is_instance_valid(turretNode):
+			turretNode.queue_free()
+			
+	sprite.play("destroyMonarch")

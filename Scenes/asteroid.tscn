@@ -1,10 +1,87 @@
-[gd_scene load_steps=5 format=3 uid="uid://bdixq8nk0aklf"]
+[gd_scene load_steps=16 format=3 uid="uid://bdixq8nk0aklf"]
 
-[ext_resource type="Texture2D" uid="uid://c4wtbwbc7rpgn" path="res://icon.svg" id="1_0j541"]
 [ext_resource type="Script" uid="uid://dohjjld0c62i6" path="res://Scenes/Scripts/asteroid.gd" id="1_6rgm8"]
+[ext_resource type="Texture2D" uid="uid://upixucqiby0k" path="res://Assets/asteroid.png" id="2_rvlwq"]
+[ext_resource type="Texture2D" uid="uid://bov7pqkm3cexd" path="res://Assets/destroyAsteroid.png" id="3_bi0dy"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_smsu0"]
 bounce = 0.8
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfhhd"]
+atlas = ExtResource("2_rvlwq")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2ils"]
+atlas = ExtResource("3_bi0dy")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xliy4"]
+atlas = ExtResource("3_bi0dy")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fuwye"]
+atlas = ExtResource("3_bi0dy")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8e0k"]
+atlas = ExtResource("3_bi0dy")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u63df"]
+atlas = ExtResource("3_bi0dy")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tyeq"]
+atlas = ExtResource("3_bi0dy")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_so5nw"]
+atlas = ExtResource("3_bi0dy")
+region = Rect2(576, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0vxc"]
+atlas = ExtResource("3_bi0dy")
+region = Rect2(672, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nd6fg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfhhd")
+}],
+"loop": false,
+"name": &"defaultAsteroid",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2ils")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xliy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fuwye")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8e0k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u63df")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3tyeq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_so5nw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0vxc")
+}],
+"loop": false,
+"name": &"destroyAsteroid",
+"speed": 15.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6rgm8"]
 radius = 14.0357
@@ -15,9 +92,16 @@ gravity_scale = 0.0
 linear_damp_mode = 1
 script = ExtResource("1_6rgm8")
 
-[node name="Sprite" type="Sprite2D" parent="."]
-scale = Vector2(0.1875, 0.1875)
-texture = ExtResource("1_0j541")
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.708, 0.708)
+sprite_frames = SubResource("SpriteFrames_nd6fg")
+animation = &"defaultAsteroid"
 
 [node name="Collider" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_6rgm8")
+
+[node name="TTL" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="TTL" to="." method="_on_ttl_timeout"]
