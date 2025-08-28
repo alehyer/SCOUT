@@ -1,36 +1,50 @@
 extends MovingBody
 
-@onready var sprite: Sprite2D = $Sprite
+@onready var sprite = $AnimatedSprite2D
 
 var directionToCursor: Vector2 = Vector2.ZERO
 var globalMousePosition: Vector2 = Vector2.ZERO
+var sprite_facing_offset: float = deg_to_rad(90)
+var is_destroyed: bool = false
 
 func _process(delta: float) -> void:
-	#direction to mouse cursor
+	if is_destroyed:
+		return
+
 	globalMousePosition = get_global_mouse_position()
 	directionToCursor = global_position.direction_to(globalMousePosition)
 
 	rechargeShield(delta)
 
-	#Rotate character sprite to look at mouse cursor to know where the ship is aiming at (for shooting)
-	sprite.look_at(globalMousePosition)
 	bulletSpawnNode.look_at(globalMousePosition)
 
-	#shoot function
 	if Input.is_action_pressed("primary_shoot") and primaryWeapon.canShoot:
 		shoot(primaryWeapon, directionToCursor, "player")
 	elif Input.is_action_pressed("secondary_shoot") and secondaryWeapon.canShoot:
 		shoot(secondaryWeapon, directionToCursor, "player")
 
 func _physics_process(delta: float) -> void:
+	if is_destroyed:
+		return
 
-	#movement controller
 	var xDirection := Input.get_axis("move_left", "move_right")
 	var yDirection := Input.get_axis("move_up", "move_down")
+	var input_vector = Vector2(xDirection, yDirection)
 
-	if (xDirection or yDirection) and flightModule.fuel > 0 and linear_velocity.length() <= flightModule.maxSpeed:
-		apply_central_force(Vector2(xDirection, yDirection)*flightModule.accelerationRate)
+	if input_vector.length() > 0 and flightModule.fuel > 0 and linear_velocity.length() <= flightModule.maxSpeed:
+		apply_central_force(input_vector * flightModule.accelerationRate)
 		flightModule.fuel -= 10 * delta
+		if sprite.animation != "scoutThrusters":
+			sprite.play("scoutThrusters")
+	else:
+		if sprite.animation != "default":
+			sprite.play("default")
+
+	if linear_velocity.length() > 0.1:
+		var target_angle = linear_velocity.angle() + sprite_facing_offset
+		sprite.rotation = lerp_angle(sprite.rotation, target_angle, delta * 5)
 
 func death():
+	is_destroyed = true
 	print("dead")
+	sprite.play("scoutDestroy")
