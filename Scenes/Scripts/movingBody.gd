@@ -31,10 +31,10 @@ var flightModule = {
 }
 
 var primaryWeapon = {
-	"bulletType" : "rail",
-	"extraStat" : 3,
-	"damage" : 10,
-	"speed" : 3000,
+	"bulletType" : "light",
+	"extraStat" : 0,
+	"damage" : 1,
+	"speed" : 1000,
 	"cooldown" : 0.2,
 	"recoil" : (0)*flightModule.maxSpeed,
 	"spread" : 0,
@@ -57,6 +57,12 @@ var inventoryModule
 func _ready():
 	defenseModule.health = defenseModule.maxHealth
 	defenseModule.shield = defenseModule.maxShield
+	
+	healthBar.min_value = 0
+	healthBar.max_value = defenseModule.maxHealth
+	shieldBar.min_value = 0
+	shieldBar.max_value = defenseModule.maxShield
+	
 	updateBars()
 	flightModule.fuel = flightModule.maxFuel
 	shieldCooldownTimer.wait_time = defenseModule.shieldCooldown
@@ -116,6 +122,7 @@ func damage(damageAmount: float) -> void:
 			defenseModule.shield = 0
 			defenseModule.health -= remainingDamage
 		else:
+			defenseModule.health = 0
 			death()
 	updateBars()
 	shieldCooldownTimer.start()

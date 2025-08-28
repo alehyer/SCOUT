@@ -28,8 +28,6 @@ func _ready():
 			extraStat -= 1
 		type = "light"
 		
-
-
 func _process(delta):
 	if canMove:
 		position += direction * speed * delta
@@ -38,9 +36,11 @@ func onHitDetection(body) -> void:
 	if origin == "player":
 		if body.is_in_group("shield"):
 			return
-			
 		if body.is_in_group("ally"):
-			queue_free() # don't damage the mothership
+			canMove = false
+			hitAnim()
+			await get_tree().create_timer(0.2).timeout
+			queue_free()
 			return
 
 	if origin == "alien" and body.is_in_group("alien"):

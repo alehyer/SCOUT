@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3 uid="uid://bo5cbic20r0pb"]
+[gd_scene load_steps=38 format=3 uid="uid://bo5cbic20r0pb"]
 
 [ext_resource type="Script" uid="uid://dvj4d1gaxm2ls" path="res://Scenes/Scripts/monarch.gd" id="1_m8eg8"]
 [ext_resource type="Script" uid="uid://bc1oe0hov2040" path="res://Scenes/Scripts/shield.gd" id="2_a51py"]
@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bcjlbo7kub5y2" path="res://Assets/redblue (3).png" id="5_s1e6p"]
 [ext_resource type="Texture2D" uid="uid://cq7p0otycu0u0" path="res://Assets/redblue (2).png" id="6_j2tpf"]
 [ext_resource type="Script" uid="uid://dgdjvc5h5xlgo" path="res://Scenes/Scripts/turret.gd" id="6_s1e6p"]
-[ext_resource type="Texture2D" uid="uid://d1bg6pdejpd36" path="res://Assets/turretLaser.png" id="7_dfbca"]
+[ext_resource type="Texture2D" uid="uid://bmdrtc53gxmr5" path="res://Assets/turretLaser.png" id="7_dfbca"]
 [ext_resource type="Texture2D" uid="uid://c8uus8sa2355i" path="res://Assets/scoutGun.png" id="7_j2tpf"]
 [ext_resource type="Texture2D" uid="uid://bcrn8pq03mx3i" path="res://Assets/monarch.png" id="8_s1e6p"]
 [ext_resource type="Script" path="res://Scenes/Scripts/comms.gd" id="9_j2tpf"]
@@ -162,7 +162,7 @@ script = ExtResource("1_m8eg8")
 
 [node name="ShipCollision" type="CollisionPolygon2D" parent="."]
 position = Vector2(-0.500153, 0)
-polygon = PackedVector2Array(153.5, -167, 240.5, 0, 153.5, 168, -176.5, 168, -229.5, 57, -234.5, 0, -229.5, -57, -176.5, -168, 153.5, -167)
+polygon = PackedVector2Array(240.5, 0, 153.5, 168, -176.5, 168, -229.5, 57, -234.5, 0, -229.5, -57, -176.5, -168, 153.5, -167)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -1.77636e-14)
@@ -185,10 +185,11 @@ position = Vector2(6.5, 0)
 shape = SubResource("RectangleShape2D_j2tpf")
 
 [node name="TurretHealthBar" type="TextureProgressBar" parent="TurretFront"]
-offset_left = -55.12
-offset_top = -40.0
-offset_right = 55.88
-offset_bottom = -32.0
+offset_left = -34.0
+offset_top = 54.0
+offset_right = 77.0
+offset_bottom = 62.0
+rotation = -1.5708
 max_value = 250.0
 texture_over = SubResource("AtlasTexture_j2tpf")
 texture_progress = SubResource("AtlasTexture_kwwpp")
@@ -225,10 +226,11 @@ position = Vector2(6.5, 0)
 shape = SubResource("RectangleShape2D_j2tpf")
 
 [node name="TurretHealthBar" type="TextureProgressBar" parent="TurretRight"]
-offset_left = -55.12
-offset_top = -40.0
-offset_right = 55.88
-offset_bottom = -32.0
+offset_left = -34.0
+offset_top = 54.0
+offset_right = 77.0
+offset_bottom = 62.0
+rotation = -1.5708
 max_value = 250.0
 texture_over = SubResource("AtlasTexture_j2tpf")
 texture_progress = SubResource("AtlasTexture_kwwpp")
@@ -264,10 +266,11 @@ position = Vector2(6.5, 0)
 shape = SubResource("RectangleShape2D_j2tpf")
 
 [node name="TurretHealthBar" type="TextureProgressBar" parent="TurretLeft"]
-offset_left = -55.12
-offset_top = -40.0
-offset_right = 55.88
-offset_bottom = -32.0
+offset_left = -34.0
+offset_top = 54.0
+offset_right = 77.0
+offset_bottom = 62.0
+rotation = -1.5708
 max_value = 250.0
 texture_over = SubResource("AtlasTexture_j2tpf")
 texture_progress = SubResource("AtlasTexture_kwwpp")
@@ -303,10 +306,11 @@ position = Vector2(6.5, 0)
 shape = SubResource("RectangleShape2D_j2tpf")
 
 [node name="TurretHealthBar" type="TextureProgressBar" parent="TurretBack"]
-offset_left = -55.12
-offset_top = -40.0
-offset_right = 55.88
-offset_bottom = -32.0
+offset_left = -34.0
+offset_top = 54.0
+offset_right = 77.0
+offset_bottom = 62.0
+rotation = -1.5708
 max_value = 250.0
 texture_over = SubResource("AtlasTexture_j2tpf")
 texture_progress = SubResource("AtlasTexture_kwwpp")
@@ -329,6 +333,7 @@ texture = ExtResource("7_dfbca")
 texture_mode = 1
 
 [node name="Comms" type="StaticBody2D" parent="." groups=["ally"]]
+visible = false
 position = Vector2(118, -168)
 script = ExtResource("9_j2tpf")
 
@@ -360,7 +365,7 @@ script = ExtResource("2_a51py")
 scale = Vector2(4.8, 4.8)
 sprite_frames = SubResource("SpriteFrames_8c0o6")
 autoplay = "default"
-frame_progress = 0.00483257
+frame_progress = 0.236267
 
 [node name="ShieldCollision" type="CollisionShape2D" parent="Shield"]
 shape = SubResource("CircleShape2D_s1e6p")
