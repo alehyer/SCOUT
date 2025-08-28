@@ -64,6 +64,7 @@ texture = ExtResource("7_1phco")
 centered = false
 
 [node name="Monarch" parent="." instance=ExtResource("2_wrm1d")]
+scale = Vector2(2, 2)
 
 [node name="Scout" parent="." instance=ExtResource("3_wrm1d")]
 position = Vector2(598, 1)

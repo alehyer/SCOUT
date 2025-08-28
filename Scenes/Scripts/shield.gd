@@ -32,7 +32,7 @@ func _ready():
 	add_child(cooldownTimer)
 	
 	# Ensure shield sprite starts fully visible
-	shieldSprite.modulate.a = 1.0
+	shieldSprite.modulate.a = 0.65
 
 func _process(delta):
 	# Gradual regen every frame
@@ -54,7 +54,7 @@ func _process(delta):
 		monitorable = true
 
 	# Smoothly fade shield sprite in/out
-	var target_alpha = 1.0 if shield > 0 else 0.0
+	var target_alpha = 0.65 if shield > 0 else 0.0
 	shieldSprite.modulate.a = lerp(shieldSprite.modulate.a, target_alpha, fadeSpeed * delta)
 
 func damage(damageValue: int):

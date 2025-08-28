@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://bo5cbic20r0pb"]
+[gd_scene load_steps=37 format=3 uid="uid://bo5cbic20r0pb"]
 
 [ext_resource type="Script" uid="uid://dvj4d1gaxm2ls" path="res://Scenes/Scripts/monarch.gd" id="1_m8eg8"]
 [ext_resource type="Script" uid="uid://bc1oe0hov2040" path="res://Scenes/Scripts/shield.gd" id="2_a51py"]
@@ -139,7 +139,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s1e6p"]
-radius = 303.041
+radius = 286.667
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dfbca"]
 atlas = ExtResource("5_s1e6p")
@@ -359,9 +359,11 @@ texture_progress = SubResource("AtlasTexture_kwwpp")
 metadata/_edit_use_anchors_ = true
 
 [node name="Shield" type="Area2D" parent="." groups=["shield"]]
+scale = Vector2(1.5, 1.5)
 script = ExtResource("2_a51py")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Shield"]
+self_modulate = Color(1, 1, 1, 0.666667)
 scale = Vector2(4.8, 4.8)
 sprite_frames = SubResource("SpriteFrames_8c0o6")
 autoplay = "default"

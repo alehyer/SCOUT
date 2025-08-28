@@ -97,7 +97,7 @@ func _physics_process(delta):
 	elif state == "chaseMonarch":
 		pathfind(monarchPosition)
 		bulletSpawnNode.look_at(monarchPosition)
-		if primaryWeapon.canShoot and firingInterval.time_left > 0 and global_position.distance_to(monarchPosition) < 1000:
+		if primaryWeapon.canShoot and firingInterval.time_left > 0 and global_position.distance_to(monarchPosition) < 2000:
 			shoot(primaryWeapon, (global_position.direction_to(monarchPosition)), "alien")
 	elif state == "chaseScout":
 		pathfind(scoutNode.global_position)
