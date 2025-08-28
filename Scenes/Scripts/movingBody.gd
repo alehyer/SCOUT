@@ -31,11 +31,11 @@ var flightModule = {
 }
 
 var primaryWeapon = {
-	"bulletType" : "light",
-	"extraStat" : 1,
+	"bulletType" : "rail",
+	"extraStat" : 3,
 	"damage" : 10,
-	"speed" : 100,
-	"cooldown" : 1,
+	"speed" : 3000,
+	"cooldown" : 0.2,
 	"recoil" : (0)*flightModule.maxSpeed,
 	"spread" : 0,
 	"canShoot": true
@@ -89,6 +89,15 @@ func shoot(weaponModule: Dictionary, direction: Vector2, origin: String) -> void
 	bulletInstance.global_position = bulletSpawnMarker.global_position
 	bulletInstance.rotation = bulletSpawnNode.rotation
 	get_tree().root.add_child(bulletInstance)
+	match weaponModule.bulletType:
+		"light":
+			bulletInstance.sprite.play("light")
+		"shell":
+			bulletInstance.sprite.play("light")
+		"rail":
+			bulletInstance.sprite.play("rail")
+		"rocket":
+			bulletInstance.sprite.play("rocket")
 	apply_central_impulse(-direction*weaponModule.recoil)
 	#bullet firing cooldown (between subsequent continuous shots)
 	weaponModule.canShoot = false
