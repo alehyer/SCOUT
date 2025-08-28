@@ -11,8 +11,10 @@ extends Node2D
 @onready var bulletSpawnMarker = $"Bullet Spawn Node/Bullet Spawn Marker"
 @onready var monarch = get_parent()
 @onready var ray: RayCast2D = $RayCast2D
+@onready var rayLaser: Line2D = $RayCast2D/Line2D
 @onready var damageTimer: Timer = Timer.new()
 
+var scoutNode: MovingBody
 var health: int
 var isDestroyed: bool = false
 var bullet = preload("res://Scenes/bullet.tscn")
@@ -27,6 +29,7 @@ func _ready():
 	damageValue = monarch.turret.damage
 	damageInterval = monarch.turret.cooldown
 	attackRange = monarch.turret.range
+	healthBar.z_index = 10
 	updateHealthBar()
 
 	# setup timer for ray damage
@@ -37,11 +40,11 @@ func _ready():
 	damageTimer.start()
 
 func _physics_process(delta: float) -> void:
+	
 	var turret = monarch.turret
 	enemies = get_tree().get_nodes_in_group("alien")
 	if enemies:
 		closestEnemy = enemies[0]
-	
 	for enemy in enemies:
 		if global_position.distance_to(enemy.global_position) < global_position.distance_to(closestEnemy.global_position):
 			closestEnemy = enemy
@@ -49,7 +52,6 @@ func _physics_process(delta: float) -> void:
 	
 	if closestEnemy:
 		#look_at(closestEnemy.global_position)
-			
 		rotation = lerp_angle(rotation, (closestEnemy.global_position - global_position).angle(), delta * 10)
 
 	# keep ray length aligned to turret aim
@@ -63,7 +65,18 @@ func _on_damage_timer_timeout():
 		if collider and collider.is_in_group("alien"):
 			if global_position.distance_to(collider.global_position) <= attackRange:
 				if collider.has_method("damage"):
-					collider.damage(damageValue)
+					if global_position.distance_to(scoutNode.global_position) < 1000:
+						collider.damage(damageValue)
+						#laser anim
+						rayLaser.set_point_position(1,Vector2(1000000000,0))
+						var tween1 := create_tween()
+						tween1.tween_property(rayLaser, "self_modulate:a", 1, 0.1)
+						await get_tree().create_timer(0.35).timeout
+						var tween2 := create_tween()
+						tween2.tween_property(rayLaser, "self_modulate:a", 0, 0.1)
+						rayLaser.set_point_position(1,Vector2(16,0))
+					else:
+						collider.damage(damageValue)
 
 func damage(damageValue: int):
 	if isDestroyed:

@@ -15,8 +15,8 @@ func _ready() -> void:
 	spawnAlienLoop()
 			
 func getRandomPos() -> Vector2:
-	var x = randf_range(365, 765)
-	var y = randf_range(200, 450)
+	var x = randf_range(1000, 1200)
+	var y = randf_range(1000, 1200)
 
 	# Randomly flip sign
 	if randi() % 2 == 0:
@@ -57,7 +57,7 @@ func spawnAlienLoop():
 		for i in randi_range(4, 8):
 			spawnAlien()
 			
-		if scout.global_position.distance_to(Vector2.ZERO) >= 1000:
+		if scout.global_position.distance_to(Vector2.ZERO) >= 2000:
 			for i in randi_range(2, 4):
 				spawnScoutAlien()
 		await get_tree().create_timer(randi_range(5, 15)).timeout

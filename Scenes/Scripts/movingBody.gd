@@ -33,10 +33,10 @@ var flightModule = {
 
 var primaryWeapon = {
 	"bulletType" : "light",
-	"extraStat" : 1,
-	"damage" : 10,
-	"speed" : 100,
-	"cooldown" : 1,
+	"extraStat" : 0,
+	"damage" : 1,
+	"speed" : 1000,
+	"cooldown" : 0.2,
 	"recoil" : (0)*flightModule.maxSpeed,
 	"spread" : 0,
 	"canShoot": true
@@ -72,6 +72,14 @@ func _ready():
 	primaryWeapon = Globals.upgradeModules[inventoryModule.equippedModules.equippedPrimaryWeapon]
 	secondaryWeapon = Globals.upgradeModules[inventoryModule.equippedModules.equippedSecondaryWeapon]
 
+	defenseModule.health = defenseModule.maxHealth
+	defenseModule.shield = defenseModule.maxShield
+	
+	healthBar.min_value = 0
+	healthBar.max_value = defenseModule.maxHealth
+	shieldBar.min_value = 0
+	shieldBar.max_value = defenseModule.maxShield
+	
 	updateBars()
 	shieldCooldownTimer.timeout.connect(_on_shield_cooldown_timeout)
 
@@ -102,7 +110,16 @@ func shoot(weaponModule: Dictionary, direction: Vector2, origin: String) -> void
 	bulletInstance.global_position = bulletSpawnMarker.global_position
 	bulletInstance.rotation = bulletSpawnNode.rotation
 	get_tree().root.add_child(bulletInstance)
-	apply_central_impulse(-direction*(weaponModule.recoil*flightModule.maxSpeed))
+	match weaponModule.bulletType:
+		"light":
+			bulletInstance.sprite.play("light")
+		"shell":
+			bulletInstance.sprite.play("light")
+		"rail":
+			bulletInstance.sprite.play("rail")
+		"rocket":
+			bulletInstance.sprite.play("rocket")
+	apply_central_impulse(-direction*weaponModule.recoil)
 	#bullet firing cooldown (between subsequent continuous shots)
 	weaponModule.canShoot = false
 	await get_tree().create_timer(weaponModule.cooldown).timeout
@@ -120,6 +137,7 @@ func damage(damageAmount: float) -> void:
 			defenseModule.shield = 0
 			defenseModule.health -= remainingDamage
 		else:
+			defenseModule.health = 0
 			death()
 	updateBars()
 	shieldCooldownTimer.start()

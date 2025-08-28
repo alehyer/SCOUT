@@ -6,6 +6,7 @@ var isDestroyed: bool = false
 
 @onready var healthBar = $HealthBarNode/HealthBar
 @onready var shield = $Shield
+@onready var scoutNode = $"../Scout"
 
 # Upgradeable modules
 var defenseModule = {
@@ -19,11 +20,14 @@ var defenseModule = {
 
 var turret = {
 	"damage" : 50,
-	"range": 500,
+	"range": 800,
 	"cooldown" : 0.5,
 }
 
 func _ready():
+	for nodes in get_tree().get_nodes_in_group("ally"):
+		if "Turret" in nodes.name:
+			nodes.scoutNode = scoutNode
 	health = maxHealth
 	updateHealthBar()
 

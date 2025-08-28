@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://bo5cbic20r0pb"]
+[gd_scene load_steps=37 format=3 uid="uid://bo5cbic20r0pb"]
 
 [ext_resource type="Script" uid="uid://dvj4d1gaxm2ls" path="res://Scenes/Scripts/monarch.gd" id="1_m8eg8"]
 [ext_resource type="Script" uid="uid://bc1oe0hov2040" path="res://Scenes/Scripts/shield.gd" id="2_a51py"]
@@ -6,13 +6,140 @@
 [ext_resource type="Texture2D" uid="uid://bcjlbo7kub5y2" path="res://Assets/redblue (3).png" id="5_s1e6p"]
 [ext_resource type="Texture2D" uid="uid://cq7p0otycu0u0" path="res://Assets/redblue (2).png" id="6_j2tpf"]
 [ext_resource type="Script" uid="uid://dgdjvc5h5xlgo" path="res://Scenes/Scripts/turret.gd" id="6_s1e6p"]
+[ext_resource type="Texture2D" uid="uid://bmdrtc53gxmr5" path="res://Assets/turretLaser.png" id="7_dfbca"]
+[ext_resource type="Texture2D" uid="uid://c8uus8sa2355i" path="res://Assets/scoutGun.png" id="7_j2tpf"]
+[ext_resource type="Texture2D" uid="uid://bcrn8pq03mx3i" path="res://Assets/monarch.png" id="8_s1e6p"]
 [ext_resource type="Script" uid="uid://dce60qaic5khm" path="res://Scenes/Scripts/comms.gd" id="9_j2tpf"]
+[ext_resource type="Texture2D" uid="uid://dcq8vgxo0ga2i" path="res://Assets/monarchShield.png" id="10_kwwpp"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6hpl2"]
-size = Vector2(689.906, 347)
+[sub_resource type="AtlasTexture" id="AtlasTexture_8c0o6"]
+atlas = ExtResource("8_s1e6p")
+region = Rect2(0, 0, 72, 100)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_plj3s"]
-size = Vector2(731, 389)
+[sub_resource type="SpriteFrames" id="SpriteFrames_p0k2u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8c0o6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_llx5o"]
+atlas = ExtResource("7_j2tpf")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s1e6p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_llx5o")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j2tpf"]
+size = Vector2(19, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2tpf"]
+atlas = ExtResource("5_s1e6p")
+region = Rect2(13, 47, 111, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kwwpp"]
+atlas = ExtResource("6_j2tpf")
+region = Rect2(13, 22, 111, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhieh"]
+atlas = ExtResource("7_dfbca")
+region = Rect2(0, 13, 32, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kwwpp"]
+size = Vector2(26, 38.22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oneqc"]
+atlas = ExtResource("10_kwwpp")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p27b1"]
+atlas = ExtResource("10_kwwpp")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpvei"]
+atlas = ExtResource("10_kwwpp")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_786na"]
+atlas = ExtResource("10_kwwpp")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ttrc"]
+atlas = ExtResource("10_kwwpp")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekrho"]
+atlas = ExtResource("10_kwwpp")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oripd"]
+atlas = ExtResource("10_kwwpp")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0mpl1"]
+atlas = ExtResource("10_kwwpp")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6t5p"]
+atlas = ExtResource("10_kwwpp")
+region = Rect2(1024, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2e0jl"]
+atlas = ExtResource("10_kwwpp")
+region = Rect2(1152, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8c0o6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oneqc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p27b1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpvei")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_786na")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ttrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekrho")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oripd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0mpl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k6t5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2e0jl")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s1e6p"]
+radius = 286.667
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dfbca"]
 atlas = ExtResource("5_s1e6p")
@@ -30,205 +157,184 @@ region = Rect2(13, 47, 111, 8)
 atlas = ExtResource("6_j2tpf")
 region = Rect2(13, 22, 111, 8)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_j2tpf"]
-size = Vector2(26, 38.22)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j2tpf"]
-atlas = ExtResource("5_s1e6p")
-region = Rect2(13, 47, 111, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kwwpp"]
-atlas = ExtResource("6_j2tpf")
-region = Rect2(13, 22, 111, 8)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_kwwpp"]
-size = Vector2(26, 38.22)
-
 [node name="monarch" type="StaticBody2D" groups=["ally"]]
 script = ExtResource("1_m8eg8")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(-0.50001, 7.7486e-06)
-scale = Vector2(69.1, 31.6364)
-texture = ExtResource("2_s1e6p")
-region_enabled = true
-region_rect = Rect2(3, 2, 10, 11)
-
-[node name="ShipCollision" type="CollisionShape2D" parent="."]
+[node name="ShipCollision" type="CollisionPolygon2D" parent="."]
 position = Vector2(-0.500153, 0)
-shape = SubResource("RectangleShape2D_6hpl2")
+polygon = PackedVector2Array(240.5, 0, 153.5, 168, -176.5, 168, -229.5, 57, -234.5, 0, -229.5, -57, -176.5, -168, 153.5, -167)
 
-[node name="Shield" type="Area2D" parent="." groups=["ally"]]
-script = ExtResource("2_a51py")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -1.77636e-14)
+rotation = 1.5708
+scale = Vector2(4.8, 4.8)
+sprite_frames = SubResource("SpriteFrames_p0k2u")
+autoplay = "default"
 
-[node name="ShieldCollision" type="CollisionShape2D" parent="Shield"]
-position = Vector2(-0.500153, 0)
-shape = SubResource("RectangleShape2D_plj3s")
-
-[node name="ShieldBarNode" type="Node2D" parent="Shield"]
-scale = Vector2(5.66, 5.66)
-
-[node name="ShieldBar" type="TextureProgressBar" parent="Shield/ShieldBarNode"]
-offset_left = -58.7456
-offset_top = -48.9399
-offset_right = 52.2545
-offset_bottom = -40.9399
-max_value = 1000.0
-texture_over = SubResource("AtlasTexture_dfbca")
-texture_progress = SubResource("AtlasTexture_fy3go")
-metadata/_edit_use_anchors_ = true
-
-[node name="HealthBarNode" type="Node2D" parent="."]
-scale = Vector2(5.66, 5.66)
-
-[node name="HealthBar" type="TextureProgressBar" parent="HealthBarNode"]
-offset_left = -58.8339
-offset_top = -42.0495
-offset_right = 52.1661
-offset_bottom = -34.0495
-max_value = 1000.0
-texture_over = SubResource("AtlasTexture_jpmw1")
-texture_progress = SubResource("AtlasTexture_plj3s")
-metadata/_edit_use_anchors_ = true
-
-[node name="Turret" type="StaticBody2D" parent="." groups=["ally"]]
-position = Vector2(343, 0)
+[node name="TurretFront" type="StaticBody2D" parent="." groups=["ally"]]
+position = Vector2(233, 0)
+scale = Vector2(1.6, 1.6)
 script = ExtResource("6_s1e6p")
 
-[node name="Sprite2D" type="Sprite2D" parent="Turret"]
-position = Vector2(-0.249837, 2.72)
-scale = Vector2(2.6, 3.45455)
-texture = ExtResource("2_s1e6p")
-region_enabled = true
-region_rect = Rect2(3, 2, 10, 11)
+[node name="Sprite2D" type="AnimatedSprite2D" parent="TurretFront"]
+rotation = 1.5708
+sprite_frames = SubResource("SpriteFrames_s1e6p")
 
-[node name="TurretCollision" type="CollisionShape2D" parent="Turret"]
-position = Vector2(-0.249847, 2.61)
+[node name="TurretCollision" type="CollisionShape2D" parent="TurretFront"]
+position = Vector2(6.5, 0)
 shape = SubResource("RectangleShape2D_j2tpf")
 
-[node name="TurretHealthBar" type="TextureProgressBar" parent="Turret"]
-offset_left = -55.12
-offset_top = -40.0
-offset_right = 55.88
-offset_bottom = -32.0
+[node name="TurretHealthBar" type="TextureProgressBar" parent="TurretFront"]
+offset_left = -34.0
+offset_top = 54.0
+offset_right = 77.0
+offset_bottom = 62.0
+rotation = -1.5708
 max_value = 250.0
 texture_over = SubResource("AtlasTexture_j2tpf")
 texture_progress = SubResource("AtlasTexture_kwwpp")
 metadata/_edit_use_anchors_ = true
 
-[node name="Bullet Spawn Node" type="Node2D" parent="Turret"]
+[node name="Bullet Spawn Node" type="Node2D" parent="TurretFront"]
 position = Vector2(8, 0)
 
-[node name="Bullet Spawn Marker" type="Marker2D" parent="Turret/Bullet Spawn Node"]
+[node name="Bullet Spawn Marker" type="Marker2D" parent="TurretFront/Bullet Spawn Node"]
 position = Vector2(25, 0)
 
-[node name="RayCast2D" type="RayCast2D" parent="Turret"]
-target_position = Vector2(300, 0)
+[node name="RayCast2D" type="RayCast2D" parent="TurretFront"]
+target_position = Vector2(800, 0)
 
-[node name="Turret2" type="StaticBody2D" parent="." groups=["ally"]]
-position = Vector2(0, -173)
+[node name="Line2D" type="Line2D" parent="TurretFront/RayCast2D"]
+self_modulate = Color(1, 1, 1, 0)
+texture_repeat = 2
+points = PackedVector2Array(16, 0, 16, 0)
+width = 3.0
+texture = SubResource("AtlasTexture_fhieh")
+texture_mode = 1
+
+[node name="TurretRight" type="StaticBody2D" parent="." groups=["ally"]]
+position = Vector2(0, 166)
+scale = Vector2(1.6, 1.6)
 script = ExtResource("6_s1e6p")
 
-[node name="Sprite2D" type="Sprite2D" parent="Turret2"]
-position = Vector2(-0.249837, 2.72)
-scale = Vector2(2.6, 3.45455)
-texture = ExtResource("2_s1e6p")
-region_enabled = true
-region_rect = Rect2(3, 2, 10, 11)
+[node name="Sprite2D" type="AnimatedSprite2D" parent="TurretRight"]
+rotation = 1.5708
+sprite_frames = SubResource("SpriteFrames_s1e6p")
 
-[node name="TurretCollision" type="CollisionShape2D" parent="Turret2"]
-position = Vector2(-0.249847, 2.61)
+[node name="TurretCollision" type="CollisionShape2D" parent="TurretRight"]
+position = Vector2(6.5, 0)
 shape = SubResource("RectangleShape2D_j2tpf")
 
-[node name="TurretHealthBar" type="TextureProgressBar" parent="Turret2"]
-offset_left = -55.12
-offset_top = -40.0
-offset_right = 55.88
-offset_bottom = -32.0
+[node name="TurretHealthBar" type="TextureProgressBar" parent="TurretRight"]
+offset_left = -34.0
+offset_top = 54.0
+offset_right = 77.0
+offset_bottom = 62.0
+rotation = -1.5708
 max_value = 250.0
 texture_over = SubResource("AtlasTexture_j2tpf")
 texture_progress = SubResource("AtlasTexture_kwwpp")
 metadata/_edit_use_anchors_ = true
 
-[node name="Bullet Spawn Node" type="Node2D" parent="Turret2"]
+[node name="Bullet Spawn Node" type="Node2D" parent="TurretRight"]
 position = Vector2(8, 0)
 
-[node name="Bullet Spawn Marker" type="Marker2D" parent="Turret2/Bullet Spawn Node"]
+[node name="Bullet Spawn Marker" type="Marker2D" parent="TurretRight/Bullet Spawn Node"]
 position = Vector2(25, 0)
 
-[node name="RayCast2D" type="RayCast2D" parent="Turret2"]
-target_position = Vector2(300, 0)
+[node name="RayCast2D" type="RayCast2D" parent="TurretRight"]
+target_position = Vector2(800, 0)
 
-[node name="Turret3" type="StaticBody2D" parent="." groups=["ally"]]
-position = Vector2(0, 164)
+[node name="Line2D" type="Line2D" parent="TurretRight/RayCast2D"]
+texture_repeat = 2
+points = PackedVector2Array(16, 0, 16, 0)
+width = 3.0
+texture = ExtResource("7_dfbca")
+texture_mode = 1
+
+[node name="TurretLeft" type="StaticBody2D" parent="." groups=["ally"]]
+position = Vector2(0, -166)
+scale = Vector2(1.6, 1.6)
 script = ExtResource("6_s1e6p")
 
-[node name="Sprite2D" type="Sprite2D" parent="Turret3"]
-position = Vector2(-0.249837, 2.72)
-scale = Vector2(2.6, 3.45455)
-texture = ExtResource("2_s1e6p")
-region_enabled = true
-region_rect = Rect2(3, 2, 10, 11)
+[node name="Sprite2D" type="AnimatedSprite2D" parent="TurretLeft"]
+rotation = 1.5708
+sprite_frames = SubResource("SpriteFrames_s1e6p")
 
-[node name="TurretCollision" type="CollisionShape2D" parent="Turret3"]
-position = Vector2(-0.249847, 2.61)
+[node name="TurretCollision" type="CollisionShape2D" parent="TurretLeft"]
+position = Vector2(6.5, 0)
 shape = SubResource("RectangleShape2D_j2tpf")
 
-[node name="TurretHealthBar" type="TextureProgressBar" parent="Turret3"]
-offset_left = -55.12
-offset_top = -40.0
-offset_right = 55.88
-offset_bottom = -32.0
+[node name="TurretHealthBar" type="TextureProgressBar" parent="TurretLeft"]
+offset_left = -34.0
+offset_top = 54.0
+offset_right = 77.0
+offset_bottom = 62.0
+rotation = -1.5708
 max_value = 250.0
 texture_over = SubResource("AtlasTexture_j2tpf")
 texture_progress = SubResource("AtlasTexture_kwwpp")
 metadata/_edit_use_anchors_ = true
 
-[node name="Bullet Spawn Node" type="Node2D" parent="Turret3"]
+[node name="Bullet Spawn Node" type="Node2D" parent="TurretLeft"]
 position = Vector2(8, 0)
 
-[node name="Bullet Spawn Marker" type="Marker2D" parent="Turret3/Bullet Spawn Node"]
+[node name="Bullet Spawn Marker" type="Marker2D" parent="TurretLeft/Bullet Spawn Node"]
 position = Vector2(25, 0)
 
-[node name="RayCast2D" type="RayCast2D" parent="Turret3"]
-target_position = Vector2(300, 0)
+[node name="RayCast2D" type="RayCast2D" parent="TurretLeft"]
+target_position = Vector2(800, 0)
 
-[node name="Turret4" type="StaticBody2D" parent="." groups=["ally"]]
-position = Vector2(-345, -1)
+[node name="Line2D" type="Line2D" parent="TurretLeft/RayCast2D"]
+texture_repeat = 2
+points = PackedVector2Array(16, 0, 16, 0)
+width = 3.0
+texture = ExtResource("7_dfbca")
+texture_mode = 1
+
+[node name="TurretBack" type="StaticBody2D" parent="." groups=["ally"]]
+position = Vector2(-237, 5.96046e-08)
+scale = Vector2(1.6, 1.6)
 script = ExtResource("6_s1e6p")
 
-[node name="Sprite2D" type="Sprite2D" parent="Turret4"]
-position = Vector2(-0.249837, 2.72)
-scale = Vector2(2.6, 3.45455)
-texture = ExtResource("2_s1e6p")
-region_enabled = true
-region_rect = Rect2(3, 2, 10, 11)
+[node name="Sprite2D" type="AnimatedSprite2D" parent="TurretBack"]
+rotation = 1.5708
+sprite_frames = SubResource("SpriteFrames_s1e6p")
 
-[node name="TurretCollision" type="CollisionShape2D" parent="Turret4"]
-position = Vector2(-0.249847, 2.61)
+[node name="TurretCollision" type="CollisionShape2D" parent="TurretBack"]
+position = Vector2(6.5, 0)
 shape = SubResource("RectangleShape2D_j2tpf")
 
-[node name="TurretHealthBar" type="TextureProgressBar" parent="Turret4"]
-offset_left = -55.12
-offset_top = -40.0
-offset_right = 55.88
-offset_bottom = -32.0
+[node name="TurretHealthBar" type="TextureProgressBar" parent="TurretBack"]
+offset_left = -34.0
+offset_top = 54.0
+offset_right = 77.0
+offset_bottom = 62.0
+rotation = -1.5708
 max_value = 250.0
 texture_over = SubResource("AtlasTexture_j2tpf")
 texture_progress = SubResource("AtlasTexture_kwwpp")
 metadata/_edit_use_anchors_ = true
 
-[node name="Bullet Spawn Node" type="Node2D" parent="Turret4"]
+[node name="Bullet Spawn Node" type="Node2D" parent="TurretBack"]
 position = Vector2(8, 0)
 
-[node name="Bullet Spawn Marker" type="Marker2D" parent="Turret4/Bullet Spawn Node"]
+[node name="Bullet Spawn Marker" type="Marker2D" parent="TurretBack/Bullet Spawn Node"]
 position = Vector2(25, 0)
 
-[node name="RayCast2D" type="RayCast2D" parent="Turret4"]
-target_position = Vector2(300, 0)
+[node name="RayCast2D" type="RayCast2D" parent="TurretBack"]
+target_position = Vector2(800, 0)
+
+[node name="Line2D" type="Line2D" parent="TurretBack/RayCast2D"]
+texture_repeat = 2
+points = PackedVector2Array(16, 0, 16, 0)
+width = 3.0
+texture = ExtResource("7_dfbca")
+texture_mode = 1
 
 [node name="Comms" type="StaticBody2D" parent="." groups=["ally"]]
-position = Vector2(346, 80)
+visible = false
+position = Vector2(118, -168)
 script = ExtResource("9_j2tpf")
 
 [node name="Sprite2D" type="Sprite2D" parent="Comms"]
@@ -250,4 +356,46 @@ offset_bottom = -32.0
 max_value = 250.0
 texture_over = SubResource("AtlasTexture_j2tpf")
 texture_progress = SubResource("AtlasTexture_kwwpp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Shield" type="Area2D" parent="." groups=["shield"]]
+scale = Vector2(1.5, 1.5)
+script = ExtResource("2_a51py")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Shield"]
+self_modulate = Color(1, 1, 1, 0.666667)
+scale = Vector2(4.8, 4.8)
+sprite_frames = SubResource("SpriteFrames_8c0o6")
+autoplay = "default"
+frame_progress = 0.236267
+
+[node name="ShieldCollision" type="CollisionShape2D" parent="Shield"]
+shape = SubResource("CircleShape2D_s1e6p")
+
+[node name="ShieldBarNode" type="Node2D" parent="Shield"]
+position = Vector2(0, -127.84)
+scale = Vector2(5.66, 5.66)
+
+[node name="ShieldBar" type="TextureProgressBar" parent="Shield/ShieldBarNode"]
+offset_left = -58.7456
+offset_top = -48.9399
+offset_right = 52.2545
+offset_bottom = -40.9399
+max_value = 1000.0
+texture_over = SubResource("AtlasTexture_dfbca")
+texture_progress = SubResource("AtlasTexture_fy3go")
+metadata/_edit_use_anchors_ = true
+
+[node name="HealthBarNode" type="Node2D" parent="."]
+position = Vector2(0, -191.74)
+scale = Vector2(8.49, 8.49)
+
+[node name="HealthBar" type="TextureProgressBar" parent="HealthBarNode"]
+offset_left = -58.8339
+offset_top = -42.0495
+offset_right = 52.1661
+offset_bottom = -34.0495
+max_value = 1000.0
+texture_over = SubResource("AtlasTexture_jpmw1")
+texture_progress = SubResource("AtlasTexture_plj3s")
 metadata/_edit_use_anchors_ = true
