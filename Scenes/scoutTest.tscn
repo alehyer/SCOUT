@@ -1,11 +1,16 @@
-[gd_scene load_steps=13 format=3 uid="uid://dan5d4uxdeqh0"]
+[gd_scene load_steps=18 format=3 uid="uid://dan5d4uxdeqh0"]
 
 [ext_resource type="Script" uid="uid://bnk1okl38cbme" path="res://Scenes/Scripts/scoutTest.gd" id="1_f62ah"]
+[ext_resource type="Texture2D" uid="uid://dvsptgk3p380d" path="res://Assets/planet1.png" id="2_5w0s2"]
+[ext_resource type="Texture2D" uid="uid://luuegpfudu2r" path="res://Assets/stars.png" id="2_8p5sy"]
 [ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="2_q0vat"]
 [ext_resource type="Script" uid="uid://bgkfj0egelq41" path="res://Scenes/Scripts/rock.gd" id="3_0e2s3"]
+[ext_resource type="Texture2D" uid="uid://bmonwecrcx0cq" path="res://Assets/planet2.png" id="3_k327e"]
 [ext_resource type="PackedScene" uid="uid://c3ria4e8rueq1" path="res://Scenes/scout.tscn" id="4_f62ah"]
-[ext_resource type="PackedScene" uid="uid://bl38ru0a8b45s" path="res://Scenes/baseAlien.tscn" id="5_y4xos"]
-[ext_resource type="Texture2D" uid="uid://dohg3151ser8k" path="res://Assets/gridBG.png" id="6_0e2s3"]
+[ext_resource type="Texture2D" uid="uid://d3rwkc35c8fo8" path="res://Assets/planet3.png" id="4_p4sjd"]
+[ext_resource type="PackedScene" uid="uid://oie18y2uc85t" path="res://Scenes/baseAlien.tscn" id="5_y4xos"]
+[ext_resource type="Texture2D" uid="uid://dhrdb5gciw8rh" path="res://Assets/dust1.png" id="6_5w0s2"]
+[ext_resource type="Texture2D" uid="uid://c1yvi8gqyj6g6" path="res://Assets/dust2.png" id="7_k327e"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_f62ah"]
 font_size = 25
@@ -31,13 +36,54 @@ normal = Vector2(-1, 0)
 [node name="test" type="Node2D"]
 script = ExtResource("1_f62ah")
 
-[node name="TextureRect" type="TextureRect" parent="."]
-offset_left = -9989.0
-offset_top = -4743.0
-offset_right = 7426.0
-offset_bottom = 6019.0
-texture = ExtResource("6_0e2s3")
-stretch_mode = 1
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="Stars" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.1, 0.1)
+motion_mirroring = Vector2(2160, 2160)
+
+[node name="Stars" type="Sprite2D" parent="ParallaxBackground/Stars"]
+texture = ExtResource("2_8p5sy")
+centered = false
+
+[node name="Planets" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.12, 0.12)
+motion_mirroring = Vector2(4320, 4320)
+
+[node name="Planet1" type="Sprite2D" parent="ParallaxBackground/Planets"]
+texture = ExtResource("2_5w0s2")
+centered = false
+
+[node name="Planet2" type="Sprite2D" parent="ParallaxBackground/Planets"]
+position = Vector2(0, 2160)
+texture = ExtResource("3_k327e")
+centered = false
+flip_v = true
+
+[node name="Planet3" type="Sprite2D" parent="ParallaxBackground/Planets"]
+position = Vector2(2160, 0)
+texture = ExtResource("4_p4sjd")
+centered = false
+
+[node name="Planet4" type="Sprite2D" parent="ParallaxBackground/Planets"]
+position = Vector2(2160, 2160)
+texture = ExtResource("2_5w0s2")
+centered = false
+flip_h = true
+flip_v = true
+
+[node name="Dust" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.3, 0.3)
+motion_mirroring = Vector2(4320, 2160)
+
+[node name="Dust1" type="Sprite2D" parent="ParallaxBackground/Dust"]
+texture = ExtResource("6_5w0s2")
+centered = false
+
+[node name="Dust2" type="Sprite2D" parent="ParallaxBackground/Dust"]
+position = Vector2(2160, 0)
+texture = ExtResource("7_k327e")
+centered = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -113,6 +159,7 @@ shape = SubResource("WorldBoundaryShape2D_5s13b")
 position = Vector2(-708, 1)
 
 [node name="Camera2D" type="Camera2D" parent="Scout"]
+zoom = Vector2(0.7, 0.7)
 
 [node name="BaseAlien" parent="." instance=ExtResource("5_y4xos")]
 position = Vector2(54, 0)
