@@ -1,15 +1,13 @@
-[gd_scene load_steps=37 format=3 uid="uid://bo5cbic20r0pb"]
+[gd_scene load_steps=34 format=3 uid="uid://bo5cbic20r0pb"]
 
 [ext_resource type="Script" uid="uid://dvj4d1gaxm2ls" path="res://Scenes/Scripts/monarch.gd" id="1_m8eg8"]
 [ext_resource type="Script" uid="uid://bc1oe0hov2040" path="res://Scenes/Scripts/shield.gd" id="2_a51py"]
-[ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="2_s1e6p"]
 [ext_resource type="Texture2D" uid="uid://bcjlbo7kub5y2" path="res://Assets/redblue (3).png" id="5_s1e6p"]
 [ext_resource type="Texture2D" uid="uid://cq7p0otycu0u0" path="res://Assets/redblue (2).png" id="6_j2tpf"]
 [ext_resource type="Script" uid="uid://dgdjvc5h5xlgo" path="res://Scenes/Scripts/turret.gd" id="6_s1e6p"]
 [ext_resource type="Texture2D" uid="uid://bmdrtc53gxmr5" path="res://Assets/turretLaser.png" id="7_dfbca"]
 [ext_resource type="Texture2D" uid="uid://c8uus8sa2355i" path="res://Assets/scoutGun.png" id="7_j2tpf"]
 [ext_resource type="Texture2D" uid="uid://bcrn8pq03mx3i" path="res://Assets/monarch.png" id="8_s1e6p"]
-[ext_resource type="Script" uid="uid://dce60qaic5khm" path="res://Scenes/Scripts/comms.gd" id="9_j2tpf"]
 [ext_resource type="Texture2D" uid="uid://dcq8vgxo0ga2i" path="res://Assets/monarchShield.png" id="10_kwwpp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8c0o6"]
@@ -56,9 +54,6 @@ region = Rect2(13, 22, 111, 8)
 [sub_resource type="AtlasTexture" id="AtlasTexture_fhieh"]
 atlas = ExtResource("7_dfbca")
 region = Rect2(0, 13, 32, 6)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_kwwpp"]
-size = Vector2(26, 38.22)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oneqc"]
 atlas = ExtResource("10_kwwpp")
@@ -331,32 +326,6 @@ points = PackedVector2Array(16, 0, 16, 0)
 width = 3.0
 texture = ExtResource("7_dfbca")
 texture_mode = 1
-
-[node name="Comms" type="StaticBody2D" parent="." groups=["ally"]]
-visible = false
-position = Vector2(118, -168)
-script = ExtResource("9_j2tpf")
-
-[node name="Sprite2D" type="Sprite2D" parent="Comms"]
-position = Vector2(-0.249864, -2.07998)
-scale = Vector2(2.6, 3.45455)
-texture = ExtResource("2_s1e6p")
-region_enabled = true
-region_rect = Rect2(3, 2, 10, 11)
-
-[node name="CommsCollision" type="CollisionShape2D" parent="Comms"]
-position = Vector2(-0.25, -2.07999)
-shape = SubResource("RectangleShape2D_kwwpp")
-
-[node name="CommsHealthBar" type="TextureProgressBar" parent="Comms"]
-offset_left = -55.12
-offset_top = -40.0
-offset_right = 55.88
-offset_bottom = -32.0
-max_value = 250.0
-texture_over = SubResource("AtlasTexture_j2tpf")
-texture_progress = SubResource("AtlasTexture_kwwpp")
-metadata/_edit_use_anchors_ = true
 
 [node name="Shield" type="Area2D" parent="." groups=["shield"]]
 scale = Vector2(1.5, 1.5)

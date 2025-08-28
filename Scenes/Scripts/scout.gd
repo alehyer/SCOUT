@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_pressed("primary_shoot") and primaryWeapon.canShoot:
 		shoot(primaryWeapon, directionToCursor, "player")
 	elif Input.is_action_pressed("secondary_shoot") and secondaryWeapon.canShoot:
-		shoot(secondaryWeapon, directionToCursor)
+		shoot(secondaryWeapon, directionToCursor, "player")
 	#FOR DEBUGGING PURPOSES ONLY
 	elif Input.is_action_just_pressed("ui_accept"):
 		if inventoryModule.inventory.size() > 0:

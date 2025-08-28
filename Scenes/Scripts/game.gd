@@ -50,7 +50,6 @@ func spawnScoutAlien():
 	spawnedAlien.scoutNode = scout
 	add_child(spawnedAlien)
 	spawnedAlien.global_position = scout.global_position + getRandomScoutPos()
-	print("Spawned scout alien at: ", spawnedAlien.global_position)
 
 func spawnAlienLoop():
 	while true:
