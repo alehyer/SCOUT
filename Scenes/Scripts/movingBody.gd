@@ -11,6 +11,7 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 @onready var healthBar = $HealthBarNode/HealthBar
 @onready var shieldBar = $ShieldBarNode/ShieldBar
 var bullet = preload("res://Scenes/bullet.tscn")
+var item = preload("res://Scenes/item.tscn")
 
 #modules
 var defenseModule = {
@@ -52,14 +53,26 @@ var secondaryWeapon = {
 	"canShoot": true
 }
 
-var inventoryModule
+var inventoryModule: Dictionary = {
+	"equippedModules" : {
+		"equippedDefense" : "defaultDefense",
+		"equippedFlight" : "defaultFlight",
+		"equippedInventory" : "defaultInventory",
+		"equippedPrimaryWeapon" : "defaultPrimary",
+		"equippedSecondaryWeapon" : "defaultSecondary"
+	},
+	"inventory" : [],
+	"maxSize" : 10
+}
 
 func _ready():
-	defenseModule.health = defenseModule.maxHealth
-	defenseModule.shield = defenseModule.maxShield
+	defenseModule = Globals.upgradeModules[inventoryModule.equippedModules.equippedDefense]
+	flightModule = Globals.upgradeModules[inventoryModule.equippedModules.equippedFlight]
+	inventoryModule.maxSize = Globals.upgradeModules[inventoryModule.equippedModules.equippedInventory]
+	primaryWeapon = Globals.upgradeModules[inventoryModule.equippedModules.equippedPrimaryWeapon]
+	secondaryWeapon = Globals.upgradeModules[inventoryModule.equippedModules.equippedSecondaryWeapon]
+
 	updateBars()
-	flightModule.fuel = flightModule.maxFuel
-	shieldCooldownTimer.wait_time = defenseModule.shieldCooldown
 	shieldCooldownTimer.timeout.connect(_on_shield_cooldown_timeout)
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
@@ -89,7 +102,7 @@ func shoot(weaponModule: Dictionary, direction: Vector2, origin: String) -> void
 	bulletInstance.global_position = bulletSpawnMarker.global_position
 	bulletInstance.rotation = bulletSpawnNode.rotation
 	get_tree().root.add_child(bulletInstance)
-	apply_central_impulse(-direction*weaponModule.recoil)
+	apply_central_impulse(-direction*(weaponModule.recoil*flightModule.maxSpeed))
 	#bullet firing cooldown (between subsequent continuous shots)
 	weaponModule.canShoot = false
 	await get_tree().create_timer(weaponModule.cooldown).timeout

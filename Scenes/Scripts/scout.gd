@@ -20,7 +20,11 @@ func _process(delta: float) -> void:
 	if Input.is_action_pressed("primary_shoot") and primaryWeapon.canShoot:
 		shoot(primaryWeapon, directionToCursor, "player")
 	elif Input.is_action_pressed("secondary_shoot") and secondaryWeapon.canShoot:
-		shoot(secondaryWeapon, directionToCursor, "player")
+		shoot(secondaryWeapon, directionToCursor)
+	#FOR DEBUGGING PURPOSES ONLY
+	elif Input.is_action_just_pressed("ui_accept"):
+		if inventoryModule.inventory.size() > 0:
+			drop(inventoryModule.inventory.pop_back())
 
 func _physics_process(delta: float) -> void:
 
@@ -31,6 +35,16 @@ func _physics_process(delta: float) -> void:
 	if (xDirection or yDirection) and flightModule.fuel > 0 and linear_velocity.length() <= flightModule.maxSpeed:
 		apply_central_force(Vector2(xDirection, yDirection)*flightModule.accelerationRate)
 		flightModule.fuel -= 10 * delta
+
+func pickup(item: Item):
+	if inventoryModule.inventory.size() < inventoryModule.maxSize:
+		inventoryModule.inventory.append(item.toDict())
+		item.queue_free()
+				
+func drop(droppedItem: Dictionary):
+	var itemInstance = Item.toInstance(droppedItem, bulletSpawnMarker.global_position)
+	inventoryModule.inventory.erase(droppedItem)
+	get_tree().root.add_child(itemInstance)
 
 func death():
 	print("dead")
