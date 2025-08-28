@@ -58,7 +58,7 @@ var inventoryModule: Dictionary = {
 		"equippedDefense" : "defaultDefense",
 		"equippedFlight" : "defaultFlight",
 		"equippedInventory" : "defaultInventory",
-		"equippedPrimaryWeapon" : "defaultPrimary",
+		"equippedPrimaryWeapon" : "minigun",
 		"equippedSecondaryWeapon" : "defaultSecondary"
 	},
 	"inventory" : [],

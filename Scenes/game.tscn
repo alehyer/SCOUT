@@ -19,9 +19,27 @@ script = ExtResource("1_ebmjs")
 motion_scale = Vector2(0.1, 0.1)
 motion_mirroring = Vector2(2160, 2160)
 
-[node name="Stars" type="Sprite2D" parent="ParallaxBackground/Stars"]
+[node name="Stars1" type="Sprite2D" parent="ParallaxBackground/Stars"]
 texture = ExtResource("2_h4fw4")
 centered = false
+region_rect = Rect2(0, 0, 2160, 1208.43)
+
+[node name="Stars2" type="Sprite2D" parent="ParallaxBackground/Stars"]
+texture = ExtResource("2_h4fw4")
+centered = false
+offset = Vector2(2160, 0)
+region_rect = Rect2(0, 0, 2160, 1208.43)
+
+[node name="Stars3" type="Sprite2D" parent="ParallaxBackground/Stars"]
+texture = ExtResource("2_h4fw4")
+centered = false
+offset = Vector2(0, 2160)
+region_rect = Rect2(0, 0, 2160, 1208.43)
+
+[node name="Stars4" type="Sprite2D" parent="ParallaxBackground/Stars"]
+texture = ExtResource("2_h4fw4")
+centered = false
+offset = Vector2(2160, 2160)
 region_rect = Rect2(0, 0, 2160, 1208.43)
 
 [node name="Planets" type="ParallaxLayer" parent="ParallaxBackground"]
@@ -71,4 +89,3 @@ position = Vector2(598, 1)
 
 [node name="Camera2D" type="Camera2D" parent="Scout"]
 position = Vector2(0, 2)
-zoom = Vector2(0.75, 0.75)
