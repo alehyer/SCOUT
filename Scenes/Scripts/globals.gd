@@ -14,8 +14,8 @@ var upgradeModules: Dictionary = {
 		"defaultFlight" : {
 			"accelerationRate" : 305,
 			"maxSpeed" : 305,
-			"fuel" : 100,
-			"maxFuel" : 1000
+			"fuel" : 10000,
+			"maxFuel" : 10000
 		},
 		"defaultInventory" : 3,
 		"defaultPrimary" : {

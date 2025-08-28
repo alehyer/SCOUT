@@ -43,6 +43,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		if sprite.animation != "default":
 			sprite.play("default")
+			sprite.set_frame(14)
 
 	if linear_velocity.length() > 0.1:
 		var target_angle = linear_velocity.angle() + sprite_facing_offset
@@ -50,15 +51,45 @@ func _physics_process(delta: float) -> void:
 
 func pickup(item: Item):
 	if inventoryModule.inventory.size() < inventoryModule.maxSize:
-		inventoryModule.inventory.append(item.toDict())
+		inventoryModule.inventory.append(item.itemType)
 		item.queue_free()
 				
-func drop(droppedItem: Dictionary):
+func drop(droppedItem: String):
 	var itemInstance = Item.toInstance(droppedItem, bulletSpawnMarker.global_position)
 	inventoryModule.inventory.erase(droppedItem)
 	get_tree().root.add_child(itemInstance)
 
+func respawn(spawn_position: Vector2):
+	is_destroyed = false
+	
+	# Reset physics
+	linear_velocity = Vector2.ZERO
+	angular_velocity = 0
+	
+	# Reset position
+	global_position = spawn_position
+	global_rotation = 0
+	
+	# Reset modules
+	flightModule.fuel = flightModule.maxFuel
+	defenseModule.shield = defenseModule.maxShield
+	defenseModule.health = defenseModule.maxHealth
+	inventoryModule.inventory.clear()
+
+	# Reset sprite animation
+	sprite.play("default")
+	sprite.rotation = 0
+	print("Respawned at ", spawn_position)
+
 func death():
+	if is_destroyed:
+		return
+
 	is_destroyed = true
 	print("dead")
 	sprite.play("scoutDestroy")
+	
+	# respawn after 3 seconds
+	await get_tree().create_timer(3).timeout
+	var spawnPoint = Vector2(800, 0)
+	respawn(spawnPoint)

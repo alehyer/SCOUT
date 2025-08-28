@@ -1,6 +1,8 @@
 extends RigidBody2D
 
-@onready var sprite: Sprite2D = $Sprite
+@onready var sprite: AnimatedSprite2D = $Sprite
+@onready var item = preload("res://Scenes/item.tscn")
+@onready var scout: RigidBody2D = $"../Scout"
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var classes: Array = [
@@ -39,13 +41,29 @@ func _ready() -> void:
 	var selfStats = classes[rng.rand_weighted(weights)]
 	health = selfStats.health
 	mass = mass * selfStats.scale
+	sprite.play("defaultAsteroid")
 	for nodes in get_children():
-		nodes.scale *= selfStats.scale
+		if nodes is not Timer:
+			nodes.scale *= selfStats.scale
 	var speed = Vector2(randi_range(-selfStats.maxSpeed,selfStats.maxSpeed),randi_range(-selfStats.maxSpeed,selfStats.maxSpeed)).limit_length(selfStats.maxSpeed)
 	apply_central_impulse(speed)
+
+func spawnItem(droppedItem: String, droppedLocation):
+	if randf_range(0, 1) >= 0.95:
+		var itemInstance = Item.toInstance(droppedItem, droppedLocation)
+		get_tree().root.add_child(itemInstance)
+		itemInstance.sprite.play("metalScrap")
 
 func damage(damageAmount) -> void:
 	if damageAmount < health:
 		health -= damageAmount
 	else:
+		sprite.play("destroyAsteroid")
+		await sprite.animation_finished
+		spawnItem("metalScrap",global_position)
+		queue_free()
+
+func _on_ttl_timeout() -> void:
+	if global_position.distance_to(scout.global_position) > 1000:
+		print("asteroid deleted")
 		queue_free()
