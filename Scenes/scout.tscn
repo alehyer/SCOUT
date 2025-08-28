@@ -213,8 +213,8 @@ sprite_frames = SubResource("SpriteFrames_5ov8k")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_fxwk5")
-animation = &"scoutThrusters"
 autoplay = "default"
+frame_progress = 1.0
 
 [node name="Shield Cooldown" type="Timer" parent="."]
 one_shot = true

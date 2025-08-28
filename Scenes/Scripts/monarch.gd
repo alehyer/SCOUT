@@ -20,7 +20,7 @@ var defenseModule = {
 
 var turret = {
 	"damage" : 50,
-	"range": 500,
+	"range": 800,
 	"cooldown" : 0.5,
 }
 

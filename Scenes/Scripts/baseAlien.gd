@@ -125,7 +125,7 @@ func death():
 	queue_free()
 
 func pathfind(targetPosition: Vector2) -> void:
-	if linear_velocity.length() <= flightModule.maxSpeed and (global_position.distance_to(targetPosition) > 400):
+	if linear_velocity.length() <= flightModule.maxSpeed and (global_position.distance_to(targetPosition) > 1200):
 		apply_central_force(global_position.direction_to(targetPosition) * flightModule.accelerationRate)
 
 func dodge(targetDirection: Vector2) -> void:

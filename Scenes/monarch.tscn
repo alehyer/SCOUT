@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bmdrtc53gxmr5" path="res://Assets/turretLaser.png" id="7_dfbca"]
 [ext_resource type="Texture2D" uid="uid://c8uus8sa2355i" path="res://Assets/scoutGun.png" id="7_j2tpf"]
 [ext_resource type="Texture2D" uid="uid://bcrn8pq03mx3i" path="res://Assets/monarch.png" id="8_s1e6p"]
-[ext_resource type="Script" path="res://Scenes/Scripts/comms.gd" id="9_j2tpf"]
+[ext_resource type="Script" uid="uid://dce60qaic5khm" path="res://Scenes/Scripts/comms.gd" id="9_j2tpf"]
 [ext_resource type="Texture2D" uid="uid://dcq8vgxo0ga2i" path="res://Assets/monarchShield.png" id="10_kwwpp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8c0o6"]
@@ -202,7 +202,7 @@ position = Vector2(8, 0)
 position = Vector2(25, 0)
 
 [node name="RayCast2D" type="RayCast2D" parent="TurretFront"]
-target_position = Vector2(300, 0)
+target_position = Vector2(800, 0)
 
 [node name="Line2D" type="Line2D" parent="TurretFront/RayCast2D"]
 self_modulate = Color(1, 1, 1, 0)
@@ -243,7 +243,7 @@ position = Vector2(8, 0)
 position = Vector2(25, 0)
 
 [node name="RayCast2D" type="RayCast2D" parent="TurretRight"]
-target_position = Vector2(300, 0)
+target_position = Vector2(800, 0)
 
 [node name="Line2D" type="Line2D" parent="TurretRight/RayCast2D"]
 texture_repeat = 2
@@ -283,7 +283,7 @@ position = Vector2(8, 0)
 position = Vector2(25, 0)
 
 [node name="RayCast2D" type="RayCast2D" parent="TurretLeft"]
-target_position = Vector2(300, 0)
+target_position = Vector2(800, 0)
 
 [node name="Line2D" type="Line2D" parent="TurretLeft/RayCast2D"]
 texture_repeat = 2
@@ -323,7 +323,7 @@ position = Vector2(8, 0)
 position = Vector2(25, 0)
 
 [node name="RayCast2D" type="RayCast2D" parent="TurretBack"]
-target_position = Vector2(300, 0)
+target_position = Vector2(800, 0)
 
 [node name="Line2D" type="Line2D" parent="TurretBack/RayCast2D"]
 texture_repeat = 2
@@ -387,8 +387,8 @@ texture_progress = SubResource("AtlasTexture_fy3go")
 metadata/_edit_use_anchors_ = true
 
 [node name="HealthBarNode" type="Node2D" parent="."]
-position = Vector2(0, -127.84)
-scale = Vector2(5.66, 5.66)
+position = Vector2(0, -191.74)
+scale = Vector2(8.49, 8.49)
 
 [node name="HealthBar" type="TextureProgressBar" parent="HealthBarNode"]
 offset_left = -58.8339
