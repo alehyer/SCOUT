@@ -1,28 +1,131 @@
-[gd_scene load_steps=5 format=3 uid="uid://byoiyfxn2urwl"]
+[gd_scene load_steps=19 format=3 uid="uid://byoiyfxn2urwl"]
 
 [ext_resource type="Script" uid="uid://nsuvc4fruknc" path="res://Scenes/Scripts/bullet.gd" id="1_oduel"]
-[ext_resource type="Texture2D" uid="uid://k7y8a611dv2w" path="res://Assets/placeholder.png" id="2_ycag2"]
+[ext_resource type="Texture2D" uid="uid://bt46noxvafnw5" path="res://Assets/bulletHitAlly.png" id="2_odot3"]
+[ext_resource type="Texture2D" uid="uid://c73efnh4ja3mp" path="res://Assets/lightBulletAlly.png" id="2_oduel"]
+[ext_resource type="Texture2D" uid="uid://bp4lkppm8ckrt" path="res://Assets/railBulletAlly.png" id="3_6afsh"]
+[ext_resource type="Texture2D" uid="uid://c1fhqk0onrppb" path="res://Assets/rocketBulletAlly.png" id="4_odot3"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6afsh"]
-size = Vector2(58, 20)
+[sub_resource type="AtlasTexture" id="AtlasTexture_odot3"]
+atlas = ExtResource("2_odot3")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8o6v"]
+atlas = ExtResource("2_odot3")
+region = Rect2(128, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qttmj"]
+atlas = ExtResource("2_odot3")
+region = Rect2(256, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tkcvl"]
+atlas = ExtResource("2_odot3")
+region = Rect2(384, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qiu8q"]
+atlas = ExtResource("2_odot3")
+region = Rect2(512, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kq1l"]
+atlas = ExtResource("2_odot3")
+region = Rect2(640, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lv37c"]
+atlas = ExtResource("2_odot3")
+region = Rect2(768, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1l14f"]
+atlas = ExtResource("2_odot3")
+region = Rect2(896, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvxb2"]
+atlas = ExtResource("2_odot3")
+region = Rect2(1024, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3pnf4"]
+atlas = ExtResource("2_odot3")
+region = Rect2(1152, 0, 128, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xjght"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odot3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8o6v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qttmj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkcvl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qiu8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0kq1l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lv37c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1l14f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tvxb2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3pnf4")
+}],
+"loop": false,
+"name": &"bulletHit",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_oduel")
+}],
+"loop": false,
+"name": &"light",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_6afsh")
+}],
+"loop": true,
+"name": &"rail",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_odot3")
+}],
+"loop": true,
+"name": &"rocket",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t8o6v"]
+radius = 7.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_oduel"]
-radius = 400.0
+radius = 250.0
 
-[node name="bullet" type="Area2D"]
-scale = Vector2(0.17, 0.17)
+[node name="Bullet" type="Area2D"]
+scale = Vector2(0.4, 0.4)
 script = ExtResource("1_oduel")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
 position = Vector2(-7.15256e-07, 2.08616e-07)
-scale = Vector2(5.75, 1.81818)
-texture = ExtResource("2_ycag2")
-region_enabled = true
-region_rect = Rect2(3, 2, 10, 11)
+sprite_frames = SubResource("SpriteFrames_xjght")
+animation = &"bulletHit"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-scale = Vector2(1e-05, 1e-05)
-shape = SubResource("RectangleShape2D_6afsh")
+[node name="Collider" type="CollisionShape2D" parent="."]
+position = Vector2(32, 0)
+shape = SubResource("CircleShape2D_t8o6v")
 
 [node name="TTL" type="Timer" parent="."]
 wait_time = 5.0

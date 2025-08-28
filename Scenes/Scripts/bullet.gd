@@ -5,6 +5,7 @@ extends Area2D
 
 @onready var ttlTimer: Timer = $TTL
 @onready var blastRadius: Area2D = $"Blast Radius"
+@onready var sprite: AnimatedSprite2D = $Sprite
 
 var direction: Vector2 = Vector2.ZERO  # default
 var weaponModule
@@ -44,23 +45,30 @@ func onHitDetection(body) -> void:
 	
 	if body.has_method("damage"):
 		if type == "light":
+			canMove = false
 			body.damage(damageAmount)
-			queue_free()
+			hitAnim()
 		elif type == "rail":
 			if extraStat > 0:
-				print(extraStat)
 				extraStat -= 1
 				body.damage(damageAmount)
 			else:
+				canMove = false
 				body.damage(damageAmount)
-				queue_free()
+				hitAnim()
 		elif type == "rocket":
 			canMove = false
 			body.damage(damageAmount)
 			blastRadius.set_deferred("monitoring", true)
 			blastRadius.set_deferred("monitorable", true)
 			await get_tree().create_timer(0.1).timeout
-			queue_free()
+			hitAnim()
+
+
+func hitAnim():
+	sprite.play("bulletHit")
+	await sprite.animation_finished
+	queue_free()
 
 func _on_ttl_timeout() -> void:
 	queue_free()
