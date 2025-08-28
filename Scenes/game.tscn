@@ -22,6 +22,7 @@ motion_mirroring = Vector2(2160, 2160)
 [node name="Stars" type="Sprite2D" parent="ParallaxBackground/Stars"]
 texture = ExtResource("2_h4fw4")
 centered = false
+region_rect = Rect2(0, 0, 2160, 1208.43)
 
 [node name="Planets" type="ParallaxLayer" parent="ParallaxBackground"]
 motion_scale = Vector2(0.12, 0.12)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://bo5cbic20r0pb"]
+[gd_scene load_steps=37 format=3 uid="uid://bo5cbic20r0pb"]
 
 [ext_resource type="Script" uid="uid://dvj4d1gaxm2ls" path="res://Scenes/Scripts/monarch.gd" id="1_m8eg8"]
 [ext_resource type="Script" uid="uid://bc1oe0hov2040" path="res://Scenes/Scripts/shield.gd" id="2_a51py"]
@@ -6,9 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://bcjlbo7kub5y2" path="res://Assets/redblue (3).png" id="5_s1e6p"]
 [ext_resource type="Texture2D" uid="uid://cq7p0otycu0u0" path="res://Assets/redblue (2).png" id="6_j2tpf"]
 [ext_resource type="Script" uid="uid://dgdjvc5h5xlgo" path="res://Scenes/Scripts/turret.gd" id="6_s1e6p"]
+[ext_resource type="Texture2D" uid="uid://d1bg6pdejpd36" path="res://Assets/turretLaser.png" id="7_dfbca"]
 [ext_resource type="Texture2D" uid="uid://c8uus8sa2355i" path="res://Assets/scoutGun.png" id="7_j2tpf"]
 [ext_resource type="Texture2D" uid="uid://bcrn8pq03mx3i" path="res://Assets/monarch.png" id="8_s1e6p"]
-[ext_resource type="Script" uid="uid://dce60qaic5khm" path="res://Scenes/Scripts/comms.gd" id="9_j2tpf"]
+[ext_resource type="Script" path="res://Scenes/Scripts/comms.gd" id="9_j2tpf"]
 [ext_resource type="Texture2D" uid="uid://dcq8vgxo0ga2i" path="res://Assets/monarchShield.png" id="10_kwwpp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8c0o6"]
@@ -51,6 +52,10 @@ region = Rect2(13, 47, 111, 8)
 [sub_resource type="AtlasTexture" id="AtlasTexture_kwwpp"]
 atlas = ExtResource("6_j2tpf")
 region = Rect2(13, 22, 111, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhieh"]
+atlas = ExtResource("7_dfbca")
+region = Rect2(0, 13, 32, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kwwpp"]
 size = Vector2(26, 38.22)
@@ -198,6 +203,14 @@ position = Vector2(25, 0)
 [node name="RayCast2D" type="RayCast2D" parent="TurretFront"]
 target_position = Vector2(300, 0)
 
+[node name="Line2D" type="Line2D" parent="TurretFront/RayCast2D"]
+self_modulate = Color(1, 1, 1, 0)
+texture_repeat = 2
+points = PackedVector2Array(16, 0, 16, 0)
+width = 3.0
+texture = SubResource("AtlasTexture_fhieh")
+texture_mode = 1
+
 [node name="TurretRight" type="StaticBody2D" parent="." groups=["ally"]]
 position = Vector2(0, 166)
 scale = Vector2(1.6, 1.6)
@@ -229,6 +242,13 @@ position = Vector2(25, 0)
 
 [node name="RayCast2D" type="RayCast2D" parent="TurretRight"]
 target_position = Vector2(300, 0)
+
+[node name="Line2D" type="Line2D" parent="TurretRight/RayCast2D"]
+texture_repeat = 2
+points = PackedVector2Array(16, 0, 16, 0)
+width = 3.0
+texture = ExtResource("7_dfbca")
+texture_mode = 1
 
 [node name="TurretLeft" type="StaticBody2D" parent="." groups=["ally"]]
 position = Vector2(0, -166)
@@ -262,6 +282,13 @@ position = Vector2(25, 0)
 [node name="RayCast2D" type="RayCast2D" parent="TurretLeft"]
 target_position = Vector2(300, 0)
 
+[node name="Line2D" type="Line2D" parent="TurretLeft/RayCast2D"]
+texture_repeat = 2
+points = PackedVector2Array(16, 0, 16, 0)
+width = 3.0
+texture = ExtResource("7_dfbca")
+texture_mode = 1
+
 [node name="TurretBack" type="StaticBody2D" parent="." groups=["ally"]]
 position = Vector2(-237, 5.96046e-08)
 scale = Vector2(1.6, 1.6)
@@ -293,6 +320,13 @@ position = Vector2(25, 0)
 
 [node name="RayCast2D" type="RayCast2D" parent="TurretBack"]
 target_position = Vector2(300, 0)
+
+[node name="Line2D" type="Line2D" parent="TurretBack/RayCast2D"]
+texture_repeat = 2
+points = PackedVector2Array(16, 0, 16, 0)
+width = 3.0
+texture = ExtResource("7_dfbca")
+texture_mode = 1
 
 [node name="Comms" type="StaticBody2D" parent="." groups=["ally"]]
 position = Vector2(118, -168)
