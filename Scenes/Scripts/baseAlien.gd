@@ -11,8 +11,19 @@ var state: String
 var wasChasing: bool = false
 var dodgeDirection: Vector2 = Vector2.ZERO
 var stopPoint: Vector2 = Vector2.ZERO
+var isDead: bool = false
 
 @onready var firingInterval: Timer = $"Firing Interval"
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+# store which class this alien rolled
+var alienType: String = ""
+
+# collider references
+@onready var colliderLight = $ColliderLight
+@onready var colliderMedium = $ColliderMedium
+@onready var colliderHeavy = $ColliderHeavy
+@onready var colliderBehemoth = $ColliderBehemoth
 
 var classes = [
 	{
@@ -48,8 +59,19 @@ var classes = [
 var weights: PackedFloat32Array = PackedFloat32Array([10, 2, 1, 0.5])
 
 func _ready():
-	#assigning random classes to aliens
+	# Assign random class
 	var selfStats = classes[rng.rand_weighted(weights)]
+	alienType = selfStats["type"]
+
+	# play the correct idle animation
+	sprite.play("default" + alienType.capitalize())
+
+	# enable only the collider for this class
+	colliderLight.disabled = alienType != "light"
+	colliderMedium.disabled = alienType != "medium"
+	colliderHeavy.disabled = alienType != "heavy"
+	colliderBehemoth.disabled = alienType != "behemoth"
+
 	stopPoint = global_position
 	if offender:
 		state = "chaseScout"
@@ -61,9 +83,13 @@ func _ready():
 		firingInterval.start()
 		
 func _process(delta):
+	if isDead:
+		return
 	rechargeShield(delta)
 
 func _physics_process(delta):
+	if isDead:
+		return
 	
 	if state == "idle":
 		if linear_velocity.length() > 1:
@@ -80,8 +106,22 @@ func _physics_process(delta):
 			shoot(primaryWeapon, (global_position.direction_to(scoutNode.global_position)), "alien")
 	elif state == "dodge":
 		dodge(dodgeDirection)
+	
+	# Rotate sprite to face movement
+	if linear_velocity.length() > 0.1:
+		sprite.rotation = linear_velocity.angle() + deg_to_rad(90)
 
 func death():
+	updateBars()
+	if isDead:
+		return
+	isDead = true
+	primaryWeapon.canShoot = false
+	firingInterval.stop()
+
+	# play destroy animation for this alien type
+	sprite.play("destroy" + alienType.capitalize())
+	await sprite.animation_finished
 	queue_free()
 
 func pathfind(targetPosition: Vector2) -> void:
@@ -93,6 +133,8 @@ func dodge(targetDirection: Vector2) -> void:
 		apply_central_force(targetDirection * flightModule.accelerationRate)
 
 func _on_body_entered(body:Node2D) -> void:
+	if isDead:
+		return
 	if body == scoutNode:
 		state = "chaseScout"
 		firingInterval.start()
@@ -104,6 +146,8 @@ func _on_body_entered(body:Node2D) -> void:
 			dodgeDirection = -global_position.direction_to(body.global_position)
 
 func _on_body_exited(body:Node2D) -> void:
+	if isDead:
+		return
 	if offender:
 		state = "chaseScout"
 		firingInterval.start()
@@ -120,5 +164,7 @@ func _on_body_exited(body:Node2D) -> void:
 			firingInterval.start()
 
 func _on_firing_interval_timeout() -> void:
+	if isDead:
+		return
 	await get_tree().create_timer(3).timeout
 	firingInterval.start()

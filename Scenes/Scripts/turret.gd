@@ -27,6 +27,7 @@ func _ready():
 	damageValue = monarch.turret.damage
 	damageInterval = monarch.turret.cooldown
 	attackRange = monarch.turret.range
+	healthBar.z_index = 10
 	updateHealthBar()
 
 	# setup timer for ray damage
@@ -37,6 +38,7 @@ func _ready():
 	damageTimer.start()
 
 func _physics_process(delta: float) -> void:
+	
 	var turret = monarch.turret
 	enemies = get_tree().get_nodes_in_group("alien")
 	if enemies:
