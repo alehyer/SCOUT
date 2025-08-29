@@ -1,12 +1,10 @@
-[gd_scene load_steps=49 format=3 uid="uid://c3ria4e8rueq1"]
+[gd_scene load_steps=43 format=3 uid="uid://c3ria4e8rueq1"]
 
 [ext_resource type="Script" uid="uid://3coqvxl1bgq0" path="res://Scenes/Scripts/scout.gd" id="1_4uvuf"]
 [ext_resource type="Texture2D" uid="uid://c8uus8sa2355i" path="res://Assets/scoutGun.png" id="2_djprb"]
 [ext_resource type="Texture2D" uid="uid://njcpuh16wlic" path="res://Assets/scoutSpawn.png" id="3_djprb"]
 [ext_resource type="Texture2D" uid="uid://gter1vhqa2v2" path="res://Assets/scoutDestroyed.png" id="3_jjjdt"]
 [ext_resource type="Texture2D" uid="uid://cofydda75ldr2" path="res://Assets/scoutThrusters.png" id="4_jjjdt"]
-[ext_resource type="Texture2D" uid="uid://bcjlbo7kub5y2" path="res://Assets/redblue (3).png" id="4_qsqhe"]
-[ext_resource type="Texture2D" uid="uid://cq7p0otycu0u0" path="res://Assets/redblue (2).png" id="5_jjjdt"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4uvuf"]
 friction = 0.0
@@ -275,22 +273,6 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_uxkmm"]
 radius = 8.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_abta8"]
-atlas = ExtResource("4_qsqhe")
-region = Rect2(13, 47, 111, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qsqhe"]
-atlas = ExtResource("5_jjjdt")
-region = Rect2(13, 22, 111, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jjjdt"]
-atlas = ExtResource("4_qsqhe")
-region = Rect2(13, 54, 111, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_djprb"]
-atlas = ExtResource("5_jjjdt")
-region = Rect2(13, 29, 111, 8)
-
 [node name="Scout" type="RigidBody2D" groups=["player"]]
 physics_material_override = SubResource("PhysicsMaterial_4uvuf")
 gravity_scale = 0.0
@@ -322,26 +304,3 @@ one_shot = true
 
 [node name="Collider" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_uxkmm")
-
-[node name="HealthBarNode" type="Node2D" parent="."]
-scale = Vector2(0.5, 0.5)
-
-[node name="HealthBar" type="TextureProgressBar" parent="HealthBarNode"]
-offset_left = -56.0
-offset_top = -42.0
-offset_right = 55.0
-offset_bottom = -34.0
-texture_over = SubResource("AtlasTexture_abta8")
-texture_progress = SubResource("AtlasTexture_qsqhe")
-
-[node name="ShieldBarNode" type="Node2D" parent="."]
-position = Vector2(0, 0.5)
-scale = Vector2(0.5, 0.5)
-
-[node name="ShieldBar" type="TextureProgressBar" parent="ShieldBarNode"]
-offset_left = -56.0
-offset_top = -50.0
-offset_right = 55.0
-offset_bottom = -42.0
-texture_over = SubResource("AtlasTexture_jjjdt")
-texture_progress = SubResource("AtlasTexture_djprb")

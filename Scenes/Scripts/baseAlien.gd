@@ -13,6 +13,9 @@ var dodgeDirection: Vector2 = Vector2.ZERO
 var stopPoint: Vector2 = Vector2.ZERO
 var isDead: bool = false
 
+@onready var healthBar = $HealthBarNode/HealthBar
+@onready var shieldBar = $ShieldBarNode/ShieldBar
+
 @onready var firingInterval: Timer = $"Firing Interval"
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -28,30 +31,118 @@ var alienType: String = ""
 var classes = [
 	{
 		"type":"light",
-		"defenseModule" : 20,
-		"flightModule" : 0.7,
-		"primaryWeapon" : 0.7,
+		"defenseModule" : {
+			"health" : 100,
+			"maxHealth" : 100,
+			"shield" : 100,
+			"maxShield" : 100,
+			"shieldCooldown" : 5,
+			"shieldRechargeRate" : 10,
+			"canRecharge" : false
+		},
+		"flightModule" : {
+			"accelerationRate" : 500,
+			"maxSpeed" : 500,
+			"fuel" : 10000,
+			"maxFuel" : 10000
+		},
+		"primaryWeapon" : {
+			"bulletType" : "light",
+			"extraStat" : 1,
+			"damage" : 50,
+			"speed" : 800,
+			"cooldown" : 0.5,
+			"recoil" : 0.1,
+			"spread" : 0.02,
+			"canShoot": true
+		},
 		"firingInterval" : 80
 	},
 	{
 		"type":"medium",
-		"defenseModule" : 20,
-		"flightModule" : 0.7,
-		"primaryWeapon" : 0.7,
+		"defenseModule" : {
+			"health" : 300,
+			"maxHealth" : 300,
+			"shield" : 200,
+			"maxShield" : 200,
+			"shieldCooldown" : 7,
+			"shieldRechargeRate" : 30,
+			"canRecharge" : false
+		},
+		"flightModule" : {
+			"accelerationRate" : 500,
+			"maxSpeed" : 700,
+			"fuel" : 10000,
+			"maxFuel" : 10000
+		},
+		"primaryWeapon" : {
+			"bulletType" : "shell",
+			"extraStat" : 3,
+			"damage" : 80,
+			"speed" : 1200,
+			"cooldown" : 0.8,
+			"recoil" : 0.12,
+			"spread" : 0.2,
+			"canShoot": true
+		},
 		"firingInterval" : 80
 	},
 	{
 		"type":"heavy",
-		"defenseModule" : 20,
-		"flightModule" : 0.7,
-		"primaryWeapon" : 0.7,
+		"defenseModule" : {
+			"health" : 500,
+			"maxHealth" : 500,
+			"shield" : 400,
+			"maxShield" : 400,
+			"shieldCooldown" : 3,
+			"shieldRechargeRate" : 50,
+			"canRecharge" : false
+		},
+		"flightModule" : {
+			"accelerationRate" : 400,
+			"maxSpeed" : 500,
+			"fuel" : 10000,
+			"maxFuel" : 10000
+		},
+		"primaryWeapon" : {
+			"bulletType" : "light",
+			"extraStat" : 1,
+			"damage" : 200,
+			"speed" : 1200,
+			"cooldown" : 0.8,
+			"recoil" : 0.01,
+			"spread" : 0.01,
+			"canShoot": true
+		},
 		"firingInterval" : 80
 	},
 	{
 		"type":"behemoth",
-		"defenseModule" : 20,
-		"flightModule" : 0.7,
-		"primaryWeapon" : 0.7,
+		"defenseModule" : {
+			"health" : 800,
+			"maxHealth" : 800,
+			"shield" : 700,
+			"maxShield" : 700,
+			"shieldCooldown" : 7,
+			"shieldRechargeRate" : 50,
+			"canRecharge" : false
+		},
+		"flightModule" : {
+			"accelerationRate" : 400,
+			"maxSpeed" : 450,
+			"fuel" : 10000,
+			"maxFuel" : 10000
+		},
+		"primaryWeapon" : {
+			"bulletType" : "rocket",
+			"extraStat" : 300,
+			"damage" : 400,
+			"speed" : 1200,
+			"cooldown" : 1.5,
+			"recoil" : 1,
+			"spread" : 0.01,
+			"canShoot": true
+		},
 		"firingInterval" : 80
 	}
 ]
@@ -62,6 +153,10 @@ func _ready():
 	# Assign random class
 	var selfStats = classes[rng.rand_weighted(weights)]
 	alienType = selfStats["type"]
+
+	self.defenseModule = selfStats.defenseModule
+	self.flightModule = selfStats.flightModule
+	self.primaryWeapon = selfStats.primaryWeapon
 
 	# play the correct idle animation
 	sprite.play("default" + alienType.capitalize())
@@ -81,6 +176,13 @@ func _ready():
 	else:
 		state = "chaseMonarch"
 		firingInterval.start()
+	
+	healthBar.min_value = 0
+	healthBar.max_value = defenseModule.maxHealth
+	shieldBar.min_value = 0
+	shieldBar.max_value = defenseModule.maxShield
+	
+	updateBars()
 		
 func _process(delta):
 	if isDead:
@@ -110,6 +212,10 @@ func _physics_process(delta):
 	# Rotate sprite to face movement
 	if linear_velocity.length() > 0.1:
 		sprite.rotation = linear_velocity.angle() + deg_to_rad(90)
+
+func updateBars():
+	healthBar.value = defenseModule.health
+	shieldBar.value = defenseModule.shield
 
 func death():
 	updateBars()

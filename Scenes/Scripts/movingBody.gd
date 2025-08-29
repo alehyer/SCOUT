@@ -8,8 +8,6 @@ class_name MovingBody
 @onready var bulletSpawnNode = $"Bullet Spawn Node"
 @onready var bulletSpawnMarker = $"Bullet Spawn Node/Bullet Spawn Marker"
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-@onready var healthBar = $HealthBarNode/HealthBar
-@onready var shieldBar = $ShieldBarNode/ShieldBar
 var bullet = preload("res://Scenes/bullet.tscn")
 var item = preload("res://Scenes/item.tscn")
 
@@ -58,7 +56,7 @@ var inventoryModule: Dictionary = {
 		"equippedDefense" : "defaultDefense",
 		"equippedFlight" : "defaultFlight",
 		"equippedInventory" : "defaultInventory",
-		"equippedPrimaryWeapon" : "minigun",
+		"equippedPrimaryWeapon" : "blaster",
 		"equippedSecondaryWeapon" : "defaultSecondary"
 	},
 	"inventory" : [],
@@ -74,13 +72,8 @@ func _ready():
 
 	defenseModule.health = defenseModule.maxHealth
 	defenseModule.shield = defenseModule.maxShield
-	
-	healthBar.min_value = 0
-	healthBar.max_value = defenseModule.maxHealth
-	shieldBar.min_value = 0
-	shieldBar.max_value = defenseModule.maxShield
-	
-	self.updateBars()
+	flightModule.fuel = flightModule.maxFuel
+
 	shieldCooldownTimer.timeout.connect(_on_shield_cooldown_timeout)
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
@@ -144,8 +137,7 @@ func damage(damageAmount: float) -> void:
 	defenseModule.canRecharge = false
 	
 func updateBars():
-	healthBar.value = defenseModule.health
-	shieldBar.value = defenseModule.shield
+	pass
 
 func death() -> void:
 	pass

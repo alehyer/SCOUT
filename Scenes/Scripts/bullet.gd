@@ -22,7 +22,7 @@ func _ready():
 		direction = direction.rotated(-initialSpread * (extraStat / 2))
 		while extraStat != 1 :
 			weaponModule.bulletType = "light"
-			shooter.shoot(weaponModule, direction.rotated(spread))
+			shooter.shoot(weaponModule, direction.rotated(spread), origin)
 			spread += initialSpread
 			weaponModule.bulletType = "shell"
 			extraStat -= 1
@@ -69,7 +69,11 @@ func onHitDetection(body) -> void:
 
 
 func hitAnim():
-	sprite.play("bulletHit")
+	if type != "rocket":
+		sprite.play("bulletHit")
+	else:
+		sprite.scale = Vector2(11,11)
+		sprite.play("explosion")
 	await sprite.animation_finished
 	queue_free()
 

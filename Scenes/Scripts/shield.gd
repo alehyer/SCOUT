@@ -12,7 +12,6 @@ var canAbsorb: bool = true
 var fadeSpeed: float = 20.0
 
 @onready var monarch = get_parent()
-@onready var shieldBar = $ShieldBarNode/ShieldBar
 @onready var cooldownTimer: Timer = Timer.new()
 @onready var shieldSprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -23,7 +22,6 @@ func _ready():
 	cooldownTime = monarch.defenseModule.shieldCooldown
 
 	shield = maxShield
-	updateShieldBar()
 	
 	# Cooldown timer node
 	cooldownTimer.one_shot = true
@@ -40,7 +38,6 @@ func _process(delta):
 		shield += regenRate * delta
 		if shield > maxShield:
 			shield = maxShield
-		updateShieldBar()
 	
 	# Update canAbsorb every frame
 	canAbsorb = shield > 0
@@ -61,15 +58,10 @@ func damage(damageValue: int):
 	shield -= damageValue
 	if shield < 0:
 		shield = 0
-	updateShieldBar()
 	
 	# Disable shield regen and start cooldown timer
 	canRegen = false
 	cooldownTimer.start()
-
-# Update shield bar with new values
-func updateShieldBar():
-	shieldBar.value = shield
 
 # Callback after timeout signal
 func _onCooldownTimeout():

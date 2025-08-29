@@ -28,12 +28,19 @@ func _ready() -> void:
 
 	# Spawn initial shipwreck
 	spawnShipwreck()
-	
+
+	scoutHealthBar.max_value = scout.defenseModule.maxHealth
+	scoutShieldBar.max_value = scout.defenseModule.maxShield
+	scoutFuelBar.max_value = scout.flightModule.maxFuel
+	monarchHealthBar.max_value = monarch.defenseModule.maxHealth
+	monarchShieldBar.max_value = monarch.defenseModule.maxShield
+
 	# Start loops
 	spawnAlienLoop()
 	spawnAsteroidLoop()
 
 func _process(delta):
+	updateBars()
 	if currentShipwreck and currentShipwreck.visited:
 		shipwreckVisited = true
 
@@ -116,6 +123,13 @@ func spawnShipwreck():
 		add_child(newAlien)
 		newAlien.global_position = spawnedShipwreck.global_position + getRandomShipwreckAlienOffset()
 		newAlien.defender = true
+
+func updateBars():
+	scoutHealthBar.value = scout.defenseModule.health
+	scoutShieldBar.value = scout.defenseModule.shield
+	scoutFuelBar.value = scout.flightModule.fuel
+	monarchHealthBar.value = monarch.health
+	monarchShieldBar.value = monarch.shield.shield
 
 func spawnAlien():
 	var spawnedAlien = alien.instantiate()

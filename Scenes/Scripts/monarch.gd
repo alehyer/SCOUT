@@ -4,7 +4,6 @@ extends StaticBody2D
 var health: int
 var isDestroyed: bool = false
 
-@onready var healthBar = $HealthBarNode/HealthBar
 @onready var shield = $Shield
 @onready var scoutNode = $"../Scout"
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -12,8 +11,8 @@ var isDestroyed: bool = false
 
 # Upgradeable modules
 var defenseModule = {
-	"maxHealth" : 1000,
-	"maxShield" : 1000,
+	"maxHealth" : 100000,
+	"maxShield" : 80000,
 	"maxTurretHealth": 250,
 	"maxCommsLinkHealth": 250,
 	"shieldCooldown" : 2.5,
@@ -30,8 +29,7 @@ func _ready():
 	for nodes in get_tree().get_nodes_in_group("ally"):
 		if "Turret" in nodes.name:
 			nodes.scoutNode = scoutNode
-	health = maxHealth
-	updateHealthBar()
+	health = defenseModule.maxHealth
 
 func damage(damageValue: int):
 	if isDestroyed:
@@ -51,7 +49,6 @@ func damage(damageValue: int):
 	health -= damageValue
 	if health < 0:
 		health = 0
-	updateHealthBar()
 
 	if health <= 0:
 		destroy()
@@ -62,10 +59,6 @@ func repair(repairValue: int):
 	health += repairValue
 	if health > maxHealth:
 		health = maxHealth
-	updateHealthBar()
-
-func updateHealthBar():
-	healthBar.value = health
 
 func destroy():
 	isDestroyed = true

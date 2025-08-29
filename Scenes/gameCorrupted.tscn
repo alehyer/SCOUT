@@ -1,10 +1,10 @@
-[gd_scene load_steps=34 format=3 uid="uid://bwakwrd61gxbq"]
+[gd_scene load_steps=33 format=3 uid="uid://qlueo82n2n11"]
 
 [ext_resource type="Script" uid="uid://cuugf2ysrtwwg" path="res://Scenes/Scripts/game.gd" id="1_ebmjs"]
-[ext_resource type="PackedScene" uid="uid://bo5cbic20r0pb" path="res://Scenes/monarch.tscn" id="1_sbafp"]
 [ext_resource type="Texture2D" uid="uid://luuegpfudu2r" path="res://Assets/stars.png" id="2_h4fw4"]
-[ext_resource type="PackedScene" uid="uid://c3ria4e8rueq1" path="res://Scenes/scout.tscn" id="2_rucam"]
+[ext_resource type="PackedScene" uid="uid://bo5cbic20r0pb" path="res://Scenes/monarch.tscn" id="2_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://dvsptgk3p380d" path="res://Assets/planet1.png" id="3_ldgsr"]
+[ext_resource type="PackedScene" uid="uid://c3ria4e8rueq1" path="res://Scenes/scout.tscn" id="3_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://bmonwecrcx0cq" path="res://Assets/planet2.png" id="4_o5yvi"]
 [ext_resource type="Texture2D" uid="uid://d3rwkc35c8fo8" path="res://Assets/planet3.png" id="5_rku1e"]
 [ext_resource type="Texture2D" uid="uid://dhrdb5gciw8rh" path="res://Assets/dust1.png" id="6_rfjv2"]
@@ -29,7 +29,6 @@
 [ext_resource type="Texture2D" uid="uid://b8r4v1sju8xsa" path="res://Assets/healthBarUnder_Monarch.png" id="22_81klo"]
 [ext_resource type="Texture2D" uid="uid://bu2vgu5o3w7pm" path="res://Assets/healthBarOver_Monarch.png" id="23_tgy6u"]
 [ext_resource type="Texture2D" uid="uid://dt2fd2tknl01x" path="res://Assets/healthBarFill_Monarch.png" id="24_cwurv"]
-[ext_resource type="PackedScene" uid="uid://dgr17eyrbrkx3" path="res://Scenes/NavigationUI.tscn" id="30_v3w2d"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oeip8"]
 
@@ -42,9 +41,12 @@ shader_parameter/sine_amplitude = Vector2(1, 10)
 shader_parameter/sine_speed = Vector2(0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_22asu"]
+[ext_resource type="PackedScene" uid="uid://dgr17eyrbrkx3" path="res://Scenes/NavigationUI.tscn" id="10_ldgsr"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_ebmjs")
+
+[node name="NavigationUI" parent="." instance=ExtResource("10_ldgsr")]
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
@@ -114,10 +116,10 @@ position = Vector2(2160, 0)
 texture = ExtResource("7_1phco")
 centered = false
 
-[node name="Monarch" parent="." instance=ExtResource("1_sbafp")]
+[node name="Monarch" parent="." instance=ExtResource("2_wrm1d")]
 scale = Vector2(2, 2)
 
-[node name="Scout" parent="." instance=ExtResource("2_rucam")]
+[node name="Scout" parent="." instance=ExtResource("3_wrm1d")]
 position = Vector2(598, 1)
 
 [node name="Camera2D" type="Camera2D" parent="Scout"]
@@ -230,5 +232,3 @@ nine_patch_stretch = true
 texture_under = ExtResource("22_81klo")
 texture_over = ExtResource("23_tgy6u")
 texture_progress = ExtResource("24_cwurv")
-
-[node name="NavigationUI" parent="." instance=ExtResource("30_v3w2d")]
