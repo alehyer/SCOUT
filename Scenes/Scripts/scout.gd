@@ -50,14 +50,26 @@ func _physics_process(delta: float) -> void:
 		sprite.rotation = lerp_angle(sprite.rotation, target_angle, delta * 5)
 
 func pickup(item: Item):
+	if is_destroyed:
+		return
+
 	if inventoryModule.inventory.size() < inventoryModule.maxSize:
 		inventoryModule.inventory.append(item.itemType)
+		print("After pickup: ", inventoryModule.inventory)
 		item.queue_free()
 				
 func drop(droppedItem: String):
-	var itemInstance = Item.toInstance(droppedItem, bulletSpawnMarker.global_position)
+	var angle = rng.randf_range(0, TAU)
+	var radius = rng.randf_range(10, 30)
+	var offset = Vector2(cos(angle), sin(angle)) * radius
+
+	var dropPosition = bulletSpawnMarker.global_position + offset
+
+	var itemInstance = Item.toInstance(droppedItem, dropPosition)
 	inventoryModule.inventory.erase(droppedItem)
-	get_tree().root.add_child(itemInstance)
+	get_tree().root.get_node("Game").add_child(itemInstance)
+	itemInstance.sprite.play(droppedItem)
+	print("After drop: ", inventoryModule.inventory)
 
 func respawn(spawn_position: Vector2):
 	is_destroyed = false
@@ -87,6 +99,9 @@ func death():
 
 	is_destroyed = true
 	print("dead")
+	for item in inventoryModule.inventory.duplicate():
+		drop(item)
+	print(inventoryModule.inventory)
 	sprite.play("scoutDestroy")
 	
 	# respawn after 3 seconds
