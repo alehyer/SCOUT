@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgr17eyrbrkx3"]
+
+[ext_resource type="Script" uid="uid://btfqoljagxm71" path="res://Scenes/Scripts/navigationArrows.gd" id="1_j1bhk"]
+[ext_resource type="Texture2D" uid="uid://bafvhhdvdp7ps" path="res://Assets/navArrow.png" id="2_jisfq"]
+
+[node name="NavigationUI" type="CanvasLayer"]
+
+[node name="NavigationArrows" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_j1bhk")
+
+[node name="ArrowMonarch" type="Sprite2D" parent="NavigationArrows"]
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("2_jisfq")
+region_enabled = true
+region_rect = Rect2(211, 51, 10, 12)
+
+[node name="ArrowShipwreck" type="Sprite2D" parent="NavigationArrows"]
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("2_jisfq")
+region_enabled = true
+region_rect = Rect2(19, 51, 10, 12)

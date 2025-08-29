@@ -245,7 +245,7 @@ region = Rect2(13, 47, 111, 8)
 atlas = ExtResource("6_j2tpf")
 region = Rect2(13, 22, 111, 8)
 
-[node name="monarch" type="StaticBody2D" groups=["ally"]]
+[node name="monarch" type="StaticBody2D" groups=["ally", "monarch"]]
 script = ExtResource("1_m8eg8")
 
 [node name="ShipCollision" type="CollisionPolygon2D" parent="."]
@@ -382,7 +382,7 @@ texture = ExtResource("7_dfbca")
 texture_mode = 1
 
 [node name="TurretBack" type="StaticBody2D" parent="." groups=["ally", "turret"]]
-position = Vector2(-237, 5.96046e-08)
+position = Vector2(-233, -1.01328e-06)
 scale = Vector2(1.6, 1.6)
 script = ExtResource("6_s1e6p")
 
@@ -463,3 +463,5 @@ max_value = 1000.0
 texture_over = SubResource("AtlasTexture_jpmw1")
 texture_progress = SubResource("AtlasTexture_plj3s")
 metadata/_edit_use_anchors_ = true
+
+[connection signal="body_entered" from="Shield" to="Shield" method="_on_body_entered"]

@@ -40,8 +40,6 @@ func _ready():
 	damageTimer.start()
 
 func _physics_process(delta: float) -> void:
-	
-	var turret = monarch.turret
 	enemies = get_tree().get_nodes_in_group("alien")
 	if enemies:
 		closestEnemy = enemies[0]
@@ -65,7 +63,7 @@ func _on_damage_timer_timeout():
 		if collider and collider.is_in_group("alien"):
 			if global_position.distance_to(collider.global_position) <= attackRange:
 				if collider.has_method("damage"):
-					if global_position.distance_to(scoutNode.global_position) < 1000:
+					if global_position.distance_to(scoutNode.global_position) < 2000:
 						collider.damage(damageValue)
 						#laser anim
 						rayLaser.set_point_position(1,Vector2(1000000000,0))

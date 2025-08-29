@@ -108,7 +108,7 @@ func shoot(weaponModule: Dictionary, direction: Vector2, origin: String) -> void
 		bulletInstance.initialSpread = weaponModule.spread
 		bulletInstance.direction = direction
 	bulletInstance.global_position = bulletSpawnMarker.global_position
-	bulletInstance.rotation = bulletSpawnNode.rotation
+	bulletInstance.rotation = bulletInstance.direction.angle()
 	get_tree().root.add_child(bulletInstance)
 	match weaponModule.bulletType:
 		"light":

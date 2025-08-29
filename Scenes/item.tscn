@@ -240,6 +240,11 @@ shape = SubResource("CircleShape2D_5705d")
 position = Vector2(0, -2)
 sprite_frames = SubResource("SpriteFrames_i7l2b")
 animation = &"reactorCorePart"
-frame_progress = 0.473153
+frame_progress = 0.527311
+
+[node name="TTL" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="TTL" to="." method="_on_ttl_timeout"]

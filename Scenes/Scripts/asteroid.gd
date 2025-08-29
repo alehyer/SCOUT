@@ -4,6 +4,7 @@ extends RigidBody2D
 @onready var item = preload("res://Scenes/item.tscn")
 @onready var scout: RigidBody2D = $"../Scout"
 
+var is_destroyed: bool = false
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var classes: Array = [
 	{
@@ -51,19 +52,25 @@ func _ready() -> void:
 func spawnItem(droppedItem: String, droppedLocation):
 	if randf_range(0, 1) >= 0.95:
 		var itemInstance = Item.toInstance(droppedItem, droppedLocation)
-		get_tree().root.add_child(itemInstance)
+		get_tree().root.get_node("Game").add_child(itemInstance)
 		itemInstance.sprite.play("metalScrap")
 
 func damage(damageAmount) -> void:
 	if damageAmount < health:
 		health -= damageAmount
 	else:
-		sprite.play("destroyAsteroid")
-		await sprite.animation_finished
-		spawnItem("metalScrap",global_position)
-		queue_free()
+		death()
+
+func death():
+	if is_destroyed:
+		return
+	
+	is_destroyed = true
+	sprite.play("destroyAsteroid")
+	await sprite.animation_finished
+	spawnItem("metalScrap",global_position)
+	queue_free()
 
 func _on_ttl_timeout() -> void:
 	if global_position.distance_to(scout.global_position) > 1000:
-		print("asteroid deleted")
 		queue_free()

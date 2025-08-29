@@ -44,7 +44,6 @@ func onHitDetection(body) -> void:
 			return
 
 	if origin == "alien" and body.is_in_group("alien"):
-		queue_free() # don't damage other aliens
 		return
 	
 	if body.has_method("damage"):
