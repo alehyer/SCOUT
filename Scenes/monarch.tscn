@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3 uid="uid://bo5cbic20r0pb"]
+[gd_scene load_steps=44 format=3 uid="uid://bo5cbic20r0pb"]
 
 [ext_resource type="Script" uid="uid://dvj4d1gaxm2ls" path="res://Scenes/Scripts/monarch.gd" id="1_m8eg8"]
 [ext_resource type="Script" uid="uid://bc1oe0hov2040" path="res://Scenes/Scripts/shield.gd" id="2_a51py"]
@@ -14,10 +14,6 @@
 [sub_resource type="AtlasTexture" id="AtlasTexture_8c0o6"]
 atlas = ExtResource("8_s1e6p")
 region = Rect2(0, 0, 72, 100)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p0k2u"]
-atlas = ExtResource("3_kwwpp")
-region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wj7sa"]
 atlas = ExtResource("3_kwwpp")
@@ -43,14 +39,6 @@ region = Rect2(640, 0, 128, 128)
 atlas = ExtResource("3_kwwpp")
 region = Rect2(768, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_l0djj"]
-atlas = ExtResource("3_kwwpp")
-region = Rect2(896, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hwxj8"]
-atlas = ExtResource("3_kwwpp")
-region = Rect2(1024, 0, 128, 128)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_aghnq"]
 atlas = ExtResource("3_kwwpp")
 region = Rect2(1152, 0, 128, 128)
@@ -75,9 +63,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_p0k2u")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_wj7sa")
 }, {
 "duration": 1.0,
@@ -96,12 +81,6 @@ animations = [{
 "texture": SubResource("AtlasTexture_r5uc6")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_l0djj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hwxj8")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_aghnq")
 }, {
 "duration": 1.0,
@@ -115,7 +94,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"destroyMonarch",
-"speed": 15.0
+"speed": 18.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_llx5o"]
@@ -257,7 +236,6 @@ position = Vector2(0, -1.77636e-14)
 rotation = 1.5708
 scale = Vector2(4.8, 4.8)
 sprite_frames = SubResource("SpriteFrames_p0k2u")
-animation = &"destroyMonarch"
 autoplay = "default"
 
 [node name="TurretFront" type="StaticBody2D" parent="." groups=["ally", "turret"]]

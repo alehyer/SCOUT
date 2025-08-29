@@ -12,12 +12,12 @@ var isDestroyed: bool = false
 
 # Upgradeable modules
 var defenseModule = {
-	"maxHealth" : 1000,
-	"maxShield" : 1000,
+	"maxHealth": 1000,
+	"maxShield": 1000,
 	"maxTurretHealth": 250,
 	"maxCommsLinkHealth": 250,
-	"shieldCooldown" : 2.5,
-	"shieldRechargeRate" : 200,
+	"shieldCooldown": 2.5,
+	"shieldRechargeRate": 200,
 }
 
 var turret = {
