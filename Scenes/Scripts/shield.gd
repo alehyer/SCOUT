@@ -74,3 +74,7 @@ func updateShieldBar():
 # Callback after timeout signal
 func _onCooldownTimeout():
 	canRegen = true
+	
+func _on_body_entered(body: Node) -> void:
+	if body.is_in_group("alien") or body.is_in_group("asteroid"):
+		body.death()

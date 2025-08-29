@@ -1024,7 +1024,7 @@ dodgeStrength = 80
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_8q21f")
-animation = &"destroyBehemoth"
+animation = &"destroyLight"
 
 [node name="ColliderLight" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_8t6ug")
@@ -1050,6 +1050,7 @@ wait_time = 3.0
 one_shot = true
 
 [node name="Bullet Spawn Node" type="Node2D" parent="."]
+rotation = -1.5708
 
 [node name="Bullet Spawn Marker" type="Marker2D" parent="Bullet Spawn Node"]
 position = Vector2(16, 0)

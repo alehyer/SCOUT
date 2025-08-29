@@ -40,8 +40,6 @@ func _ready():
 	damageTimer.start()
 
 func _physics_process(delta: float) -> void:
-	
-	var turret = monarch.turret
 	enemies = get_tree().get_nodes_in_group("alien")
 	if enemies:
 		closestEnemy = enemies[0]

@@ -463,3 +463,5 @@ max_value = 1000.0
 texture_over = SubResource("AtlasTexture_jpmw1")
 texture_progress = SubResource("AtlasTexture_plj3s")
 metadata/_edit_use_anchors_ = true
+
+[connection signal="body_entered" from="Shield" to="Shield" method="_on_body_entered"]

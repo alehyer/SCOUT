@@ -6,6 +6,7 @@ var alien = preload("res://Scenes/baseAlien.tscn")
 var asteroid = preload("res://Scenes/Asteroid.tscn")
 
 func _ready() -> void:
+	
 	for nodes in get_children():
 		if nodes.is_in_group("alien"):
 			nodes.scoutNode = scout
@@ -49,7 +50,7 @@ func spawnAlienLoop():
 	while true:
 		for i in randi_range(4, 8):
 			spawnAlien()
-		if scout.global_position.distance_to(Vector2.ZERO) >= 2000:
+		if scout.global_position.distance_to(Vector2.ZERO) >= 1000:
 			for i in randi_range(1, 3):
 				spawnScoutAlien()
 		await get_tree().create_timer(randi_range(30, 45)).timeout
@@ -61,6 +62,7 @@ func spawnAsteroid():
 
 func spawnAsteroidLoop():
 	while true:
-		for i in randi_range(20, 40):
-			spawnAsteroid()
+		if scout.global_position.distance_to(Vector2.ZERO) >= 1000:
+			for i in randi_range(10, 30):
+				spawnAsteroid()
 		await get_tree().create_timer(randi_range(5, 10)).timeout

@@ -93,14 +93,14 @@ func _physics_process(delta):
 	
 	if state == "idle":
 		if linear_velocity.length() > 1:
-			pathfind(stopPoint)
+			pathfind(stopPoint, "_")
 	elif state == "chaseMonarch":
-		pathfind(monarchPosition)
+		pathfind(monarchPosition, "monarch")
 		bulletSpawnNode.look_at(monarchPosition)
 		if primaryWeapon.canShoot and firingInterval.time_left > 0 and global_position.distance_to(monarchPosition) < 2000:
 			shoot(primaryWeapon, (global_position.direction_to(monarchPosition)), "alien")
 	elif state == "chaseScout":
-		pathfind(scoutNode.global_position)
+		pathfind(scoutNode.global_position, "scout")
 		bulletSpawnNode.look_at(scoutNode.global_position)
 		if primaryWeapon.canShoot and firingInterval.time_left > 0:
 			shoot(primaryWeapon, (global_position.direction_to(scoutNode.global_position)), "alien")
@@ -124,9 +124,19 @@ func death():
 	await sprite.animation_finished
 	queue_free()
 
-func pathfind(targetPosition: Vector2) -> void:
-	if linear_velocity.length() <= flightModule.maxSpeed and (global_position.distance_to(targetPosition) > 1200):
-		apply_central_force(global_position.direction_to(targetPosition) * flightModule.accelerationRate)
+func pathfind(targetPosition: Vector2, targetType: String) -> void:
+	var stopDistance: float
+	match targetType:
+		"scout":
+			stopDistance = 200
+		"monarch":
+			stopDistance = 1200
+		_:
+			stopDistance = 1200  # fallback
+	
+	if linear_velocity.length() < flightModule.maxSpeed and global_position.distance_to(targetPosition) > stopDistance:
+		var dir = global_position.direction_to(targetPosition)
+		apply_central_force(dir * flightModule.accelerationRate)
 
 func dodge(targetDirection: Vector2) -> void:
 	if linear_velocity.length() <= flightModule.maxSpeed:
