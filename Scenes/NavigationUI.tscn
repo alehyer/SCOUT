@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dgr17eyrbrkx3"]
 
-[ext_resource type="Script" uid="uid://btfqoljagxm71" path="res://Scenes/Scripts/navigationArrows.gd" id="1_j1bhk"]
+[ext_resource type="Script" path="res://Scenes/Scripts/navigationArrows.gd" id="1_j1bhk"]
 [ext_resource type="Texture2D" uid="uid://bafvhhdvdp7ps" path="res://Assets/navArrow.png" id="2_jisfq"]
 
 [node name="NavigationUI" type="CanvasLayer"]
