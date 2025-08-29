@@ -4,7 +4,7 @@ class_name Item
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var scout: RigidBody2D = $"../Scout"
 
-@export_enum("scrap", "reactorCoreShard") var itemType: String #Stackable/UpgradeModule/ReactorCoreShard/FuelCell
+@export_enum("metalScrap", "reactorCorePart") var itemType: String
 
 static var item = preload("res://Scenes/item.tscn")
 
@@ -19,5 +19,5 @@ func _on_body_entered(body:Node2D) -> void:
 		body.pickup(self)
 
 func _on_ttl_timeout() -> void:
-	if global_position.distance_to(scout.global_position) > 1000:
+	if global_position.distance_to(scout.global_position) > 1000 and itemType == "metalScrap":
 		queue_free()
