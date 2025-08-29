@@ -80,7 +80,7 @@ func _ready():
 	shieldBar.min_value = 0
 	shieldBar.max_value = defenseModule.maxShield
 	
-	updateBars()
+	self.updateBars()
 	shieldCooldownTimer.timeout.connect(_on_shield_cooldown_timeout)
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
@@ -139,7 +139,7 @@ func damage(damageAmount: float) -> void:
 		else:
 			defenseModule.health = 0
 			death()
-	updateBars()
+	self.updateBars()
 	shieldCooldownTimer.start()
 	defenseModule.canRecharge = false
 	
@@ -159,4 +159,4 @@ func rechargeShield(delta) -> void:
 		defenseModule.shield += defenseModule.shieldRechargeRate * delta
 		if defenseModule.shield > defenseModule.maxShield:
 			defenseModule.shield = defenseModule.maxShield
-	updateBars()
+		self.updateBars()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://qlueo82n2n11"]
+[gd_scene load_steps=33 format=3 uid="uid://qlueo82n2n11"]
 
 [ext_resource type="Script" uid="uid://cuugf2ysrtwwg" path="res://Scenes/Scripts/game.gd" id="1_ebmjs"]
 [ext_resource type="Texture2D" uid="uid://luuegpfudu2r" path="res://Assets/stars.png" id="2_h4fw4"]
@@ -9,6 +9,38 @@
 [ext_resource type="Texture2D" uid="uid://d3rwkc35c8fo8" path="res://Assets/planet3.png" id="5_rku1e"]
 [ext_resource type="Texture2D" uid="uid://dhrdb5gciw8rh" path="res://Assets/dust1.png" id="6_rfjv2"]
 [ext_resource type="Texture2D" uid="uid://c1yvi8gqyj6g6" path="res://Assets/dust2.png" id="7_1phco"]
+[ext_resource type="Theme" uid="uid://dhxfpppfxhetj" path="res://Assets/main_theme.tres" id="10_22asu"]
+[ext_resource type="Texture2D" uid="uid://cyog83dctcw5k" path="res://Assets/shieldBarUnder.png" id="10_85qyi"]
+[ext_resource type="Texture2D" uid="uid://fpqle8vcvd2n" path="res://Assets/riskBarUnder.png" id="10_cwurv"]
+[ext_resource type="Texture2D" uid="uid://bf8mqj6hi2bid" path="res://Assets/shieldBarOver.png" id="11_iivbl"]
+[ext_resource type="Texture2D" uid="uid://crwdv7jkos8is" path="res://Assets/riskBarOver.png" id="11_mucmn"]
+[ext_resource type="Texture2D" uid="uid://bhdatnhml0eym" path="res://Assets/shieldBarFill.png" id="12_7nbq1"]
+[ext_resource type="Texture2D" uid="uid://bd1y8dnt18agj" path="res://Assets/riskBarFill.png" id="12_8m3t6"]
+[ext_resource type="Texture2D" uid="uid://dsnm2tpk4yhap" path="res://Assets/healthBarUnder.png" id="13_exi56"]
+[ext_resource type="Texture2D" uid="uid://ehhttpxh02ll" path="res://Assets/healthBarOver.png" id="14_7t8sx"]
+[ext_resource type="Shader" uid="uid://dcuc7l87k1kfk" path="res://Scenes/Scripts/wave.gdshader" id="14_ese38"]
+[ext_resource type="Texture2D" uid="uid://cyyftab1odpyo" path="res://Assets/healthBarFill.png" id="15_mg4q0"]
+[ext_resource type="Texture2D" uid="uid://uoo31jveg3r5" path="res://Assets/fuelBarUnder.png" id="16_vm72l"]
+[ext_resource type="Texture2D" uid="uid://bdhvi3ccsynkv" path="res://Assets/fuelBarOver.png" id="17_22asu"]
+[ext_resource type="Texture2D" uid="uid://eci8r6u78lvq" path="res://Assets/fuelBarFill.png" id="18_fkdbe"]
+[ext_resource type="Texture2D" uid="uid://k4k3whv758lj" path="res://Assets/shieldBarUnder_Monarch.png" id="19_vm72l"]
+[ext_resource type="Texture2D" uid="uid://dak4s7uoqooec" path="res://Assets/shieldBarOver_Monarch.png" id="20_22asu"]
+[ext_resource type="Texture2D" uid="uid://hqoljj07cy7k" path="res://Assets/shieldBarFill_Monarch.png" id="21_fkdbe"]
+[ext_resource type="Texture2D" uid="uid://b8r4v1sju8xsa" path="res://Assets/healthBarUnder_Monarch.png" id="22_81klo"]
+[ext_resource type="Texture2D" uid="uid://bu2vgu5o3w7pm" path="res://Assets/healthBarOver_Monarch.png" id="23_tgy6u"]
+[ext_resource type="Texture2D" uid="uid://dt2fd2tknl01x" path="res://Assets/healthBarFill_Monarch.png" id="24_cwurv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oeip8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8m3t6"]
+shader = ExtResource("14_ese38")
+shader_parameter/do_abs = false
+shader_parameter/do_quantize = false
+shader_parameter/quantize_to = 1.0
+shader_parameter/sine_amplitude = Vector2(1, 10)
+shader_parameter/sine_speed = Vector2(0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_22asu"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_ebmjs")
@@ -89,3 +121,111 @@ position = Vector2(598, 1)
 
 [node name="Camera2D" type="Camera2D" parent="Scout"]
 position = Vector2(0, 2)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TopHUD" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_oeip8")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/TopHUD"]
+layout_mode = 2
+theme_override_constants/margin_top = 40
+
+[node name="RiskMeterStats" type="CenterContainer" parent="CanvasLayer/TopHUD/MarginContainer"]
+layout_mode = 2
+
+[node name="RiskMeter" type="TextureProgressBar" parent="CanvasLayer/TopHUD/MarginContainer/RiskMeterStats"]
+custom_minimum_size = Vector2(1157.76, 120.96)
+layout_mode = 2
+max_value = 10.0
+step = 0.0
+fill_mode = 6
+nine_patch_stretch = true
+texture_under = ExtResource("10_cwurv")
+texture_over = ExtResource("11_mucmn")
+texture_progress = ExtResource("12_8m3t6")
+
+[node name="Rank" type="TextureRect" parent="CanvasLayer/TopHUD/MarginContainer/RiskMeterStats/RiskMeter"]
+material = SubResource("ShaderMaterial_8m3t6")
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -254.0
+offset_top = 40.0
+offset_right = 254.0
+offset_bottom = 389.0
+grow_horizontal = 2
+scale = Vector2(0.6, 0.6)
+pivot_offset = Vector2(254, 0)
+
+[node name="BottomHUD" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_22asu")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/BottomHUD"]
+layout_mode = 2
+
+[node name="ScoutStats" type="VBoxContainer" parent="CanvasLayer/BottomHUD/HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("10_22asu")
+alignment = 2
+
+[node name="Shield" type="TextureProgressBar" parent="CanvasLayer/BottomHUD/HBoxContainer/ScoutStats"]
+custom_minimum_size = Vector2(339, 84)
+layout_mode = 2
+nine_patch_stretch = true
+texture_under = ExtResource("10_85qyi")
+texture_over = ExtResource("11_iivbl")
+texture_progress = ExtResource("12_7nbq1")
+
+[node name="Health" type="TextureProgressBar" parent="CanvasLayer/BottomHUD/HBoxContainer/ScoutStats"]
+custom_minimum_size = Vector2(339, 84)
+layout_mode = 2
+nine_patch_stretch = true
+texture_under = ExtResource("13_exi56")
+texture_over = ExtResource("14_7t8sx")
+texture_progress = ExtResource("15_mg4q0")
+
+[node name="FuelStats" type="CenterContainer" parent="CanvasLayer/BottomHUD/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+
+[node name="Fuel" type="TextureProgressBar" parent="CanvasLayer/BottomHUD/HBoxContainer/FuelStats"]
+custom_minimum_size = Vector2(561, 72.8)
+layout_mode = 2
+nine_patch_stretch = true
+texture_under = ExtResource("16_vm72l")
+texture_over = ExtResource("17_22asu")
+texture_progress = ExtResource("18_fkdbe")
+
+[node name="MonarchStats" type="VBoxContainer" parent="CanvasLayer/BottomHUD/HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("10_22asu")
+alignment = 2
+
+[node name="Shield" type="TextureProgressBar" parent="CanvasLayer/BottomHUD/HBoxContainer/MonarchStats"]
+custom_minimum_size = Vector2(339, 84)
+layout_mode = 2
+nine_patch_stretch = true
+texture_under = ExtResource("19_vm72l")
+texture_over = ExtResource("20_22asu")
+texture_progress = ExtResource("21_fkdbe")
+
+[node name="Health" type="TextureProgressBar" parent="CanvasLayer/BottomHUD/HBoxContainer/MonarchStats"]
+custom_minimum_size = Vector2(339, 84)
+layout_mode = 2
+nine_patch_stretch = true
+texture_under = ExtResource("22_81klo")
+texture_over = ExtResource("23_tgy6u")
+texture_progress = ExtResource("24_cwurv")

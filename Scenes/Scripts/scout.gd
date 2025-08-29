@@ -6,6 +6,7 @@ var directionToCursor: Vector2 = Vector2.ZERO
 var globalMousePosition: Vector2 = Vector2.ZERO
 var sprite_facing_offset: float = deg_to_rad(90)
 var is_destroyed: bool = false
+var canDock: bool = false
 
 func _process(delta: float) -> void:
 	if is_destroyed:
@@ -22,6 +23,8 @@ func _process(delta: float) -> void:
 		shoot(primaryWeapon, directionToCursor, "player")
 	elif Input.is_action_pressed("secondary_shoot") and secondaryWeapon.canShoot:
 		shoot(secondaryWeapon, directionToCursor, "player")
+	elif Input.is_action_just_pressed("dock") and canDock:
+		dock()
 	#FOR DEBUGGING PURPOSES ONLY
 	elif Input.is_action_just_pressed("ui_accept"):
 		if inventoryModule.inventory.size() > 0:
@@ -38,6 +41,7 @@ func _physics_process(delta: float) -> void:
 	if input_vector.length() > 0 and flightModule.fuel > 0 and linear_velocity.length() <= flightModule.maxSpeed:
 		apply_central_force(input_vector * flightModule.accelerationRate)
 		flightModule.fuel -= 10 * delta
+
 		if sprite.animation != "scoutThrusters":
 			sprite.play("scoutThrusters")
 	else:
@@ -48,6 +52,16 @@ func _physics_process(delta: float) -> void:
 	if linear_velocity.length() > 0.1:
 		var target_angle = linear_velocity.angle() + sprite_facing_offset
 		sprite.rotation = lerp_angle(sprite.rotation, target_angle, delta * 5)
+
+func dock():
+	print("docked")
+	while Globals.currentRiskRank > 0:
+		Globals.currentRiskRank -= 1
+		Globals.riskCoinCount[Globals.currentRiskRank] += 1
+	Globals.currentRiskRank = 0
+	get_parent().resetRiskRank()
+	get_parent().riskMeter.max_value = 10
+	#get_tree().paused = true
 
 func pickup(item: Item):
 	if inventoryModule.inventory.size() < inventoryModule.maxSize:
@@ -88,8 +102,11 @@ func death():
 	is_destroyed = true
 	print("dead")
 	sprite.play("scoutDestroy")
-	
+	Globals.currentRiskRank = 0
+
 	# respawn after 3 seconds
 	await get_tree().create_timer(3).timeout
 	var spawnPoint = Vector2(800, 0)
 	respawn(spawnPoint)
+	get_parent().resetRiskRank()
+	get_parent().riskMeter.max_value = 10

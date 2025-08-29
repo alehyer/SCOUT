@@ -1,5 +1,32 @@
 extends Node
 
+var currentRiskRank:int = 0
+var emptyRank: Texture2D = preload("res://Assets/emptyRank.png")
+var cRank: Texture2D = preload("res://Assets/CRank.png")
+var bRank: Texture2D = preload("res://Assets/BRank.png")
+var aRank: Texture2D = preload("res://Assets/ARank.png")
+var sRank: Texture2D = preload("res://Assets/SRank.png")
+var ssRank: Texture2D = preload("res://Assets/SSRank.png")
+var sssRank: Texture2D = preload("res://Assets/SSSRank.png")
+var rankTextures: Array
+var riskCoinCount: Array = [
+	0, #C Coins
+	0, #B Coins
+	0, #A Coins
+	0, #S Coins
+	0, #SS Coins
+	0, #SSS Coins
+]
+
+func _ready():
+	rankTextures.append(emptyRank)
+	rankTextures.append(cRank)
+	rankTextures.append(bRank)
+	rankTextures.append(aRank)
+	rankTextures.append(sRank)
+	rankTextures.append(ssRank)
+	rankTextures.append(sssRank)
+
 var upgradeModules: Dictionary = {
 	#default modules
 		"defaultDefense" : {
