@@ -60,7 +60,7 @@ func pickup(item: Item):
 				
 func drop(droppedItem: String):
 	var angle = rng.randf_range(0, TAU)
-	var radius = rng.randf_range(30, 50)
+	var radius = rng.randf_range(50, 60)
 	var offset = Vector2(cos(angle), sin(angle)) * radius
 
 	var dropPosition = bulletSpawnMarker.global_position + offset
