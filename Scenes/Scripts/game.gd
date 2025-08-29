@@ -4,17 +4,37 @@ extends Node2D
 @onready var monarch: StaticBody2D = $Monarch
 var alien = preload("res://Scenes/baseAlien.tscn")
 var asteroid = preload("res://Scenes/Asteroid.tscn")
+var shipwreck = preload("res://Scenes/shipwreck.tscn")
+
+var currentShipwreck: Node = null
+var shipwreckVisited: bool = false
 
 func _ready() -> void:
-	
+	# Initialize aliens
 	for nodes in get_children():
 		if nodes.is_in_group("alien"):
 			nodes.scoutNode = scout
 			nodes.monarchPosition = monarch.global_position
-			
+
+	# Spawn initial shipwreck
+	spawnShipwreck()
+	
+	# Start loops
 	spawnAlienLoop()
 	spawnAsteroidLoop()
 	
+func _process(delta: float) -> void:
+	if currentShipwreck and currentShipwreck.visited:
+		shipwreckVisited = true
+
+	# Check if scout returns to monarch after visiting shipwreck
+	if shipwreckVisited and scout.global_position.distance_to(monarch.global_position) < 850:
+		if currentShipwreck:
+			currentShipwreck.queue_free()  # remove old shipwreck
+		spawnShipwreck()  # spawn new shipwreck
+		shipwreckVisited = false
+
+# Pos Generators
 func getRandomPos() -> Vector2:
 	var x = randf_range(1000, 1200)
 	var y = randf_range(1000, 1200)
@@ -32,6 +52,37 @@ func getRandomScoutPos() -> Vector2:
 	if randi() % 2 == 0:
 		y = -y
 	return Vector2(x, y)
+
+func getRandomShipwreckPos() -> Vector2:
+	var distance = randf_range(4000, 5000)
+	var angle = randf_range(0, TAU) # random direction in radians
+	return Vector2(cos(angle), sin(angle)) * distance
+
+func getRandomShipwreckAlienOffset() -> Vector2:
+	var x = randf_range(50, 100)   # 50-100 units away max
+	var y = randf_range(50, 100)
+	if randi() % 2 == 0:
+		x = -x
+	if randi() % 2 == 0:
+		y = -y
+	return Vector2(x, y)
+
+# Spawn Functions
+func spawnShipwreck():
+	var spawnedShipwreck = shipwreck.instantiate()
+	add_child(spawnedShipwreck)
+	spawnedShipwreck.global_position = getRandomShipwreckPos()
+	spawnedShipwreck.spawnItem("reactorCorePart", spawnedShipwreck.global_position)
+	currentShipwreck = spawnedShipwreck
+
+	# Spawn 4-5 aliens close to the shipwreck
+	var numAliens = randi_range(4, 5)
+	for i in numAliens:
+		var newAlien = alien.instantiate()
+		newAlien.scoutNode = scout
+		add_child(newAlien)
+		newAlien.global_position = spawnedShipwreck.global_position + getRandomShipwreckAlienOffset()
+		newAlien.defender = true
 
 func spawnAlien():
 	var spawnedAlien = alien.instantiate()

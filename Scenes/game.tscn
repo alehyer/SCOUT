@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://qlueo82n2n11"]
+[gd_scene load_steps=11 format=3 uid="uid://qlueo82n2n11"]
 
 [ext_resource type="Script" uid="uid://cuugf2ysrtwwg" path="res://Scenes/Scripts/game.gd" id="1_ebmjs"]
 [ext_resource type="Texture2D" uid="uid://luuegpfudu2r" path="res://Assets/stars.png" id="2_h4fw4"]
@@ -9,9 +9,12 @@
 [ext_resource type="Texture2D" uid="uid://d3rwkc35c8fo8" path="res://Assets/planet3.png" id="5_rku1e"]
 [ext_resource type="Texture2D" uid="uid://dhrdb5gciw8rh" path="res://Assets/dust1.png" id="6_rfjv2"]
 [ext_resource type="Texture2D" uid="uid://c1yvi8gqyj6g6" path="res://Assets/dust2.png" id="7_1phco"]
+[ext_resource type="PackedScene" uid="uid://dgr17eyrbrkx3" path="res://Scenes/NavigationUI.tscn" id="10_ldgsr"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_ebmjs")
+
+[node name="NavigationUI" parent="." instance=ExtResource("10_ldgsr")]
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
@@ -89,4 +92,3 @@ position = Vector2(598, 1)
 
 [node name="Camera2D" type="Camera2D" parent="Scout"]
 position = Vector2(0, 2)
-zoom = Vector2(0.5, 0.5)

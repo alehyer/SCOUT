@@ -125,6 +125,9 @@ func death():
 	queue_free()
 
 func pathfind(targetPosition: Vector2, targetType: String) -> void:
+	if defender:
+		return
+	
 	var stopDistance: float
 	match targetType:
 		"scout":

@@ -995,7 +995,7 @@ animations = [{
 radius = 9.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7yohh"]
-radius = 190.042
+radius = 500.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pqv00"]
 atlas = ExtResource("4_mohi7")

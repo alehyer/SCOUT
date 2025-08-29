@@ -4,6 +4,7 @@ extends RigidBody2D
 @onready var item = preload("res://Scenes/item.tscn")
 @onready var scout: RigidBody2D = $"../Scout"
 
+var is_destroyed: bool = false
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var classes: Array = [
 	{
@@ -61,6 +62,10 @@ func damage(damageAmount) -> void:
 		death()
 
 func death():
+	if is_destroyed:
+		return
+	
+	is_destroyed = true
 	sprite.play("destroyAsteroid")
 	await sprite.animation_finished
 	spawnItem("metalScrap",global_position)
