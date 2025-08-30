@@ -13,7 +13,7 @@ var isDestroyed: bool = false
 var defenseModule = {
 	"maxHealth" : 100000,
 	"maxShield" : 80000,
-	"maxTurretHealth": 250,
+	"maxTurretHealth": 80000,
 	"maxCommsLinkHealth": 250,
 	"shieldCooldown": 2.5,
 	"shieldRechargeRate": 200,

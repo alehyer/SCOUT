@@ -193,4 +193,3 @@ func spawnAsteroidLoop():
 			for i in randi_range(10, 30):
 				spawnAsteroid()
 		await get_tree().create_timer(randi_range(5, 10)).timeout
-

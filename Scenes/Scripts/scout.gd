@@ -125,5 +125,6 @@ func death():
 	await get_tree().create_timer(3).timeout
 	var spawnPoint = Vector2(800, 0)
 	respawn(spawnPoint)
-	get_parent().resetRiskRank()
-	get_parent().riskMeter.max_value = 10
+	if get_parent().name == "game":
+		get_parent().resetRiskRank()
+		get_parent().riskMeter.max_value = 10
