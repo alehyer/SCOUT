@@ -1,4 +1,70 @@
-[gd_resource type="Theme" format=3 uid="uid://dhxfpppfxhetj"]
+[gd_resource type="Theme" load_steps=9 format=3 uid="uid://dhxfpppfxhetj"]
+
+[ext_resource type="FontFile" uid="uid://dfbjyrv4g0cjj" path="res://Assets/ST-Kosmolet-Futurism.otf" id="1_j03tf"]
+[ext_resource type="Texture2D" uid="uid://bkmq5rnl2qhax" path="res://Assets/pauseMenuBox.png" id="2_65lvl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j03tf"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_65lvl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xn4lo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tl586"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xwn2f"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i3ebs"]
+texture = ExtResource("2_65lvl")
+texture_margin_left = 80.0
+texture_margin_top = 80.0
+texture_margin_right = 80.0
+texture_margin_bottom = 80.0
 
 [resource]
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0.494163, 0.6366, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0.184953, 0.412712, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 4
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 64
+Button/fonts/font = ExtResource("1_j03tf")
+Button/styles/disabled = SubResource("StyleBoxFlat_j03tf")
+Button/styles/focus = SubResource("StyleBoxEmpty_65lvl")
+Button/styles/hover = SubResource("StyleBoxEmpty_xn4lo")
+Button/styles/normal = SubResource("StyleBoxEmpty_tl586")
+Button/styles/pressed = SubResource("StyleBoxEmpty_xwn2f")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 15
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 120
+Label/fonts/font = ExtResource("1_j03tf")
+Label/styles/normal = null
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_i3ebs")
 VBoxContainer/constants/separation = -20

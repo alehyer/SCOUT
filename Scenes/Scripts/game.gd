@@ -1,6 +1,12 @@
 extends Node2D
 
+var tween: Tween
+
+@onready var UI: CanvasLayer = $UI
+var pauseMenu
+
 @onready var scout: MovingBody = $Scout
+var camera: Camera2D
 @onready var monarch: StaticBody2D = $Monarch
 var alien = preload("res://Scenes/baseAlien.tscn")
 var asteroid = preload("res://Scenes/Asteroid.tscn")
@@ -20,6 +26,8 @@ var canIncreaseRiskRank: bool = true
 @onready var monarchHealthBar: TextureProgressBar = $CanvasLayer/BottomHUD/HBoxContainer/MonarchStats/Health
 
 func _ready() -> void:
+	pauseMenu = UI.get_node("Pause Menu")
+	camera = scout.get_child(4)
 	# Initialize aliens
 	for nodes in get_children():
 		if nodes.is_in_group("alien"):
@@ -41,6 +49,19 @@ func _ready() -> void:
 
 func _process(delta):
 	updateBars()
+	if Input.is_action_just_pressed("pause"):
+		pauseMenu.visible = true
+		tween = create_tween()
+		tween.tween_property(pauseMenu, "modulate:a", 1, 0.1)
+		await tween.finished
+		pauseMenu.visible = true
+		get_tree().paused = true
+	if Input.is_action_just_pressed("zoom_in") and camera.zoom < Vector2(1.7,1.7):
+		tween = create_tween()
+		tween.tween_property(camera, "zoom", camera.zoom + Vector2(0.1,0.1), 0.2)
+	elif Input.is_action_just_pressed("zoom_out") and camera.zoom > Vector2(1,1):
+		tween = create_tween()
+		tween.tween_property(camera, "zoom", camera.zoom - Vector2(0.1,0.1), 0.2)
 	if currentShipwreck and currentShipwreck.visited:
 		shipwreckVisited = true
 
@@ -50,8 +71,9 @@ func _process(delta):
 			currentShipwreck.queue_free()  # remove old shipwreck
 		spawnShipwreck()  # spawn new shipwreck
 		shipwreckVisited = false
-
-	scout.canDock = true if scout.global_position.distance_to(monarch.global_position) < 800 else false
+	if scout.global_position.distance_to(monarch.global_position) < 800:
+		scout.canDock = true
+		scout.flightModule.fuel = scout.flightModule.maxFuel
 	if scout.global_position.distance_to(monarch.global_position) > 1200 and canIncreaseRiskRank:
 		updateRiskRank(delta)
 
@@ -125,9 +147,16 @@ func spawnShipwreck():
 		newAlien.defender = true
 
 func updateBars():
+	var barTweener = create_tween()
+	"""
+	barTweener.tween_property(scoutHealthBar, "value", scout.defenseModule.health, 0.15)
+	barTweener.tween_property(scoutShieldBar, "value", scout.defenseModule.shield, 0.15)
+	barTweener.tween_property(monarchHealthBar, "value", monarch.health, 0.15)
+	barTweener.tween_property(monarchShieldBar, "value", monarch.shield.shield, 0.15)
+	"""
+	barTweener.tween_property(scoutFuelBar, "value", scout.flightModule.fuel, 0.3)
 	scoutHealthBar.value = scout.defenseModule.health
 	scoutShieldBar.value = scout.defenseModule.shield
-	scoutFuelBar.value = scout.flightModule.fuel
 	monarchHealthBar.value = monarch.health
 	monarchShieldBar.value = monarch.shield.shield
 
@@ -164,3 +193,4 @@ func spawnAsteroidLoop():
 			for i in randi_range(10, 30):
 				spawnAsteroid()
 		await get_tree().create_timer(randi_range(5, 10)).timeout
+

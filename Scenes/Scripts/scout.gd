@@ -104,6 +104,7 @@ func respawn(spawn_position: Vector2):
 
 	# Reset sprite animation
 	sprite.play("default")
+	bulletSpawnNode.visible = true
 	sprite.rotation = 0
 	print("Respawned at ", spawn_position)
 
@@ -117,6 +118,7 @@ func death():
 		drop(item)
 	print(inventoryModule.inventory)
 	sprite.play("scoutDestroy")
+	bulletSpawnNode.visible = false
 	Globals.currentRiskRank = 0
 
 	# respawn after 3 seconds

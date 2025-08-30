@@ -81,5 +81,8 @@ func _on_ttl_timeout() -> void:
 	queue_free()
 
 func _on_blast_radius_body_entered(body:Node2D) -> void:
-	if body.has_method("damage"):
-		body.damage(extraStat)
+	if body.is_in_group("player") and origin == "player":
+		return
+	else:
+		if body.has_method("damage"):
+			body.damage(extraStat)

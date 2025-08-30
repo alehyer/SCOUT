@@ -112,7 +112,7 @@ func shoot(weaponModule: Dictionary, direction: Vector2, origin: String) -> void
 			bulletInstance.sprite.play("rail")
 		"rocket":
 			bulletInstance.sprite.play("rocket")
-	apply_central_impulse(-direction*weaponModule.recoil)
+	apply_central_impulse(-direction*weaponModule.recoil*flightModule.maxSpeed)
 	#bullet firing cooldown (between subsequent continuous shots)
 	weaponModule.canShoot = false
 	await get_tree().create_timer(weaponModule.cooldown).timeout
@@ -130,6 +130,7 @@ func damage(damageAmount: float) -> void:
 			defenseModule.shield = 0
 			defenseModule.health -= remainingDamage
 		else:
+			defenseModule.shield = 0
 			defenseModule.health = 0
 			death()
 	self.updateBars()

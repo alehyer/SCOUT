@@ -231,6 +231,7 @@ animations = [{
 }]
 
 [node name="Item" type="Area2D"]
+scale = Vector2(2, 2)
 script = ExtResource("1_ys0gr")
 
 [node name="Collider" type="CollisionShape2D" parent="."]

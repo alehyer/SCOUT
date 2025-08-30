@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://bwakwrd61gxbq"]
+[gd_scene load_steps=35 format=3 uid="uid://bwakwrd61gxbq"]
 
 [ext_resource type="Script" uid="uid://cuugf2ysrtwwg" path="res://Scenes/Scripts/game.gd" id="1_mucmn"]
 [ext_resource type="Texture2D" uid="uid://luuegpfudu2r" path="res://Assets/stars.png" id="2_8m3t6"]
@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://bu2vgu5o3w7pm" path="res://Assets/healthBarOver_Monarch.png" id="28_x6jpx"]
 [ext_resource type="Texture2D" uid="uid://dt2fd2tknl01x" path="res://Assets/healthBarFill_Monarch.png" id="29_sjh24"]
 [ext_resource type="PackedScene" uid="uid://dgr17eyrbrkx3" path="res://Scenes/NavigationUI.tscn" id="30_k5jl5"]
+[ext_resource type="PackedScene" uid="uid://cky36714vnhoa" path="res://Scenes/pauseMenu.tscn" id="31_8m3t6"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oeip8"]
 
@@ -120,7 +121,7 @@ scale = Vector2(2, 2)
 [node name="Scout" parent="." instance=ExtResource("9_6uxt2")]
 position = Vector2(598, 1)
 
-[node name="Camera2D" type="Camera2D" parent="Scout"]
+[node name="Camera" type="Camera2D" parent="Scout"]
 position = Vector2(0, 2)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
@@ -181,6 +182,10 @@ layout_mode = 2
 theme = ExtResource("14_bu0y5")
 alignment = 2
 
+[node name="Label" type="Label" parent="CanvasLayer/BottomHUD/HBoxContainer/ScoutStats" groups=["bottom hud text"]]
+layout_mode = 2
+text = " scout"
+
 [node name="Shield" type="TextureProgressBar" parent="CanvasLayer/BottomHUD/HBoxContainer/ScoutStats"]
 custom_minimum_size = Vector2(400, 50)
 layout_mode = 2
@@ -211,10 +216,32 @@ texture_under = ExtResource("21_tt7mg")
 texture_over = ExtResource("22_htg8p")
 texture_progress = ExtResource("23_jcvim")
 
+[node name="Label" type="Label" parent="CanvasLayer/BottomHUD/HBoxContainer/FuelStats/Fuel" groups=["bottom hud text"]]
+z_index = -10
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -103.0
+offset_top = -175.0
+offset_right = 103.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("14_bu0y5")
+text = " fuel "
+
 [node name="MonarchStats" type="VBoxContainer" parent="CanvasLayer/BottomHUD/HBoxContainer"]
 layout_mode = 2
 theme = ExtResource("14_bu0y5")
 alignment = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/BottomHUD/HBoxContainer/MonarchStats" groups=["bottom hud text"]]
+layout_mode = 2
+text = "monarch "
+horizontal_alignment = 2
 
 [node name="Shield" type="TextureProgressBar" parent="CanvasLayer/BottomHUD/HBoxContainer/MonarchStats"]
 custom_minimum_size = Vector2(400, 50)
@@ -235,3 +262,8 @@ texture_over = ExtResource("28_x6jpx")
 texture_progress = ExtResource("29_sjh24")
 
 [node name="NavigationUI" parent="." instance=ExtResource("30_k5jl5")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Pause Menu" parent="UI" instance=ExtResource("31_8m3t6")]
+visible = false
