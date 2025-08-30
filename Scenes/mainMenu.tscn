@@ -1,4 +1,4 @@
-[gd_scene load_steps=51 format=3 uid="uid://6s31mebk4ymn"]
+[gd_scene load_steps=53 format=3 uid="uid://6s31mebk4ymn"]
 
 [ext_resource type="Script" uid="uid://dtqsjklvnoc87" path="res://Scenes/mainMenu.gd" id="1_o8ral"]
 [ext_resource type="Theme" uid="uid://dhxfpppfxhetj" path="res://Assets/main_theme.tres" id="1_snj4n"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dvsptgk3p380d" path="res://Assets/planet1.png" id="4_rn1t7"]
 [ext_resource type="Texture2D" uid="uid://bmonwecrcx0cq" path="res://Assets/planet2.png" id="5_yij4q"]
 [ext_resource type="Texture2D" uid="uid://d3rwkc35c8fo8" path="res://Assets/planet3.png" id="6_o8ral"]
+[ext_resource type="Shader" uid="uid://dcuc7l87k1kfk" path="res://Scenes/Scripts/wave.gdshader" id="7_j8oe5"]
 [ext_resource type="Texture2D" uid="uid://dhrdb5gciw8rh" path="res://Assets/dust1.png" id="7_urxp8"]
 [ext_resource type="Texture2D" uid="uid://c1yvi8gqyj6g6" path="res://Assets/dust2.png" id="8_j8oe5"]
 [ext_resource type="Texture2D" uid="uid://c8uus8sa2355i" path="res://Assets/scoutGun.png" id="10_urxp8"]
@@ -279,6 +280,14 @@ radius = 8.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0gbn6"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0gbn6"]
+shader = ExtResource("7_j8oe5")
+shader_parameter/do_abs = false
+shader_parameter/do_quantize = false
+shader_parameter/quantize_to = 1.0
+shader_parameter/sine_amplitude = Vector2(1, 10)
+shader_parameter/sine_speed = Vector2(0, 1)
+
 [node name="MainMenu" type="Node2D"]
 script = ExtResource("1_o8ral")
 
@@ -335,6 +344,7 @@ size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxEmpty_0gbn6")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="UI/PanelContainer/CenterContainer/PanelContainer"]
+material = SubResource("ShaderMaterial_0gbn6")
 custom_minimum_size = Vector2(1152, 648)
 layout_mode = 2
 texture = ExtResource("2_wofhc")
@@ -353,6 +363,7 @@ layout_mode = 2
 text = "how to play"
 
 [node name="ColorRect" type="ColorRect" parent="UI"]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

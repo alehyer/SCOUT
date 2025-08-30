@@ -3,6 +3,7 @@ extends StaticBody2D
 @export var maxHealth: int = 1000
 var health: int
 var isDestroyed: bool = false
+signal monarchDestroyed
 
 @onready var shield = $Shield
 @onready var scoutNode = $"../Scout"
@@ -11,8 +12,8 @@ var isDestroyed: bool = false
 
 # Upgradeable modules
 var defenseModule = {
-	"maxHealth" : 100000,
-	"maxShield" : 80000,
+	"maxHealth" : 5000,
+	"maxShield" : 8000,
 	"maxTurretHealth": 250,
 	"maxCommsLinkHealth": 250,
 	"shieldCooldown": 2.5,
@@ -72,5 +73,5 @@ func destroy():
 	for turretNode in get_tree().get_nodes_in_group("turret"):
 		if is_instance_valid(turretNode):
 			turretNode.queue_free()
-			
-	sprite.play("destroyMonarch")
+	
+	monarchDestroyed.emit()

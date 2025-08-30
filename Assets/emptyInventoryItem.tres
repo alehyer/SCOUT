@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://dfwk8uunsawyo"]
+
+[ext_resource type="Texture2D" uid="uid://cgot06v5wih5v" path="res://Assets/metalScrapInventoryIcon.tres" id="1_55pet"]
+
+[resource]
+atlas = ExtResource("1_55pet")
+region = Rect2(45, -3, 26, 26)

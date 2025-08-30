@@ -8,6 +8,13 @@ class_name Item
 
 static var item = preload("res://Scenes/item.tscn")
 
+func _ready():
+	match itemType:
+		"metalScrap":
+			sprite.play("metalScrap")
+		"reactorCorePart":
+			sprite.play("reactorCorePart")
+
 static func toInstance(itemType: String, spawnLocation: Vector2) -> Variant:
 	var itemInstance = item.instantiate()
 	itemInstance.itemType = itemType

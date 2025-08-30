@@ -1,5 +1,7 @@
 extends Control
 
+@onready var blackScreen: ColorRect = $Overlay2
+var mainMenuScene = preload("res://Scenes/mainMenu.tscn")
 var tween: Tween
 
 func _on_resume_pressed() -> void:
@@ -10,4 +12,8 @@ func _on_resume_pressed() -> void:
     get_tree().paused = false
 
 func _on_quit_pressed() -> void:
-    pass # Replace with function body.
+    tween = create_tween()
+    tween.tween_property(blackScreen, "modulate:a", 1, 1)
+    await tween.finished
+    get_tree().paused = false
+    get_tree().change_scene_to_packed(mainMenuScene)

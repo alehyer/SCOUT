@@ -1,0 +1,87 @@
+[gd_scene load_steps=5 format=3 uid="uid://b6aurrd3emf36"]
+
+[ext_resource type="Theme" uid="uid://dhxfpppfxhetj" path="res://Assets/main_theme.tres" id="1_h2brs"]
+[ext_resource type="Script" uid="uid://bqq6df4bgs5a7" path="res://Scenes/Scripts/gameOverMenu.gd" id="2_h2brs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shfa6"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lav5v"]
+blend_mode = 1
+
+[node name="Game Over Menu" type="Control"]
+process_mode = 2
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_h2brs")
+script = ExtResource("2_h2brs")
+
+[node name="Overlay" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_shfa6")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.470588)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+self_modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_lav5v")
+layout_mode = 2
+
+[node name="HFlowContainer" type="HFlowContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/HFlowContainer"]
+layout_mode = 2
+text = "mission failed"
+horizontal_alignment = 1
+
+[node name="Button Container" type="VFlowContainer" parent="CenterContainer/PanelContainer/HFlowContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_constants/h_separation = 60
+alignment = 2
+
+[node name="Restart" type="Button" parent="CenterContainer/PanelContainer/HFlowContainer/Button Container"]
+layout_mode = 2
+text = "restart"
+
+[node name="Quit" type="Button" parent="CenterContainer/PanelContainer/HFlowContainer/Button Container"]
+layout_mode = 2
+text = "quit"
+
+[node name="Overlay2" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="CenterContainer/PanelContainer/HFlowContainer/Button Container/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/HFlowContainer/Button Container/Quit" to="." method="_on_quit_pressed"]

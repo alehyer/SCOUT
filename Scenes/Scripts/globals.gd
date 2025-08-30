@@ -18,6 +18,19 @@ var riskCoinCount: Array = [
 	0, #SSS Coins
 ]
 
+var reactorCorePartSlotsProgress = {
+		0 : "empty",
+		1 : "empty",
+		2 : "empty",
+		3 : "empty",
+		4 : "empty",
+		5 : "empty",
+		6 : "empty",
+		7 : "empty",
+		8 : "empty",
+		9 : "empty"
+	}
+
 func _ready():
 	rankTextures.append(emptyRank)
 	rankTextures.append(cRank)
@@ -31,7 +44,7 @@ var upgradeModules: Dictionary = {
 	#default modules
 		"defaultDefense" : {
 			"health" : 100,
-			"maxHealth" : 100,
+			"maxHealth" : 1000000,
 			"shield" : 100,
 			"maxShield" : 100,
 			"shieldCooldown" : 5,

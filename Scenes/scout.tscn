@@ -1,10 +1,12 @@
-[gd_scene load_steps=43 format=3 uid="uid://c3ria4e8rueq1"]
+[gd_scene load_steps=45 format=3 uid="uid://c3ria4e8rueq1"]
 
 [ext_resource type="Script" uid="uid://3coqvxl1bgq0" path="res://Scenes/Scripts/scout.gd" id="1_4uvuf"]
 [ext_resource type="Texture2D" uid="uid://c8uus8sa2355i" path="res://Assets/scoutGun.png" id="2_djprb"]
 [ext_resource type="Texture2D" uid="uid://njcpuh16wlic" path="res://Assets/scoutSpawn.png" id="3_djprb"]
 [ext_resource type="Texture2D" uid="uid://gter1vhqa2v2" path="res://Assets/scoutDestroyed.png" id="3_jjjdt"]
 [ext_resource type="Texture2D" uid="uid://cofydda75ldr2" path="res://Assets/scoutThrusters.png" id="4_jjjdt"]
+[ext_resource type="Theme" uid="uid://cggavhebx83ci" path="res://Assets/grid.tres" id="6_djprb"]
+[ext_resource type="Texture2D" uid="uid://dfwk8uunsawyo" path="res://Assets/emptyInventoryItem.tres" id="8_a4hi2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4uvuf"]
 friction = 0.0
@@ -304,3 +306,55 @@ one_shot = true
 
 [node name="Collider" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_uxkmm")
+
+[node name="Inventory" type="GridContainer" parent="."]
+visible = false
+z_index = 100
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -55.0
+offset_top = 24.0
+offset_right = 55.0
+offset_bottom = 134.0
+grow_horizontal = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(55, 0)
+theme = ExtResource("6_djprb")
+columns = 3
+
+[node name="0" type="Button" parent="Inventory"]
+layout_mode = 2
+icon = ExtResource("8_a4hi2")
+
+[node name="1" type="Button" parent="Inventory"]
+layout_mode = 2
+icon = ExtResource("8_a4hi2")
+
+[node name="2" type="Button" parent="Inventory"]
+layout_mode = 2
+icon = ExtResource("8_a4hi2")
+
+[node name="3" type="Button" parent="Inventory"]
+layout_mode = 2
+icon = ExtResource("8_a4hi2")
+
+[node name="4" type="Button" parent="Inventory"]
+layout_mode = 2
+icon = ExtResource("8_a4hi2")
+
+[node name="5" type="Button" parent="Inventory"]
+layout_mode = 2
+icon = ExtResource("8_a4hi2")
+
+[node name="6" type="Button" parent="Inventory"]
+layout_mode = 2
+icon = ExtResource("8_a4hi2")
+
+[node name="7" type="Button" parent="Inventory"]
+layout_mode = 2
+icon = ExtResource("8_a4hi2")
+
+[node name="8" type="Button" parent="Inventory"]
+layout_mode = 2
+icon = ExtResource("8_a4hi2")

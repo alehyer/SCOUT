@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://bwakwrd61gxbq"]
+[gd_scene load_steps=39 format=3 uid="uid://bwakwrd61gxbq"]
 
 [ext_resource type="Script" uid="uid://cuugf2ysrtwwg" path="res://Scenes/Scripts/game.gd" id="1_mucmn"]
 [ext_resource type="Texture2D" uid="uid://luuegpfudu2r" path="res://Assets/stars.png" id="2_8m3t6"]
@@ -31,6 +31,9 @@
 [ext_resource type="Texture2D" uid="uid://dt2fd2tknl01x" path="res://Assets/healthBarFill_Monarch.png" id="29_sjh24"]
 [ext_resource type="PackedScene" uid="uid://dgr17eyrbrkx3" path="res://Scenes/NavigationUI.tscn" id="30_k5jl5"]
 [ext_resource type="PackedScene" uid="uid://cky36714vnhoa" path="res://Scenes/pauseMenu.tscn" id="31_8m3t6"]
+[ext_resource type="PackedScene" uid="uid://b6aurrd3emf36" path="res://Scenes/gameOverMenu.tscn" id="32_ese38"]
+[ext_resource type="PackedScene" uid="uid://ctd1thvr8nx55" path="res://Scenes/dockScreen.tscn" id="33_oeip8"]
+[ext_resource type="PackedScene" uid="uid://cihkp60u5jjqb" path="res://Scenes/item.tscn" id="34_xe308"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4uvuf"]
 friction = 0.0
@@ -123,7 +126,7 @@ centered = false
 scale = Vector2(2, 2)
 
 [node name="Scout" parent="." instance=ExtResource("9_6uxt2")]
-position = Vector2(598, 1)
+position = Vector2(780, 0)
 physics_material_override = SubResource("PhysicsMaterial_4uvuf")
 
 [node name="Camera" type="Camera2D" parent="Scout"]
@@ -135,6 +138,7 @@ position = Vector2(0, 2)
 anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_oeip8")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/TopHUD"]
@@ -177,6 +181,7 @@ anchor_bottom = 1.0
 offset_top = -60.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_22asu")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/BottomHUD"]
@@ -189,6 +194,7 @@ alignment = 2
 
 [node name="Label" type="Label" parent="CanvasLayer/BottomHUD/HBoxContainer/ScoutStats" groups=["bottom hud text"]]
 layout_mode = 2
+theme_override_font_sizes/font_size = 120
 text = " scout"
 
 [node name="Shield" type="TextureProgressBar" parent="CanvasLayer/BottomHUD/HBoxContainer/ScoutStats"]
@@ -236,6 +242,7 @@ offset_bottom = -56.0
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("14_bu0y5")
+theme_override_font_sizes/font_size = 120
 text = " fuel "
 
 [node name="MonarchStats" type="VBoxContainer" parent="CanvasLayer/BottomHUD/HBoxContainer"]
@@ -245,6 +252,7 @@ alignment = 2
 
 [node name="Label" type="Label" parent="CanvasLayer/BottomHUD/HBoxContainer/MonarchStats" groups=["bottom hud text"]]
 layout_mode = 2
+theme_override_font_sizes/font_size = 120
 text = "monarch "
 horizontal_alignment = 2
 
@@ -272,3 +280,52 @@ texture_progress = ExtResource("29_sjh24")
 
 [node name="Pause Menu" parent="UI" instance=ExtResource("31_8m3t6")]
 visible = false
+
+[node name="Game Over Menu" parent="UI" instance=ExtResource("32_ese38")]
+visible = false
+
+[node name="Dock Screen" parent="UI" instance=ExtResource("33_oeip8")]
+visible = false
+
+[node name="Item" parent="." instance=ExtResource("34_xe308")]
+position = Vector2(990, -156)
+itemType = "reactorCorePart"
+
+[node name="Item2" parent="." instance=ExtResource("34_xe308")]
+position = Vector2(1101, -176)
+itemType = "reactorCorePart"
+
+[node name="Item3" parent="." instance=ExtResource("34_xe308")]
+position = Vector2(1124, -64)
+itemType = "reactorCorePart"
+
+[node name="Item9" parent="." instance=ExtResource("34_xe308")]
+position = Vector2(1036, -68)
+itemType = "reactorCorePart"
+
+[node name="Item10" parent="." instance=ExtResource("34_xe308")]
+position = Vector2(1010, -256)
+itemType = "reactorCorePart"
+
+[node name="Item4" parent="." instance=ExtResource("34_xe308")]
+position = Vector2(1264, -220)
+itemType = "reactorCorePart"
+
+[node name="Item5" parent="." instance=ExtResource("34_xe308")]
+position = Vector2(1231, -95)
+itemType = "reactorCorePart"
+
+[node name="Item6" parent="." instance=ExtResource("34_xe308")]
+position = Vector2(1166, -203)
+itemType = "reactorCorePart"
+
+[node name="Item7" parent="." instance=ExtResource("34_xe308")]
+position = Vector2(1311, -147)
+itemType = "reactorCorePart"
+
+[node name="Item8" parent="." instance=ExtResource("34_xe308")]
+position = Vector2(1221, -163)
+itemType = "reactorCorePart"
+
+[connection signal="monarchDestroyed" from="Monarch" to="." method="_on_monarch_monarch_destroyed"]
+[connection signal="dockedSignal" from="Scout" to="." method="_on_scout_docked_signal"]

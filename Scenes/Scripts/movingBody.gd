@@ -59,8 +59,19 @@ var inventoryModule: Dictionary = {
 		"equippedPrimaryWeapon" : "blaster",
 		"equippedSecondaryWeapon" : "defaultSecondary"
 	},
-	"inventory" : [],
-	"maxSize" : 10
+	"inventory" : {
+		0 : "empty",
+		1 : "empty",
+		2 : "empty",
+		3 : "locked",
+		4 : "locked",
+		5 : "locked",
+		6 : "locked",
+		7 : "locked",
+		8 : "locked",
+	},
+	"numberOfItems" : 0,
+	"maxSize" : 3
 }
 
 func _ready():

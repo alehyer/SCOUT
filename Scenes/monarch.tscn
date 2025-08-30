@@ -82,6 +82,24 @@ animations = [{
 "texture": SubResource("AtlasTexture_r5uc6")
 }, {
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_gmxxk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5uc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmxxk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5uc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmxxk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5uc6")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_aghnq")
 }, {
 "duration": 1.0,
@@ -95,7 +113,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"destroyMonarch",
-"speed": 18.0
+"speed": 9.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_llx5o"]
@@ -213,7 +231,10 @@ position = Vector2(0, -1.77636e-14)
 rotation = 1.5708
 scale = Vector2(4.8, 4.8)
 sprite_frames = SubResource("SpriteFrames_p0k2u")
+animation = &"destroyMonarch"
 autoplay = "default"
+frame = 15
+frame_progress = 1.0
 
 [node name="TurretFront" type="StaticBody2D" parent="." groups=["ally", "turret"]]
 position = Vector2(233, 0)

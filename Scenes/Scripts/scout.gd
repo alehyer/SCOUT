@@ -1,12 +1,39 @@
 extends MovingBody
 
+var tween: Tween
+
 @onready var sprite = $AnimatedSprite2D
+@onready var inventoryDisplay = $Inventory
+var camera: Camera2D
+var invZoom: Vector2 = Vector2.ZERO
+
+var reactorCoreIcon = preload("res://Assets/reactorCoreInventoryIcon.tres")
+var metalScrapIcon = preload("res://Assets/metalScrapInventoryIcon.tres")
+var emptyIcon = preload("res://Assets/emptyInventoryItem.tres")
 
 var directionToCursor: Vector2 = Vector2.ZERO
 var globalMousePosition: Vector2 = Vector2.ZERO
 var sprite_facing_offset: float = deg_to_rad(90)
 var is_destroyed: bool = false
 var canDock: bool = false
+var docked: bool = false
+signal dockedSignal
+
+func _ready():
+	camera = get_node("Camera")
+	defenseModule = Globals.upgradeModules[inventoryModule.equippedModules.equippedDefense]
+	flightModule = Globals.upgradeModules[inventoryModule.equippedModules.equippedFlight]
+	inventoryModule.maxSize = Globals.upgradeModules[inventoryModule.equippedModules.equippedInventory]
+	primaryWeapon = Globals.upgradeModules[inventoryModule.equippedModules.equippedPrimaryWeapon]
+	secondaryWeapon = Globals.upgradeModules[inventoryModule.equippedModules.equippedSecondaryWeapon]
+
+	defenseModule.health = defenseModule.maxHealth
+	defenseModule.shield = defenseModule.maxShield
+	flightModule.fuel = flightModule.maxFuel
+
+	shieldCooldownTimer.timeout.connect(_on_shield_cooldown_timeout)
+	for inventoryButton in inventoryDisplay.get_children():
+		inventoryButton.connect("pressed", Callable(self,"on_inventoryButton_pressed").bind(int(inventoryButton.name)))
 
 func _process(delta: float) -> void:
 	if is_destroyed:
@@ -18,17 +45,19 @@ func _process(delta: float) -> void:
 	rechargeShield(delta)
 
 	bulletSpawnNode.look_at(globalMousePosition)
-
-	if Input.is_action_pressed("primary_shoot") and primaryWeapon.canShoot:
-		shoot(primaryWeapon, directionToCursor, "player")
-	elif Input.is_action_pressed("secondary_shoot") and secondaryWeapon.canShoot:
-		shoot(secondaryWeapon, directionToCursor, "player")
-	elif Input.is_action_just_pressed("dock") and canDock:
+	if !inventoryDisplay.visible:
+		if Input.is_action_pressed("primary_shoot") and primaryWeapon.canShoot:
+			shoot(primaryWeapon, directionToCursor, "player")
+		elif Input.is_action_pressed("secondary_shoot") and secondaryWeapon.canShoot:
+			shoot(secondaryWeapon, directionToCursor, "player")
+	
+	if Input.is_action_just_pressed("dock") and canDock:
 		dock()
-	#FOR DEBUGGING PURPOSES ONLY
-	elif Input.is_action_just_pressed("ui_accept"):
-		if inventoryModule.inventory.size() > 0:
-			drop(inventoryModule.inventory.back())
+	elif Input.is_action_just_pressed("inventory") and !docked:
+		tween = create_tween()
+		invZoom = Vector2(1.3,1.3) if !inventoryDisplay.visible else Vector2(1,1)
+		tween.tween_property(camera, "zoom", invZoom, 0.5)
+		inventoryDisplay.visible = !inventoryDisplay.visible
 
 func _physics_process(delta: float) -> void:
 	if is_destroyed:
@@ -54,36 +83,52 @@ func _physics_process(delta: float) -> void:
 		sprite.rotation = lerp_angle(sprite.rotation, target_angle, delta * 5)
 
 func dock():
-	print("docked")
 	while Globals.currentRiskRank > 0:
 		Globals.currentRiskRank -= 1
 		Globals.riskCoinCount[Globals.currentRiskRank] += 1
 	Globals.currentRiskRank = 0
 	get_parent().resetRiskRank()
 	get_parent().riskMeter.max_value = 10
-	#get_tree().paused = true
+	dockedSignal.emit()
 
 func pickup(item: Item):
 	if is_destroyed:
 		return
 
-	if inventoryModule.inventory.size() < inventoryModule.maxSize:
-		inventoryModule.inventory.append(item.itemType)
-		print("After pickup: ", inventoryModule.inventory)
+	if "empty" in inventoryModule.inventory.values() and inventoryModule.numberOfItems < inventoryModule.maxSize:
+		var itemIcon
+		match item.itemType:
+			"reactorCorePart":
+				itemIcon = reactorCoreIcon
+			"metalScrap":
+				itemIcon = metalScrapIcon
+			_:
+				itemIcon = emptyIcon
+		var insertPos = inventoryModule.inventory.values().find("empty")
+		inventoryDisplay.get_child(insertPos).icon = itemIcon
+		inventoryModule.inventory[insertPos] = item.itemType
+		inventoryModule.numberOfItems += 1
 		item.queue_free()
+
 				
-func drop(droppedItem: String):
-	var angle = rng.randf_range(0, TAU)
-	var radius = rng.randf_range(50, 60)
-	var offset = Vector2(cos(angle), sin(angle)) * radius
+func drop(droppedItemIndex: int):
+	var droppedItemName = inventoryModule.inventory[droppedItemIndex]
+	if droppedItemName != "empty" and droppedItemName != "locked":
+		var angle = rng.randf_range(0, TAU)
+		var radius = rng.randf_range(50, 60)
+		var offset = Vector2(cos(angle), sin(angle)) * radius
+		var dropPosition = bulletSpawnMarker.global_position + offset
 
-	var dropPosition = bulletSpawnMarker.global_position + offset
+		var itemInstance = Item.toInstance(droppedItemName, dropPosition)
+		inventoryModule.inventory[droppedItemIndex] = "empty"
+		inventoryModule.numberOfItems -= 1
+		get_tree().root.get_node("Game").add_child(itemInstance)
+		itemInstance.sprite.play(droppedItemName)
 
-	var itemInstance = Item.toInstance(droppedItem, dropPosition)
-	inventoryModule.inventory.erase(droppedItem)
-	get_tree().root.get_node("Game").add_child(itemInstance)
-	itemInstance.sprite.play(droppedItem)
-	print("After drop: ", inventoryModule.inventory)
+func on_inventoryButton_pressed(itemIndex: int):
+	if inventoryModule.inventory[itemIndex] != "empty":
+		inventoryDisplay.get_child(itemIndex).icon = emptyIcon
+		drop(itemIndex)
 
 func respawn(spawn_position: Vector2):
 	is_destroyed = false
@@ -114,7 +159,7 @@ func death():
 
 	is_destroyed = true
 	print("dead")
-	for item in inventoryModule.inventory.duplicate():
+	for item in range(inventoryModule.maxSize):
 		drop(item)
 	print(inventoryModule.inventory)
 	sprite.play("scoutDestroy")

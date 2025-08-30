@@ -4,6 +4,8 @@ var tween: Tween
 
 @onready var UI: CanvasLayer = $UI
 var pauseMenu
+var gameOverMenu
+var dockScreen
 
 @onready var scout: MovingBody = $Scout
 var camera: Camera2D
@@ -27,7 +29,9 @@ var canIncreaseRiskRank: bool = true
 
 func _ready() -> void:
 	pauseMenu = UI.get_node("Pause Menu")
-	camera = scout.get_child(4)
+	gameOverMenu = UI.get_node("Game Over Menu")
+	dockScreen = UI.get_node("Dock Screen")
+	camera = scout.get_node("Camera")
 	# Initialize aliens
 	for nodes in get_children():
 		if nodes.is_in_group("alien"):
@@ -44,7 +48,7 @@ func _ready() -> void:
 	monarchShieldBar.max_value = monarch.defenseModule.maxShield
 
 	# Start loops
-	spawnAlienLoop()
+	#spawnAlienLoop()
 	spawnAsteroidLoop()
 
 func _process(delta):
@@ -194,3 +198,26 @@ func spawnAsteroidLoop():
 				spawnAsteroid()
 		await get_tree().create_timer(randi_range(5, 10)).timeout
 
+func _on_monarch_monarch_destroyed() -> void:
+	scout.set_process(false)
+	scout.set_physics_process(false)
+	tween = create_tween()
+	var tween2 = create_tween()
+	tween.tween_property(camera, "global_position", monarch.global_position, 1)
+	tween2.tween_property(camera, "zoom", Vector2(0.5,0.5), 1)
+	await tween.finished
+	camera.reparent(monarch)
+	monarch.sprite.play("destroyMonarch")
+	await monarch.sprite.animation_finished
+	await get_tree().create_timer(2).timeout
+	gameOverMenu.visible = true
+	tween = create_tween()
+	tween.tween_property(gameOverMenu, "modulate:a", 1, 1)
+	await tween.finished
+	gameOverMenu.visible = true
+	get_tree().paused = true
+
+
+func _on_scout_docked_signal() -> void:
+	dockScreen.visible = true
+	get_tree().paused = true
