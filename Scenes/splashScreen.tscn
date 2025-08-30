@@ -1,0 +1,218 @@
+[gd_scene load_steps=11 format=3 uid="uid://c5oaaa75ouh7"]
+
+[ext_resource type="Texture2D" uid="uid://c5ikm5pb6qf7b" path="res://Assets/alehyerLogo.png" id="6_ivp7i"]
+[ext_resource type="Texture2D" uid="uid://dqay74jchlpph" path="res://Assets/hyqkLogo.png" id="7_1ce5c"]
+[ext_resource type="Texture2D" uid="uid://b50i0q07r2860" path="res://Assets/proximaCentauriB.png" id="12_4onds"]
+[ext_resource type="Texture2D" uid="uid://luuegpfudu2r" path="res://Assets/stars.png" id="23_8eeuc"]
+[ext_resource type="Texture2D" uid="uid://dhrdb5gciw8rh" path="res://Assets/dust1.png" id="24_gqull"]
+[ext_resource type="Texture2D" uid="uid://c1yvi8gqyj6g6" path="res://Assets/dust2.png" id="25_6d2bk"]
+[ext_resource type="Theme" uid="uid://deq5wftgd6cr" path="res://Assets/CUTSCENE.tres" id="26_tdn5b"]
+
+[sub_resource type="Animation" id="Animation_tv8j0"]
+resource_name = "EndCutscene"
+length = 20.0
+step = 0.0166667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0166667, 1, 19.0167, 20),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera2D:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 19.0002),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-960, 0), Vector2(3480.89, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bq2bh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera2D:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7n648"]
+_data = {
+&"EndCutscene": SubResource("Animation_tv8j0"),
+&"RESET": SubResource("Animation_bq2bh")
+}
+
+[node name="Splash Screen" type="Node2D"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_7n648")
+}
+autoplay = "EndCutscene"
+
+[node name="Proxima Centauri B" type="Sprite2D" parent="."]
+position = Vector2(960, -4.76837e-07)
+scale = Vector2(7.06, 7.06)
+texture = ExtResource("12_4onds")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="Stars" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.1, 0.1)
+motion_mirroring = Vector2(2160, 2160)
+
+[node name="Stars1" type="Sprite2D" parent="ParallaxBackground/Stars"]
+texture = ExtResource("23_8eeuc")
+centered = false
+region_rect = Rect2(0, 0, 2160, 1208.43)
+
+[node name="Stars2" type="Sprite2D" parent="ParallaxBackground/Stars"]
+texture = ExtResource("23_8eeuc")
+centered = false
+offset = Vector2(2160, 0)
+region_rect = Rect2(0, 0, 2160, 1208.43)
+
+[node name="Stars3" type="Sprite2D" parent="ParallaxBackground/Stars"]
+texture = ExtResource("23_8eeuc")
+centered = false
+offset = Vector2(0, 2160)
+region_rect = Rect2(0, 0, 2160, 1208.43)
+
+[node name="Stars4" type="Sprite2D" parent="ParallaxBackground/Stars"]
+texture = ExtResource("23_8eeuc")
+centered = false
+offset = Vector2(2160, 2160)
+region_rect = Rect2(0, 0, 2160, 1208.43)
+
+[node name="Dust" type="ParallaxLayer" parent="ParallaxBackground"]
+visible = false
+motion_scale = Vector2(0.3, 0.3)
+motion_mirroring = Vector2(4320, 2160)
+
+[node name="Dust1" type="Sprite2D" parent="ParallaxBackground/Dust"]
+texture = ExtResource("24_gqull")
+centered = false
+
+[node name="Dust2" type="Sprite2D" parent="ParallaxBackground/Dust"]
+position = Vector2(2160, 0)
+texture = ExtResource("25_6d2bk")
+centered = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -20.0
+offset_right = 9.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.38187, 2.38614)
+
+[node name="ColorRect" type="ColorRect" parent="Control"]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -978.0
+offset_top = -573.0
+offset_right = 1987.0
+offset_bottom = 507.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="PanelContainer2" type="MarginContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1397.0
+offset_top = -421.0
+offset_right = 1713.0
+offset_bottom = -333.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(3.42, 3.42)
+theme = ExtResource("26_tdn5b")
+
+[node name="CenterContainer" type="CenterContainer" parent="PanelContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer2/CenterContainer"]
+layout_mode = 2
+theme = ExtResource("26_tdn5b")
+text = "developed by"
+horizontal_alignment = 1
+
+[node name="PanelContainer3" type="MarginContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1844.0
+offset_top = 115.0
+offset_right = 1943.0
+offset_bottom = 201.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1.51, 1.51)
+theme = ExtResource("26_tdn5b")
+
+[node name="CenterContainer" type="CenterContainer" parent="PanelContainer3"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer3/CenterContainer"]
+layout_mode = 2
+theme = ExtResource("26_tdn5b")
+text = "and"
+horizontal_alignment = 1
+
+[node name="alehyer" type="Sprite2D" parent="."]
+position = Vector2(1920, 358.95)
+scale = Vector2(0.81, 0.81)
+texture = ExtResource("6_ivp7i")
+
+[node name="hyqk" type="Sprite2D" parent="."]
+position = Vector2(1920, -29.82)
+texture = ExtResource("7_1ce5c")
+region_enabled = true
+region_rect = Rect2(43, 156, 375, 148)

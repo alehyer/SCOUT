@@ -44,6 +44,10 @@ shader_parameter/sine_speed = Vector2(0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_22asu"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4uvuf"]
+friction = 0.0
+bounce = 0.6
+
 [node name="Game" type="Node2D"]
 script = ExtResource("1_mucmn")
 
@@ -120,6 +124,7 @@ scale = Vector2(2, 2)
 
 [node name="Scout" parent="." instance=ExtResource("9_6uxt2")]
 position = Vector2(598, 1)
+physics_material_override = SubResource("PhysicsMaterial_4uvuf")
 
 [node name="Camera" type="Camera2D" parent="Scout"]
 position = Vector2(0, 2)

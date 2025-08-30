@@ -15,8 +15,8 @@ var defenseModule = {
 	"maxShield" : 80000,
 	"maxTurretHealth": 250,
 	"maxCommsLinkHealth": 250,
-	"shieldCooldown" : 2.5,
-	"shieldRechargeRate" : 200,
+	"shieldCooldown": 2.5,
+	"shieldRechargeRate": 200,
 }
 
 var turret = {
