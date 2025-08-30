@@ -24,6 +24,8 @@ func spawn_aliens_around_monarch(count: int, radius: float) -> void:
 		alien_instance.shieldBar.visible = false
 		alien_instance.look_at(monarch.global_position)
 		alien_instance.rotation += deg_to_rad(90)
+		alien_instance.primaryWeapon = alien_instance.primaryWeapon.duplicate(true)
+		alien_instance.primaryWeapon.damage = 0
 
 func _on_animation_player_animation_finished(anim_name:StringName) -> void:
 	get_tree().change_scene_to_packed(gameScene)

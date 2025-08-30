@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://qlueo82n2n11"]
+[gd_scene load_steps=33 format=3 uid="uid://da7xq4omtgdqp"]
 
 [ext_resource type="Script" uid="uid://cuugf2ysrtwwg" path="res://Scenes/Scripts/game.gd" id="1_ebmjs"]
 [ext_resource type="Texture2D" uid="uid://luuegpfudu2r" path="res://Assets/stars.png" id="2_h4fw4"]

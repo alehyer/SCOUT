@@ -12,9 +12,9 @@ signal monarchDestroyed
 
 # Upgradeable modules
 var defenseModule = {
-	"maxHealth" : 5000,
-	"maxShield" : 8000,
-	"maxTurretHealth": 250,
+	"maxHealth" : 100000,
+	"maxShield" : 80000,
+	"maxTurretHealth": 80000,
 	"maxCommsLinkHealth": 250,
 	"shieldCooldown": 2.5,
 	"shieldRechargeRate": 200,
