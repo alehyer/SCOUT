@@ -1,5 +1,6 @@
-[gd_scene load_steps=11 format=3 uid="uid://c5oaaa75ouh7"]
+[gd_scene load_steps=12 format=3 uid="uid://c6a0wjauydu8r"]
 
+[ext_resource type="Script" uid="uid://dqjvcx61tm5ca" path="res://Scenes/Scripts/splashScreen.gd" id="1_1ce5c"]
 [ext_resource type="Texture2D" uid="uid://c5ikm5pb6qf7b" path="res://Assets/alehyerLogo.png" id="6_ivp7i"]
 [ext_resource type="Texture2D" uid="uid://dqay74jchlpph" path="res://Assets/hyqkLogo.png" id="7_1ce5c"]
 [ext_resource type="Texture2D" uid="uid://b50i0q07r2860" path="res://Assets/proximaCentauriB.png" id="12_4onds"]
@@ -71,6 +72,7 @@ _data = {
 }
 
 [node name="Splash Screen" type="Node2D"]
+script = ExtResource("1_1ce5c")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -216,3 +218,5 @@ position = Vector2(1920, -29.82)
 texture = ExtResource("7_1ce5c")
 region_enabled = true
 region_rect = Rect2(43, 156, 375, 148)
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

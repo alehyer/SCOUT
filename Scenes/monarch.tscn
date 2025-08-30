@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://bo5cbic20r0pb"]
+[gd_scene load_steps=39 format=3 uid="uid://bo5cbic20r0pb"]
 
 [ext_resource type="Script" uid="uid://dvj4d1gaxm2ls" path="res://Scenes/Scripts/monarch.gd" id="1_m8eg8"]
 [ext_resource type="Script" uid="uid://bc1oe0hov2040" path="res://Scenes/Scripts/shield.gd" id="2_a51py"]

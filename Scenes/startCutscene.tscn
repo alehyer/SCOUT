@@ -1,4 +1,4 @@
-[gd_scene load_steps=105 format=3 uid="uid://d3xuywrohfn66"]
+[gd_scene load_steps=105 format=3 uid="uid://ckrb67cvxh214"]
 
 [ext_resource type="Script" uid="uid://ua77lhmq5kvl" path="res://Scenes/Scripts/cutscene.gd" id="1_vctw6"]
 [ext_resource type="Script" uid="uid://dvj4d1gaxm2ls" path="res://Scenes/Scripts/monarch.gd" id="2_hykvf"]
@@ -1091,4 +1091,5 @@ texture_progress = SubResource("AtlasTexture_djprb")
 [node name="Shipwreck" parent="." instance=ExtResource("23_2rkle")]
 position = Vector2(20000, 0)
 
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="body_entered" from="monarch/Shield" to="monarch/Shield" method="_on_body_entered"]

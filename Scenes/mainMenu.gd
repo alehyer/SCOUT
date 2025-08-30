@@ -2,7 +2,7 @@ extends Node2D
 
 @onready var scout = $Scout
 @onready var blackScreen = $UI/ColorRect
-var initialCutscene = preload("res://Scenes/game.tscn")
+var initialCutscene = preload("res://Scenes/startCutscene.tscn")
 var tween: Tween
 
 func _ready() -> void:
