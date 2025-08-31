@@ -11,6 +11,8 @@ var reactorCoreIcon = preload("res://Assets/reactorCoreInventoryIcon.tres")
 var metalScrapIcon = preload("res://Assets/metalScrapInventoryIcon.tres")
 var emptyIcon = preload("res://Assets/emptyInventoryItem.tres")
 
+var pickupSFX = preload("res://Assets/pickupItem.mp3")
+
 var directionToCursor: Vector2 = Vector2.ZERO
 var globalMousePosition: Vector2 = Vector2.ZERO
 var sprite_facing_offset: float = deg_to_rad(90)
@@ -20,7 +22,8 @@ var docked: bool = false
 signal dockedSignal
 
 func _ready():
-	camera = get_node("Camera")
+	if "Game" in get_tree().current_scene.name:
+		camera = get_node("Camera")
 	defenseModule = Globals.upgradeModules[inventoryModule.equippedModules.equippedDefense]
 	flightModule = Globals.upgradeModules[inventoryModule.equippedModules.equippedFlight]
 	inventoryModule.maxSize = Globals.upgradeModules[inventoryModule.equippedModules.equippedInventory]
@@ -51,6 +54,9 @@ func _process(delta: float) -> void:
 		elif Input.is_action_pressed("secondary_shoot") and secondaryWeapon.canShoot:
 			shoot(secondaryWeapon, directionToCursor, "player")
 	
+	if Input.is_action_just_pressed("self_destruct") and flightModule.fuel < 5:
+		death()
+	
 	if Input.is_action_just_pressed("dock") and canDock:
 		dock()
 	elif Input.is_action_just_pressed("inventory") and !docked:
@@ -70,6 +76,8 @@ func _physics_process(delta: float) -> void:
 	if input_vector.length() > 0 and flightModule.fuel > 0 and linear_velocity.length() <= flightModule.maxSpeed:
 		apply_central_force(input_vector * flightModule.accelerationRate)
 		flightModule.fuel -= 10 * delta
+		if flightModule.fuel < 0:
+			flightModule.fuel = 0
 
 		if sprite.animation != "scoutThrusters":
 			sprite.play("scoutThrusters")
@@ -108,6 +116,9 @@ func pickup(item: Item):
 		inventoryDisplay.get_child(insertPos).icon = itemIcon
 		inventoryModule.inventory[insertPos] = item.itemType
 		inventoryModule.numberOfItems += 1
+		sfxPlayer.stream = pickupSFX
+		sfxPlayer.pitch_scale = 1
+		sfxPlayer.play()
 		item.queue_free()
 
 				
@@ -124,6 +135,11 @@ func drop(droppedItemIndex: int):
 		inventoryModule.numberOfItems -= 1
 		get_tree().root.get_node("Game").add_child(itemInstance)
 		itemInstance.sprite.play(droppedItemName)
+
+		sfxPlayer.stream = pickupSFX
+		sfxPlayer.pitch_scale = 0.3
+		sfxPlayer.play()
+
 
 func on_inventoryButton_pressed(itemIndex: int):
 	if inventoryModule.inventory[itemIndex] != "empty":
@@ -145,7 +161,6 @@ func respawn(spawn_position: Vector2):
 	flightModule.fuel = flightModule.maxFuel
 	defenseModule.shield = defenseModule.maxShield
 	defenseModule.health = defenseModule.maxHealth
-	inventoryModule.inventory.clear()
 
 	# Reset sprite animation
 	sprite.play("default")
@@ -154,14 +169,17 @@ func respawn(spawn_position: Vector2):
 	print("Respawned at ", spawn_position)
 
 func death():
+	sfxPlayer.stream = deathSFX
+	sfxPlayer.pitch_scale = randf_range(0.8,1.2)
+	sfxPlayer.play()
 	if is_destroyed:
 		return
 
 	is_destroyed = true
 	print("dead")
-	for item in range(inventoryModule.maxSize):
-		drop(item)
-	print(inventoryModule.inventory)
+	if self.name == "Scout":
+		for item in range(inventoryModule.maxSize):
+			drop(item)
 	sprite.play("scoutDestroy")
 	bulletSpawnNode.visible = false
 	Globals.currentRiskRank = 0

@@ -38,6 +38,7 @@ var health: float
 var weights: PackedFloat32Array = PackedFloat32Array([10, 2, 1, 0.5])
 
 func _ready() -> void:
+	item = load("res://Scenes/item.tscn")
 	#randomly selecting a class and assigning its stats to self
 	var selfStats = classes[rng.rand_weighted(weights)]
 	health = selfStats.health

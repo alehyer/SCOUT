@@ -298,7 +298,6 @@ sprite_frames = SubResource("SpriteFrames_5ov8k")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_fxwk5")
-animation = &"scoutDestroy"
 autoplay = "default"
 
 [node name="Shield Cooldown" type="Timer" parent="."]
@@ -310,18 +309,13 @@ shape = SubResource("CircleShape2D_uxkmm")
 [node name="Inventory" type="GridContainer" parent="."]
 visible = false
 z_index = 100
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -55.0
-offset_top = 24.0
-offset_right = 55.0
-offset_bottom = 134.0
-grow_horizontal = 2
+offset_top = 32.0
+offset_right = 72.0
+offset_bottom = 104.0
 scale = Vector2(2, 2)
-pivot_offset = Vector2(55, 0)
+pivot_offset = Vector2(72, 0)
 theme = ExtResource("6_djprb")
-columns = 3
+columns = 2
 
 [node name="0" type="Button" parent="Inventory"]
 layout_mode = 2
@@ -339,22 +333,5 @@ icon = ExtResource("8_a4hi2")
 layout_mode = 2
 icon = ExtResource("8_a4hi2")
 
-[node name="4" type="Button" parent="Inventory"]
-layout_mode = 2
-icon = ExtResource("8_a4hi2")
-
-[node name="5" type="Button" parent="Inventory"]
-layout_mode = 2
-icon = ExtResource("8_a4hi2")
-
-[node name="6" type="Button" parent="Inventory"]
-layout_mode = 2
-icon = ExtResource("8_a4hi2")
-
-[node name="7" type="Button" parent="Inventory"]
-layout_mode = 2
-icon = ExtResource("8_a4hi2")
-
-[node name="8" type="Button" parent="Inventory"]
-layout_mode = 2
-icon = ExtResource("8_a4hi2")
+[node name="SFX" type="AudioStreamPlayer2D" parent="."]
+volume_db = -15.0

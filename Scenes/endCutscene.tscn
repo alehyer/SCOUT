@@ -1,4 +1,4 @@
-[gd_scene load_steps=113 format=3 uid="uid://d0kio7j8agdxf"]
+[gd_scene load_steps=116 format=3 uid="uid://don2xjmggpq4x"]
 
 [ext_resource type="Script" uid="uid://rydeq8180hwx" path="res://Scenes/Scripts/end_cutscene.gd" id="1_g6ljc"]
 [ext_resource type="Script" uid="uid://dvj4d1gaxm2ls" path="res://Scenes/Scripts/monarch.gd" id="2_h8xls"]
@@ -30,6 +30,9 @@
 [ext_resource type="Texture2D" uid="uid://dwt8yph3bgbl3" path="res://Assets/warp/warp9.png" id="27_dwi8h"]
 [ext_resource type="Texture2D" uid="uid://ce3ra2avmo7vi" path="res://Assets/warp/warp10.png" id="28_1tbav"]
 [ext_resource type="Texture2D" uid="uid://b50i0q07r2860" path="res://Assets/proximaCentauriB.png" id="29_rmha8"]
+[ext_resource type="Theme" uid="uid://cggavhebx83ci" path="res://Assets/grid.tres" id="31_7pkna"]
+[ext_resource type="Texture2D" uid="uid://dfwk8uunsawyo" path="res://Assets/emptyInventoryItem.tres" id="32_ule4x"]
+[ext_resource type="AudioStream" uid="uid://dskm1c7lc1dq" path="res://Assets/warp.mp3" id="33_ule4x"]
 
 [sub_resource type="Animation" id="Animation_tv8j0"]
 resource_name = "EndCutscene"
@@ -131,6 +134,18 @@ tracks/7/keys = {
 "update": 0,
 "values": [Vector2(1, 1), Vector2(0.35, 0.35)]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("SFX:playing")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 4.01667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="Animation" id="Animation_bq2bh"]
 length = 0.001
@@ -229,6 +244,18 @@ tracks/7/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("SFX:playing")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7n648"]
@@ -1042,6 +1069,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Camera2D" type="Camera2D" parent="monarch"]
 
+[node name="SFX" type="AudioStreamPlayer2D" parent="monarch"]
+volume_db = -10.0
+
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
 [node name="Stars" type="ParallaxLayer" parent="ParallaxBackground"]
@@ -1142,6 +1172,58 @@ one_shot = true
 [node name="Collider" type="CollisionShape2D" parent="Scout"]
 shape = SubResource("CircleShape2D_uxkmm")
 
+[node name="Inventory" type="GridContainer" parent="Scout"]
+visible = false
+z_index = 100
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -55.0
+offset_top = 24.0
+offset_right = 55.0
+offset_bottom = 134.0
+grow_horizontal = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(55, 0)
+theme = ExtResource("31_7pkna")
+columns = 3
+
+[node name="0" type="Button" parent="Scout/Inventory"]
+layout_mode = 2
+icon = ExtResource("32_ule4x")
+
+[node name="1" type="Button" parent="Scout/Inventory"]
+layout_mode = 2
+icon = ExtResource("32_ule4x")
+
+[node name="2" type="Button" parent="Scout/Inventory"]
+layout_mode = 2
+icon = ExtResource("32_ule4x")
+
+[node name="3" type="Button" parent="Scout/Inventory"]
+layout_mode = 2
+icon = ExtResource("32_ule4x")
+
+[node name="4" type="Button" parent="Scout/Inventory"]
+layout_mode = 2
+icon = ExtResource("32_ule4x")
+
+[node name="5" type="Button" parent="Scout/Inventory"]
+layout_mode = 2
+icon = ExtResource("32_ule4x")
+
+[node name="6" type="Button" parent="Scout/Inventory"]
+layout_mode = 2
+icon = ExtResource("32_ule4x")
+
+[node name="7" type="Button" parent="Scout/Inventory"]
+layout_mode = 2
+icon = ExtResource("32_ule4x")
+
+[node name="8" type="Button" parent="Scout/Inventory"]
+layout_mode = 2
+icon = ExtResource("32_ule4x")
+
 [node name="HealthBarNode" type="Node2D" parent="Scout"]
 scale = Vector2(0.5, 0.5)
 
@@ -1164,6 +1246,9 @@ offset_right = 55.0
 offset_bottom = -42.0
 texture_over = SubResource("AtlasTexture_jjjdt")
 texture_progress = SubResource("AtlasTexture_djprb")
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="Scout"]
+volume_db = -10.0
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
@@ -1193,5 +1278,9 @@ offset_right = 3064.0
 offset_bottom = 1254.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="SFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("33_ule4x")
+volume_db = 3.0
 
 [connection signal="body_entered" from="monarch/Shield" to="monarch/Shield" method="_on_body_entered"]

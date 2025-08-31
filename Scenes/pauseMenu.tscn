@@ -1,13 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://cky36714vnhoa"]
+[gd_scene load_steps=5 format=3 uid="uid://cky36714vnhoa"]
 
-[ext_resource type="Theme" uid="uid://dhxfpppfxhetj" path="res://Assets/main_theme.tres" id="1_15pn7"]
-[ext_resource type="Shader" uid="uid://clhxjgovjti0j" path="res://Scenes/Scripts/blur.gdshader" id="2_lav5v"]
+[ext_resource type="Theme" uid="uid://c4mowbtj2b20j" path="res://Assets/main_theme.tres" id="1_15pn7"]
 [ext_resource type="Script" uid="uid://5g72ip8rb758" path="res://Scenes/Scripts/pauseMenu.gd" id="2_shfa6"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_shfa6"]
-shader = ExtResource("2_lav5v")
-shader_parameter/lod = 2.0
-shader_parameter/mix_percentage = 0.5
+[ext_resource type="AudioStream" uid="uid://ba4gxhseruolu" path="res://Assets/UIClick.mp3" id="4_efbdn"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lav5v"]
 blend_mode = 1
@@ -25,14 +20,13 @@ theme = ExtResource("1_15pn7")
 script = ExtResource("2_shfa6")
 
 [node name="Overlay" type="ColorRect" parent="."]
-material = SubResource("ShaderMaterial_shfa6")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.470588)
+color = Color(0, 0, 0, 0.862745)
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -84,6 +78,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="SFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_efbdn")
+volume_db = 3.0
 
 [connection signal="pressed" from="CenterContainer/PanelContainer/HFlowContainer/Button Container/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/HFlowContainer/Button Container/Quit" to="." method="_on_quit_pressed"]

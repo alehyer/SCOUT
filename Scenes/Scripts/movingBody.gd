@@ -7,6 +7,11 @@ class_name MovingBody
 @onready var shieldCooldownTimer = $"Shield Cooldown"
 @onready var bulletSpawnNode = $"Bullet Spawn Node"
 @onready var bulletSpawnMarker = $"Bullet Spawn Node/Bullet Spawn Marker"
+@onready var sfxPlayer = $SFX
+
+var shootSFX = preload("res://Assets/shoot.mp3")
+var deathSFX = preload("res://Assets/scoutExplosion.mp3")
+
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var bullet = preload("res://Scenes/bullet.tscn")
 var item = preload("res://Scenes/item.tscn")
@@ -56,22 +61,17 @@ var inventoryModule: Dictionary = {
 		"equippedDefense" : "defaultDefense",
 		"equippedFlight" : "defaultFlight",
 		"equippedInventory" : "defaultInventory",
-		"equippedPrimaryWeapon" : "blaster",
+		"equippedPrimaryWeapon" : "defaultPrimary",
 		"equippedSecondaryWeapon" : "defaultSecondary"
 	},
 	"inventory" : {
 		0 : "empty",
 		1 : "empty",
 		2 : "empty",
-		3 : "locked",
-		4 : "locked",
-		5 : "locked",
-		6 : "locked",
-		7 : "locked",
-		8 : "locked",
+		3 : "empty"
 	},
 	"numberOfItems" : 0,
-	"maxSize" : 3
+	"maxSize" : 4
 }
 
 func _ready():
@@ -124,10 +124,14 @@ func shoot(weaponModule: Dictionary, direction: Vector2, origin: String) -> void
 		"rocket":
 			bulletInstance.sprite.play("rocket")
 	apply_central_impulse(-direction*weaponModule.recoil*flightModule.maxSpeed)
+	sfxPlayer.stream = shootSFX
+	sfxPlayer.pitch_scale = randf_range(0.8,1.2)
+	sfxPlayer.play()
 	#bullet firing cooldown (between subsequent continuous shots)
 	weaponModule.canShoot = false
 	await get_tree().create_timer(weaponModule.cooldown).timeout
 	weaponModule.canShoot = true
+
 
 func damage(damageAmount: float) -> void:
 	#damage less than shield -> reduce shield

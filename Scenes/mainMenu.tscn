@@ -1,7 +1,7 @@
-[gd_scene load_steps=53 format=3 uid="uid://6s31mebk4ymn"]
+[gd_scene load_steps=54 format=3 uid="uid://6s31mebk4ymn"]
 
-[ext_resource type="Script" uid="uid://dtqsjklvnoc87" path="res://Scenes/mainMenu.gd" id="1_o8ral"]
-[ext_resource type="Theme" uid="uid://dhxfpppfxhetj" path="res://Assets/main_theme.tres" id="1_snj4n"]
+[ext_resource type="Theme" uid="uid://c4mowbtj2b20j" path="res://Assets/main_theme.tres" id="1_snj4n"]
+[ext_resource type="Script" uid="uid://dtqsjklvnoc87" path="res://Scenes/Scripts/mainMenu.gd" id="1_urxp8"]
 [ext_resource type="Texture2D" uid="uid://c61xwl3nih6qr" path="res://Assets/title.png" id="2_wofhc"]
 [ext_resource type="Texture2D" uid="uid://luuegpfudu2r" path="res://Assets/stars.png" id="3_qmf6k"]
 [ext_resource type="Texture2D" uid="uid://dvsptgk3p380d" path="res://Assets/planet1.png" id="4_rn1t7"]
@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://njcpuh16wlic" path="res://Assets/scoutSpawn.png" id="11_j8oe5"]
 [ext_resource type="Texture2D" uid="uid://gter1vhqa2v2" path="res://Assets/scoutDestroyed.png" id="12_0gbn6"]
 [ext_resource type="Texture2D" uid="uid://cofydda75ldr2" path="res://Assets/scoutThrusters.png" id="13_nyik7"]
+[ext_resource type="AudioStream" uid="uid://ba4gxhseruolu" path="res://Assets/UIClick.mp3" id="15_j8oe5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cc23h"]
 atlas = ExtResource("10_urxp8")
@@ -289,88 +290,7 @@ shader_parameter/sine_amplitude = Vector2(1, 10)
 shader_parameter/sine_speed = Vector2(0, 1)
 
 [node name="MainMenu" type="Node2D"]
-script = ExtResource("1_o8ral")
-
-[node name="Scout" type="CharacterBody2D" parent="." groups=["player"]]
-scale = Vector2(4, 4)
-
-[node name="Bullet Spawn Node" type="Node2D" parent="Scout" groups=["player"]]
-visible = false
-
-[node name="Bullet Spawn Marker" type="Marker2D" parent="Scout/Bullet Spawn Node"]
-position = Vector2(22, 0)
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Scout/Bullet Spawn Node"]
-visibility_layer = 2
-position = Vector2(10.39, 0)
-rotation = 1.5708
-scale = Vector2(0.54, 0.54)
-sprite_frames = SubResource("SpriteFrames_5ov8k")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Scout"]
-rotation = 1.5708
-sprite_frames = SubResource("SpriteFrames_fxwk5")
-animation = &"scoutThrusters"
-autoplay = "scoutThrusters"
-frame_progress = 0.339221
-
-[node name="Shield Cooldown" type="Timer" parent="Scout"]
-one_shot = true
-
-[node name="Collider" type="CollisionShape2D" parent="Scout"]
-shape = SubResource("CircleShape2D_uxkmm")
-
-[node name="Camera" type="Camera2D" parent="Scout"]
-offset = Vector2(0, -120)
-
-[node name="UI" type="CanvasLayer" parent="."]
-
-[node name="PanelContainer" type="CenterContainer" parent="UI"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("1_snj4n")
-
-[node name="CenterContainer" type="HFlowContainer" parent="UI/PanelContainer"]
-layout_mode = 2
-theme_override_constants/v_separation = 180
-alignment = 1
-
-[node name="PanelContainer" type="PanelContainer" parent="UI/PanelContainer/CenterContainer"]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxEmpty_0gbn6")
-
-[node name="NinePatchRect" type="NinePatchRect" parent="UI/PanelContainer/CenterContainer/PanelContainer"]
-material = SubResource("ShaderMaterial_0gbn6")
-custom_minimum_size = Vector2(1152, 648)
-layout_mode = 2
-texture = ExtResource("2_wofhc")
-region_rect = Rect2(0, 103, 1920, 977)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/PanelContainer/CenterContainer"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="Start" type="Button" parent="UI/PanelContainer/CenterContainer/VBoxContainer"]
-layout_mode = 2
-text = "start"
-
-[node name="How To Play" type="Button" parent="UI/PanelContainer/CenterContainer/VBoxContainer"]
-layout_mode = 2
-text = "how to play"
-
-[node name="ColorRect" type="ColorRect" parent="UI"]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
+script = ExtResource("1_urxp8")
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
@@ -443,5 +363,84 @@ position = Vector2(2160, 0)
 texture = ExtResource("8_j8oe5")
 centered = false
 
+[node name="Scout" type="CharacterBody2D" parent="." groups=["player"]]
+scale = Vector2(4, 4)
+
+[node name="Bullet Spawn Node" type="Node2D" parent="Scout" groups=["player"]]
+visible = false
+
+[node name="Bullet Spawn Marker" type="Marker2D" parent="Scout/Bullet Spawn Node"]
+position = Vector2(22, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Scout/Bullet Spawn Node"]
+visibility_layer = 2
+position = Vector2(10.39, 0)
+rotation = 1.5708
+scale = Vector2(0.54, 0.54)
+sprite_frames = SubResource("SpriteFrames_5ov8k")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Scout"]
+rotation = 1.5708
+sprite_frames = SubResource("SpriteFrames_fxwk5")
+animation = &"scoutThrusters"
+autoplay = "scoutThrusters"
+frame_progress = 0.339221
+
+[node name="Shield Cooldown" type="Timer" parent="Scout"]
+one_shot = true
+
+[node name="Collider" type="CollisionShape2D" parent="Scout"]
+shape = SubResource("CircleShape2D_uxkmm")
+
+[node name="Camera" type="Camera2D" parent="Scout"]
+offset = Vector2(0, -120)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="PanelContainer" type="CenterContainer" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_snj4n")
+
+[node name="CenterContainer" type="HFlowContainer" parent="UI/PanelContainer"]
+layout_mode = 2
+theme_override_constants/v_separation = 180
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/PanelContainer/CenterContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0gbn6")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI/PanelContainer/CenterContainer/PanelContainer"]
+material = SubResource("ShaderMaterial_0gbn6")
+custom_minimum_size = Vector2(1152, 648)
+layout_mode = 2
+texture = ExtResource("2_wofhc")
+region_rect = Rect2(0, 103, 1920, 977)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PanelContainer/CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Start" type="Button" parent="UI/PanelContainer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "begin mission"
+
+[node name="ColorRect" type="ColorRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_j8oe5")
+volume_db = 3.0
+
 [connection signal="pressed" from="UI/PanelContainer/CenterContainer/VBoxContainer/Start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="UI/PanelContainer/CenterContainer/VBoxContainer/How To Play" to="." method="_on_how_to_play_pressed"]

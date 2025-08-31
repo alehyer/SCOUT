@@ -1023,22 +1023,27 @@ script = ExtResource("1_7yohh")
 dodgeStrength = 80
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_8q21f")
 animation = &"destroyLight"
 
 [node name="ColliderLight" type="CollisionShape2D" parent="."]
+scale = Vector2(2.5, 2.5)
 shape = SubResource("CircleShape2D_8t6ug")
 disabled = true
 
 [node name="ColliderMedium" type="CollisionPolygon2D" parent="."]
+scale = Vector2(2.5, 2.5)
 polygon = PackedVector2Array(-5, -12, 5, -12, 5, -8, 15, 1, 15, 12, 9, 8, 8, 9, 5, 14, -5, 14, -7, 9, -9, 8, -15, 12, -15, 1, -5, -8)
 disabled = true
 
 [node name="ColliderHeavy" type="CollisionPolygon2D" parent="."]
+scale = Vector2(2.5, 2.5)
 polygon = PackedVector2Array(8, -22, -8, -22, -9, -9, -15, -4, -20, 6, -20, 14, -12, 7, -6, 11, -10, 15, -10, 17, -6, 17, -3, 14, 3, 14, 6, 17, 10, 17, 10, 15, 6, 11, 12, 7, 20, 14, 20, 6, 15, -4, 9, -9)
 disabled = true
 
 [node name="ColliderBehemoth" type="CollisionPolygon2D" parent="."]
+scale = Vector2(2.5, 2.5)
 polygon = PackedVector2Array(-5, -48, -5, -29, 5, -29, 5, -48, 14, -48, 23, -8, 30, 5, 30, 32, 23, 21, 22, 31, 16, 35, -16, 35, -22, 31, -23, 21, -30, 32, -30, 5, -23, -8, -14, -48)
 disabled = true
 
@@ -1051,17 +1056,19 @@ one_shot = true
 
 [node name="Bullet Spawn Node" type="Node2D" parent="."]
 rotation = -1.5708
+scale = Vector2(2.5, 2.5)
 
 [node name="Bullet Spawn Marker" type="Marker2D" parent="Bullet Spawn Node"]
 position = Vector2(16, 0)
 
 [node name="Scout Detection" type="Area2D" parent="."]
+scale = Vector2(2.5, 2.5)
 
 [node name="Collider" type="CollisionShape2D" parent="Scout Detection"]
 shape = SubResource("CircleShape2D_7yohh")
 
 [node name="HealthBarNode" type="Node2D" parent="."]
-scale = Vector2(0.5, 0.5)
+scale = Vector2(2.5, 2.5)
 
 [node name="HealthBar" type="TextureProgressBar" parent="HealthBarNode"]
 offset_left = -56.0
@@ -1073,7 +1080,7 @@ texture_progress = SubResource("AtlasTexture_ek2rv")
 
 [node name="ShieldBarNode" type="Node2D" parent="." groups=["alien"]]
 position = Vector2(0, 0.5)
-scale = Vector2(0.5, 0.5)
+scale = Vector2(2.5, 2.5)
 
 [node name="ShieldBar" type="TextureProgressBar" parent="ShieldBarNode"]
 offset_left = -56.0
@@ -1082,6 +1089,9 @@ offset_right = 55.0
 offset_bottom = -42.0
 texture_over = SubResource("AtlasTexture_8t6ug")
 texture_progress = SubResource("AtlasTexture_mohi7")
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="."]
+volume_db = -15.0
 
 [connection signal="timeout" from="Firing Interval" to="." method="_on_firing_interval_timeout"]
 [connection signal="body_entered" from="Scout Detection" to="." method="_on_body_entered"]

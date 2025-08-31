@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://bwakwrd61gxbq"]
+[gd_scene load_steps=44 format=3 uid="uid://bwakwrd61gxbq"]
 
 [ext_resource type="Script" uid="uid://cuugf2ysrtwwg" path="res://Scenes/Scripts/game.gd" id="1_mucmn"]
 [ext_resource type="Texture2D" uid="uid://luuegpfudu2r" path="res://Assets/stars.png" id="2_8m3t6"]
@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://fpqle8vcvd2n" path="res://Assets/riskBarUnder.png" id="10_ym3tv"]
 [ext_resource type="Texture2D" uid="uid://crwdv7jkos8is" path="res://Assets/riskBarOver.png" id="11_bwj6o"]
 [ext_resource type="Texture2D" uid="uid://bd1y8dnt18agj" path="res://Assets/riskBarFill.png" id="12_f3c8l"]
-[ext_resource type="Theme" uid="uid://dhxfpppfxhetj" path="res://Assets/main_theme.tres" id="14_bu0y5"]
+[ext_resource type="Theme" uid="uid://c4mowbtj2b20j" path="res://Assets/main_theme.tres" id="14_bu0y5"]
 [ext_resource type="Shader" uid="uid://dcuc7l87k1kfk" path="res://Scenes/Scripts/wave.gdshader" id="14_ese38"]
 [ext_resource type="Texture2D" uid="uid://cyog83dctcw5k" path="res://Assets/shieldBarUnder.png" id="15_6a4tp"]
 [ext_resource type="Texture2D" uid="uid://bf8mqj6hi2bid" path="res://Assets/shieldBarOver.png" id="16_631el"]
@@ -23,7 +23,9 @@
 [ext_resource type="Texture2D" uid="uid://uoo31jveg3r5" path="res://Assets/fuelBarUnder.png" id="21_tt7mg"]
 [ext_resource type="Texture2D" uid="uid://bdhvi3ccsynkv" path="res://Assets/fuelBarOver.png" id="22_htg8p"]
 [ext_resource type="Texture2D" uid="uid://eci8r6u78lvq" path="res://Assets/fuelBarFill.png" id="23_jcvim"]
+[ext_resource type="Shader" uid="uid://dtva4jw51rafl" path="res://Scenes/Scripts/flash.gdshader" id="24_d3cha"]
 [ext_resource type="Texture2D" uid="uid://k4k3whv758lj" path="res://Assets/shieldBarUnder_Monarch.png" id="24_fnkle"]
+[ext_resource type="FontFile" uid="uid://dfbjyrv4g0cjj" path="res://Assets/ST-Kosmolet-Futurism.otf" id="25_i26dy"]
 [ext_resource type="Texture2D" uid="uid://dak4s7uoqooec" path="res://Assets/shieldBarOver_Monarch.png" id="25_wr3wg"]
 [ext_resource type="Texture2D" uid="uid://hqoljj07cy7k" path="res://Assets/shieldBarFill_Monarch.png" id="26_6xvgv"]
 [ext_resource type="Texture2D" uid="uid://b8r4v1sju8xsa" path="res://Assets/healthBarUnder_Monarch.png" id="27_8lpvs"]
@@ -33,7 +35,7 @@
 [ext_resource type="PackedScene" uid="uid://cky36714vnhoa" path="res://Scenes/pauseMenu.tscn" id="31_8m3t6"]
 [ext_resource type="PackedScene" uid="uid://b6aurrd3emf36" path="res://Scenes/gameOverMenu.tscn" id="32_ese38"]
 [ext_resource type="PackedScene" uid="uid://ctd1thvr8nx55" path="res://Scenes/dockScreen.tscn" id="33_oeip8"]
-[ext_resource type="PackedScene" uid="uid://cihkp60u5jjqb" path="res://Scenes/item.tscn" id="34_xe308"]
+[ext_resource type="AudioStream" uid="uid://cy7facnhyqswu" path="res://Assets/rankUp.mp3" id="36_i26dy"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4uvuf"]
 friction = 0.0
@@ -50,6 +52,24 @@ shader_parameter/sine_amplitude = Vector2(1, 10)
 shader_parameter/sine_speed = Vector2(0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_22asu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lmoi6"]
+shader = ExtResource("24_d3cha")
+shader_parameter/color_a = Color(0.7, 0.7, 0.7, 0)
+shader_parameter/color_b = Color(1, 1, 1, 1)
+shader_parameter/colors_affect_alpha = true
+shader_parameter/flash_amount = 1.0
+shader_parameter/flash_speed = 4.0
+shader_parameter/transparency = 1.0
+shader_parameter/intensity = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_6uxt2"]
+font = ExtResource("25_i26dy")
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_ym3tv"]
+font = ExtResource("25_i26dy")
+font_size = 64
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_mucmn")
@@ -221,6 +241,7 @@ size_flags_vertical = 8
 [node name="Fuel" type="TextureProgressBar" parent="CanvasLayer/BottomHUD/HBoxContainer/FuelStats"]
 custom_minimum_size = Vector2(640, 80)
 layout_mode = 2
+step = 0.0
 fill_mode = 6
 nine_patch_stretch = true
 texture_under = ExtResource("21_tt7mg")
@@ -244,6 +265,52 @@ grow_vertical = 0
 theme = ExtResource("14_bu0y5")
 theme_override_font_sizes/font_size = 120
 text = " fuel "
+
+[node name="DockHelp" type="Label" parent="CanvasLayer/BottomHUD/HBoxContainer/FuelStats/Fuel" groups=["bottom hud text"]]
+modulate = Color(1, 1, 1, 0)
+z_index = -10
+material = SubResource("ShaderMaterial_lmoi6")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -166.0
+offset_top = -335.0
+offset_right = 166.0
+offset_bottom = -216.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("14_bu0y5")
+theme_override_font_sizes/font_size = 120
+text = "[tab	] dock"
+label_settings = SubResource("LabelSettings_6uxt2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DestructHelp" type="Label" parent="CanvasLayer/BottomHUD/HBoxContainer/FuelStats/Fuel" groups=["bottom hud text"]]
+modulate = Color(1, 1, 1, 0)
+z_index = -10
+material = SubResource("ShaderMaterial_lmoi6")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -166.0
+offset_top = -335.0
+offset_right = 166.0
+offset_bottom = -216.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("14_bu0y5")
+theme_override_font_sizes/font_size = 120
+text = "[x] self-destruct"
+label_settings = SubResource("LabelSettings_ym3tv")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="MonarchStats" type="VBoxContainer" parent="CanvasLayer/BottomHUD/HBoxContainer"]
 layout_mode = 2
@@ -287,45 +354,18 @@ visible = false
 [node name="Dock Screen" parent="UI" instance=ExtResource("33_oeip8")]
 visible = false
 
-[node name="Item" parent="." instance=ExtResource("34_xe308")]
-position = Vector2(990, -156)
-itemType = "reactorCorePart"
+[node name="BlackScreen" type="ColorRect" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
-[node name="Item2" parent="." instance=ExtResource("34_xe308")]
-position = Vector2(1101, -176)
-itemType = "reactorCorePart"
-
-[node name="Item3" parent="." instance=ExtResource("34_xe308")]
-position = Vector2(1124, -64)
-itemType = "reactorCorePart"
-
-[node name="Item9" parent="." instance=ExtResource("34_xe308")]
-position = Vector2(1036, -68)
-itemType = "reactorCorePart"
-
-[node name="Item10" parent="." instance=ExtResource("34_xe308")]
-position = Vector2(1010, -256)
-itemType = "reactorCorePart"
-
-[node name="Item4" parent="." instance=ExtResource("34_xe308")]
-position = Vector2(1264, -220)
-itemType = "reactorCorePart"
-
-[node name="Item5" parent="." instance=ExtResource("34_xe308")]
-position = Vector2(1231, -95)
-itemType = "reactorCorePart"
-
-[node name="Item6" parent="." instance=ExtResource("34_xe308")]
-position = Vector2(1166, -203)
-itemType = "reactorCorePart"
-
-[node name="Item7" parent="." instance=ExtResource("34_xe308")]
-position = Vector2(1311, -147)
-itemType = "reactorCorePart"
-
-[node name="Item8" parent="." instance=ExtResource("34_xe308")]
-position = Vector2(1221, -163)
-itemType = "reactorCorePart"
+[node name="SFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("36_i26dy")
 
 [connection signal="monarchDestroyed" from="Monarch" to="." method="_on_monarch_monarch_destroyed"]
 [connection signal="dockedSignal" from="Scout" to="." method="_on_scout_docked_signal"]

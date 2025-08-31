@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://c47oo5k0b3mhd"]
 
 [ext_resource type="Texture2D" uid="uid://bf5lqlu41ifiy" path="res://Assets/shipWreck.png" id="1_3kwtc"]
-[ext_resource type="Script" uid="uid://beryohgcbiwc1" path="res://Scenes/Scripts/shipwreck.gd" id="1_o3p3f"]
+[ext_resource type="Script" path="res://Scenes/Scripts/shipwreck.gd" id="1_o3p3f"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_c4v8k"]
 radius = 300.0
@@ -13,50 +13,57 @@ script = ExtResource("1_o3p3f")
 shape = SubResource("CircleShape2D_c4v8k")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(79, -28)
-rotation = -0.593412
+position = Vector2(135, -47)
+rotation = -0.92677
+scale = Vector2(2, 2)
 texture = ExtResource("1_3kwtc")
 region_enabled = true
 region_rect = Rect2(1160, 10, 106, 106)
 
 [node name="Sprite2D2" type="Sprite2D" parent="."]
-position = Vector2(-69, 55)
+position = Vector2(-133, 68)
 rotation = 2.00713
+scale = Vector2(2, 2)
 texture = ExtResource("1_3kwtc")
 region_enabled = true
 region_rect = Rect2(1160, 10, 106, 106)
 
 [node name="Sprite2D3" type="Sprite2D" parent="."]
-position = Vector2(60, 83)
+position = Vector2(153, 110)
 rotation = 3.47321
+scale = Vector2(2, 2)
 texture = ExtResource("1_3kwtc")
 region_enabled = true
 region_rect = Rect2(1559, 18, 85, 88)
 
 [node name="Sprite2D4" type="Sprite2D" parent="."]
-position = Vector2(-74, -25)
+position = Vector2(-179, -40)
 rotation = 5.32325
+scale = Vector2(2, 2)
 texture = ExtResource("1_3kwtc")
 region_enabled = true
 region_rect = Rect2(1425, 12, 97, 100)
 
 [node name="Sprite2D5" type="Sprite2D" parent="."]
-position = Vector2(149, 72)
+position = Vector2(191, 105)
 rotation = 4.30585
+scale = Vector2(2, 2)
 texture = ExtResource("1_3kwtc")
 region_enabled = true
 region_rect = Rect2(1425, 12, 97, 100)
 
 [node name="Sprite2D6" type="Sprite2D" parent="."]
-position = Vector2(-16, -115)
-rotation = -0.281486
+position = Vector2(-15, -107)
+rotation = -1.15017
+scale = Vector2(2, 2)
 texture = ExtResource("1_3kwtc")
 region_enabled = true
 region_rect = Rect2(1160, 10, 106, 106)
 
 [node name="Sprite2D7" type="Sprite2D" parent="."]
-position = Vector2(-20, 185)
-rotation = -0.566446
+position = Vector2(-10, 185)
+rotation = -0.90059
+scale = Vector2(2, 2)
 texture = ExtResource("1_3kwtc")
 region_enabled = true
 region_rect = Rect2(1160, 10, 106, 106)

@@ -9,26 +9,30 @@ signal monarchDestroyed
 @onready var scoutNode = $"../Scout"
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var shipCollider: CollisionPolygon2D = $ShipCollision
+@onready var sfxPlayer = $SFX
 
 # Upgradeable modules
 var defenseModule = {
 	"maxHealth" : 100000,
-	"maxShield" : 80000,
-	"maxTurretHealth": 80000,
+	"maxShield" : 100000,
+	"maxTurretHealth": 8000,
 	"maxCommsLinkHealth": 250,
-	"shieldCooldown": 2.5,
-	"shieldRechargeRate": 200,
+	"shieldCooldown": 5,
+	"shieldRechargeRate": 400,
 }
+
+var turretArray: Array = []
 
 var turret = {
 	"damage" : 50,
-	"range": 1000,
+	"range": 2000,
 	"cooldown" : 0.5,
 }
 
 func _ready():
 	for nodes in get_tree().get_nodes_in_group("ally"):
 		if "Turret" in nodes.name:
+			turretArray.append(nodes)
 			nodes.scoutNode = scoutNode
 	health = defenseModule.maxHealth
 
@@ -58,8 +62,8 @@ func repair(repairValue: int):
 	if isDestroyed: return
 
 	health += repairValue
-	if health > maxHealth:
-		health = maxHealth
+	if health > defenseModule.maxHealth:
+		health = defenseModule.maxHealth
 
 func destroy():
 	isDestroyed = true
@@ -73,5 +77,5 @@ func destroy():
 	for turretNode in get_tree().get_nodes_in_group("turret"):
 		if is_instance_valid(turretNode):
 			turretNode.queue_free()
-	
 	monarchDestroyed.emit()
+	sfxPlayer.play()

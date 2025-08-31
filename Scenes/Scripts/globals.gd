@@ -1,5 +1,7 @@
 extends Node
 
+var initialCutscenePlayed: bool = false
+
 var currentRiskRank:int = 0
 var emptyRank: Texture2D = preload("res://Assets/emptyRank.png")
 var cRank: Texture2D = preload("res://Assets/CRank.png")
@@ -16,6 +18,15 @@ var riskCoinCount: Array = [
 	0, #S Coins
 	0, #SS Coins
 	0, #SSS Coins
+]
+
+var secondarySlotPurchased: bool = false
+var gunsUnlocked: Array = [
+	true, #smg
+	false, #shotgun
+	false, #railgun
+	false, #blaster
+	false #minigun
 ]
 
 var reactorCorePartSlotsProgress = {
@@ -44,20 +55,20 @@ var upgradeModules: Dictionary = {
 	#default modules
 		"defaultDefense" : {
 			"health" : 100,
-			"maxHealth" : 1000000,
+			"maxHealth" : 10000,
 			"shield" : 100,
 			"maxShield" : 100,
-			"shieldCooldown" : 5,
+			"shieldCooldown" : 7,
 			"shieldRechargeRate" : 10,
 			"canRecharge" : false
 		},
 		"defaultFlight" : {
 			"accelerationRate" : 305,
 			"maxSpeed" : 305,
-			"fuel" : 1,
-			"maxFuel" : 1000
+			"fuel" : 200,
+			"maxFuel" : 200
 		},
-		"defaultInventory" : 3,
+		"defaultInventory" : 4,
 		"defaultPrimary" : {
 			"bulletType" : "light",
 			"extraStat" : 1,
@@ -80,63 +91,60 @@ var upgradeModules: Dictionary = {
 		},
 	#defense modules
 		"titaniumDefenseModule" : {
-			"health" : 100,
-			"maxHealth" : 100,
-			"shield" : 100,
-			"maxShield" : 100,
+			"health" : 200,
+			"maxHealth" : 200,
+			"shield" : 200,
+			"maxShield" : 200,
 			"shieldCooldown" : 5,
-			"shieldRechargeRate" : 10,
+			"shieldRechargeRate" : 15,
 			"canRecharge" : false
 		},
 		"plasmaDefenseModule" : {
-			"health" : 100,
-			"maxHealth" : 100,
-			"shield" : 100,
-			"maxShield" : 100,
-			"shieldCooldown" : 5,
-			"shieldRechargeRate" : 10,
+			"health" : 300,
+			"maxHealth" : 300,
+			"shield" : 300,
+			"maxShield" : 300,
+			"shieldCooldown" : 4.5,
+			"shieldRechargeRate" : 25,
 			"canRecharge" : false
 		},
 		"ionicDefenseModule" : {
-			"health" : 100,
-			"maxHealth" : 100,
-			"shield" : 100,
-			"maxShield" : 100,
-			"shieldCooldown" : 5,
-			"shieldRechargeRate" : 10,
+			"health" : 400,
+			"maxHealth" : 400,
+			"shield" : 400,
+			"maxShield" : 400,
+			"shieldCooldown" : 4,
+			"shieldRechargeRate" : 30,
 			"canRecharge" : false
 		},
-		"antiMatterDefenseModule" : {
-			"health" : 100,
-			"maxHealth" : 100,
-			"shield" : 100,
-			"maxShield" : 100,
-			"shieldCooldown" : 5,
-			"shieldRechargeRate" : 10,
+		"atomicDefenseModule" : {
+			"health" : 500,
+			"maxHealth" : 500,
+			"shield" : 500,
+			"maxShield" : 500,
+			"shieldCooldown" : 3,
+			"shieldRechargeRate" : 45,
 			"canRecharge" : false
 		},
 	#flight modules
 		"hydrogenFlightModule" : {
-			"accelerationRate" : 305,
-			"maxSpeed" : 305,
-			"fuel" : 100,
-			"maxFuel" : 1000
+			"accelerationRate" : 500,
+			"maxSpeed" : 455,
+			"fuel" : 200,
+			"maxFuel" : 200
 		},
 		"pulsarFlightModule" : {
-			"accelerationRate" : 305,
-			"maxSpeed" : 305,
-			"fuel" : 100,
-			"maxFuel" : 1000
+			"accelerationRate" : 700,
+			"maxSpeed" : 505,
+			"fuel" : 200,
+			"maxFuel" : 200
 		},
 		"warpFlightModule" : {
-			"accelerationRate" : 305,
-			"maxSpeed" : 305,
-			"fuel" : 100,
-			"maxFuel" : 1000
+			"accelerationRate" : 1000,
+			"maxSpeed" : 805,
+			"fuel" : 200,
+			"maxFuel" : 200
 		},
-	#inventory modules
-		"collector" : 6,
-		"hoarder" : 9,
 	#weapon modules
 		"smg" : {
 			"bulletType" : "light",
@@ -150,8 +158,8 @@ var upgradeModules: Dictionary = {
 		}, 
 		"shotgun" : {
 			"bulletType" : "shell",
-			"extraStat" : 5,
-			"damage" : 50,
+			"extraStat" : 7,
+			"damage" : 80,
 			"speed" : 800,
 			"cooldown" : 1.5,
 			"recoil" : 0.1,
@@ -160,8 +168,8 @@ var upgradeModules: Dictionary = {
 		}, 
 		"blaster" : {
 			"bulletType" : "rocket",
-			"extraStat" : 500,
-			"damage" : 500,
+			"extraStat" : 250,
+			"damage" : 200,
 			"speed" : 800,
 			"cooldown" : 3,
 			"recoil" : 0.8,
@@ -171,9 +179,9 @@ var upgradeModules: Dictionary = {
 		"railgun" : {
 			"bulletType" : "rail",
 			"extraStat" : 3,
-			"damage" : 50,
+			"damage" : 180,
 			"speed" : 3000,
-			"cooldown" : 1.5,
+			"cooldown" : 1,
 			"recoil" : 1,
 			"spread" : 0,
 			"canShoot": true
@@ -181,7 +189,7 @@ var upgradeModules: Dictionary = {
 		"minigun" : {
 			"bulletType" : "light",
 			"extraStat" : 1,
-			"damage" : 50,
+			"damage" : 10,
 			"speed" : 800,
 			"cooldown" : 0.01,
 			"recoil" : 0.01,

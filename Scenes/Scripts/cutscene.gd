@@ -3,8 +3,7 @@ extends Node2D
 @onready var monarch: Node2D = $monarch
 @onready var scout: RigidBody2D = $Scout
 
-var alien_scene: PackedScene = preload("res://Scenes/baseAlien.tscn")  # Replace with your alien path
-var gameScene: PackedScene = preload("res://Scenes/game.tscn")
+var alien_scene: PackedScene = preload("res://Scenes/baseAlien.tscn")
 
 func _ready():
 	# Start the cutscene timer
@@ -28,4 +27,5 @@ func spawn_aliens_around_monarch(count: int, radius: float) -> void:
 		alien_instance.primaryWeapon.damage = 0
 
 func _on_animation_player_animation_finished(anim_name:StringName) -> void:
-	get_tree().change_scene_to_packed(gameScene)
+	Globals.initialCutscenePlayed = true
+	get_tree().change_scene_to_file("res://Scenes/game.tscn")

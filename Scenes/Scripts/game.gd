@@ -6,13 +6,14 @@ var tween: Tween
 var pauseMenu
 var gameOverMenu
 var dockScreen
+@onready var sfxPlayer = $SFX
 
 @onready var scout: MovingBody = $Scout
 var camera: Camera2D
 @onready var monarch: StaticBody2D = $Monarch
-var alien = preload("res://Scenes/baseAlien.tscn")
-var asteroid = preload("res://Scenes/Asteroid.tscn")
-var shipwreck = preload("res://Scenes/shipwreck.tscn")
+var alien
+var asteroid
+var shipwreck 
 
 var currentShipwreck: Node = null
 var shipwreckVisited: bool = false
@@ -27,7 +28,17 @@ var canIncreaseRiskRank: bool = true
 @onready var monarchShieldBar: TextureProgressBar = $CanvasLayer/BottomHUD/HBoxContainer/MonarchStats/Shield
 @onready var monarchHealthBar: TextureProgressBar = $CanvasLayer/BottomHUD/HBoxContainer/MonarchStats/Health
 
+@onready var dockHelper: Label = $CanvasLayer/BottomHUD/HBoxContainer/FuelStats/Fuel/DockHelp
+@onready var destructHelper: Label = $CanvasLayer/BottomHUD/HBoxContainer/FuelStats/Fuel/DestructHelp
+
 func _ready() -> void:
+	alien = load("res://Scenes/baseAlien.tscn")
+	asteroid = load("res://Scenes/asteroid.tscn")
+	shipwreck = load("res://Scenes/shipwreck.tscn")
+	sfxPlayer.pitch_scale = 1.0
+	var blackScreen = UI.get_node("BlackScreen")
+	tween = create_tween()
+	tween.tween_property(blackScreen, "modulate:a", 0, 1)
 	pauseMenu = UI.get_node("Pause Menu")
 	gameOverMenu = UI.get_node("Game Over Menu")
 	dockScreen = UI.get_node("Dock Screen")
@@ -48,7 +59,7 @@ func _ready() -> void:
 	monarchShieldBar.max_value = monarch.defenseModule.maxShield
 
 	# Start loops
-	#spawnAlienLoop()
+	spawnAlienLoop()
 	spawnAsteroidLoop()
 
 func _process(delta):
@@ -78,8 +89,22 @@ func _process(delta):
 	if scout.global_position.distance_to(monarch.global_position) < 800:
 		scout.canDock = true
 		scout.flightModule.fuel = scout.flightModule.maxFuel
+		tween = create_tween()
+		tween.tween_property(dockHelper, "modulate:a", 1, 0.3)
+	else:
+		scout.canDock = false
+		tween = create_tween()
+		tween.tween_property(dockHelper, "modulate:a", 0, 0.3)
 	if scout.global_position.distance_to(monarch.global_position) > 1200 and canIncreaseRiskRank:
 		updateRiskRank(delta)
+
+	if scout.flightModule.fuel == 0 and !scout.canDock:
+		tween = create_tween()
+		tween.tween_property(destructHelper, "modulate:a", 1, 0.3)
+	else:
+		tween = create_tween()
+		tween.tween_property(destructHelper, "modulate:a", 0, 0.3)
+
 
 func updateRiskRank(delta: float):
 	if riskMeter.value == riskMeter.max_value:
@@ -89,16 +114,19 @@ func updateRiskRank(delta: float):
 				canIncreaseRiskRank = false
 			else:
 				await resetRiskRank()
-				riskMeter.max_value *= 1.5
+				riskMeter.max_value *= 1.3
 	else:
 		riskMeter.value += 1 * delta
 
 func resetRiskRank():
 	canIncreaseRiskRank = true
-	var tween := create_tween().set_trans(Tween.TRANS_EXPO)
+	tween = create_tween().set_trans(Tween.TRANS_EXPO)
 	tween.tween_property(riskMeter, "value", 0, 0.8)
 	await tween.finished
 	riskRank.texture = Globals.rankTextures[Globals.currentRiskRank]
+	sfxPlayer.pitch_scale = 1 + (Globals.currentRiskRank/10.0)
+	if Globals.currentRiskRank > 0:
+		sfxPlayer.play()
 
 # Pos Generators
 func getRandomPos() -> Vector2:
@@ -152,16 +180,14 @@ func spawnShipwreck():
 
 func updateBars():
 	var barTweener = create_tween()
-	"""
-	barTweener.tween_property(scoutHealthBar, "value", scout.defenseModule.health, 0.15)
-	barTweener.tween_property(scoutShieldBar, "value", scout.defenseModule.shield, 0.15)
-	barTweener.tween_property(monarchHealthBar, "value", monarch.health, 0.15)
-	barTweener.tween_property(monarchShieldBar, "value", monarch.shield.shield, 0.15)
-	"""
 	barTweener.tween_property(scoutFuelBar, "value", scout.flightModule.fuel, 0.3)
+	scoutHealthBar.max_value = scout.defenseModule.maxHealth
 	scoutHealthBar.value = scout.defenseModule.health
+	scoutShieldBar.max_value = scout.defenseModule.maxShield
 	scoutShieldBar.value = scout.defenseModule.shield
+	monarchHealthBar.max_value = monarch.defenseModule.maxHealth
 	monarchHealthBar.value = monarch.health
+	monarchShieldBar.max_value = monarch.defenseModule.maxShield
 	monarchShieldBar.value = monarch.shield.shield
 
 func spawnAlien():
@@ -219,5 +245,6 @@ func _on_monarch_monarch_destroyed() -> void:
 
 
 func _on_scout_docked_signal() -> void:
+	dockScreen.updateTab()
 	dockScreen.visible = true
 	get_tree().paused = true

@@ -32,7 +32,7 @@ var classes = [
 	{
 		"type":"light",
 		"defenseModule" : {
-			"health" : 100,
+			"health" : 200,
 			"maxHealth" : 100,
 			"shield" : 100,
 			"maxShield" : 100,
@@ -41,8 +41,8 @@ var classes = [
 			"canRecharge" : false
 		},
 		"flightModule" : {
-			"accelerationRate" : 500,
-			"maxSpeed" : 500,
+			"accelerationRate" : 600,
+			"maxSpeed" : 600,
 			"fuel" : 10000,
 			"maxFuel" : 10000
 		},
@@ -50,7 +50,7 @@ var classes = [
 			"bulletType" : "light",
 			"extraStat" : 1,
 			"damage" : 50,
-			"speed" : 800,
+			"speed" : 600,
 			"cooldown" : 0.5,
 			"recoil" : 0.1,
 			"spread" : 0.02,
@@ -70,7 +70,7 @@ var classes = [
 			"canRecharge" : false
 		},
 		"flightModule" : {
-			"accelerationRate" : 500,
+			"accelerationRate" : 700,
 			"maxSpeed" : 700,
 			"fuel" : 10000,
 			"maxFuel" : 10000
@@ -79,7 +79,7 @@ var classes = [
 			"bulletType" : "shell",
 			"extraStat" : 3,
 			"damage" : 80,
-			"speed" : 1200,
+			"speed" : 900,
 			"cooldown" : 0.8,
 			"recoil" : 0.12,
 			"spread" : 0.2,
@@ -90,7 +90,7 @@ var classes = [
 	{
 		"type":"heavy",
 		"defenseModule" : {
-			"health" : 500,
+			"health" : 700,
 			"maxHealth" : 500,
 			"shield" : 400,
 			"maxShield" : 400,
@@ -99,8 +99,8 @@ var classes = [
 			"canRecharge" : false
 		},
 		"flightModule" : {
-			"accelerationRate" : 400,
-			"maxSpeed" : 500,
+			"accelerationRate" : 600,
+			"maxSpeed" : 600,
 			"fuel" : 10000,
 			"maxFuel" : 10000
 		},
@@ -108,7 +108,7 @@ var classes = [
 			"bulletType" : "light",
 			"extraStat" : 1,
 			"damage" : 200,
-			"speed" : 1200,
+			"speed" : 1000,
 			"cooldown" : 0.8,
 			"recoil" : 0.01,
 			"spread" : 0.01,
@@ -119,7 +119,7 @@ var classes = [
 	{
 		"type":"behemoth",
 		"defenseModule" : {
-			"health" : 800,
+			"health" : 1000,
 			"maxHealth" : 800,
 			"shield" : 700,
 			"maxShield" : 700,
@@ -128,8 +128,8 @@ var classes = [
 			"canRecharge" : false
 		},
 		"flightModule" : {
-			"accelerationRate" : 400,
-			"maxSpeed" : 450,
+			"accelerationRate" : 500,
+			"maxSpeed" : 500,
 			"fuel" : 10000,
 			"maxFuel" : 10000
 		},
@@ -137,7 +137,7 @@ var classes = [
 			"bulletType" : "rocket",
 			"extraStat" : 300,
 			"damage" : 400,
-			"speed" : 1200,
+			"speed" : 1000,
 			"cooldown" : 1.5,
 			"recoil" : 1,
 			"spread" : 0.01,
@@ -222,6 +222,9 @@ func death():
 	if isDead:
 		return
 	isDead = true
+	sfxPlayer.stream = deathSFX
+	sfxPlayer.pitch_scale = randf_range(0.8,1.2)
+	sfxPlayer.play()
 	primaryWeapon.canShoot = false
 	firingInterval.stop()
 

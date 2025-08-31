@@ -6,6 +6,7 @@ extends Area2D
 @onready var ttlTimer: Timer = $TTL
 @onready var blastRadius: Area2D = $"Blast Radius"
 @onready var sprite: AnimatedSprite2D = $Sprite
+@onready var sfxPlayer = $SFX
 
 var direction: Vector2 = Vector2.ZERO  # default
 var weaponModule
@@ -60,6 +61,7 @@ func onHitDetection(body) -> void:
 				body.damage(damageAmount)
 				hitAnim()
 		elif type == "rocket":
+			sfxPlayer.play()
 			canMove = false
 			body.damage(damageAmount)
 			blastRadius.set_deferred("monitoring", true)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://bo5cbic20r0pb"]
+[gd_scene load_steps=40 format=3 uid="uid://bo5cbic20r0pb"]
 
 [ext_resource type="Script" uid="uid://dvj4d1gaxm2ls" path="res://Scenes/Scripts/monarch.gd" id="1_m8eg8"]
 [ext_resource type="Script" uid="uid://bc1oe0hov2040" path="res://Scenes/Scripts/shield.gd" id="2_a51py"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://5lhvema4ayns" path="res://Assets/turretHealthFill.png" id="8_fhieh"]
 [ext_resource type="Texture2D" uid="uid://bcrn8pq03mx3i" path="res://Assets/monarch.png" id="8_s1e6p"]
 [ext_resource type="Texture2D" uid="uid://dcq8vgxo0ga2i" path="res://Assets/monarchShield.png" id="10_kwwpp"]
+[ext_resource type="AudioStream" uid="uid://vl43oveclald" path="res://Assets/monarchExplosion.mp3" id="12_fy3go"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8c0o6"]
 atlas = ExtResource("8_s1e6p")
@@ -443,5 +444,8 @@ frame_progress = 0.236267
 
 [node name="ShieldCollision" type="CollisionShape2D" parent="Shield"]
 shape = SubResource("CircleShape2D_s1e6p")
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("12_fy3go")
 
 [connection signal="body_entered" from="Shield" to="Shield" method="_on_body_entered"]
