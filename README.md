@@ -48,4 +48,3 @@ SCOUT/
 
 ## Built With
 - **Engine:** Godot Engine (GDScript & Godot Shading Language)
-````[cite: 1]
